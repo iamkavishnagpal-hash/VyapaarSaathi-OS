@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="100%" height="100%">
+  <defs>
+    <linearGradient id="erd-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <filter id="entity-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="560" fill="url(#erd-bg)" rx="16" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+
+  <!-- Title & Context -->
+  <text x="50" y="45" fill="#FFFFFF" font-family="sans-serif" font-size="20" font-weight="800">Canonical Multi-Tenant Entity Relationship Architecture</text>
+  <text x="50" y="68" fill="#64748B" font-family="sans-serif" font-size="12">Single Tenant Scope • Strict Ownership Boundaries: ERPNext (GL/Inventory) vs Medusa (Commerce/Session)</text>
+
+  <!-- ENTITY 1: TENANT & LEGAL ENTITY -->
+  <g transform="translate(50, 100)" filter="url(#entity-shadow)">
+    <rect width="210" height="180" fill="#0F172A" rx="8" stroke="#38BDF8" stroke-width="2"/>
+    <rect width="210" height="32" fill="rgba(56,189,248,0.2)" rx="8"/>
+    <text x="105" y="21" fill="#38BDF8" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tenant &amp; LegalEntity</text>
+    
+    <text x="14" y="54" fill="#E2E8F0" font-family="monospace" font-size="11">PK: tenant_id (UUID)</text>
+    <text x="14" y="74" fill="#94A3B8" font-family="monospace" font-size="11">legal_entity_id (UUID)</text>
+    <text x="14" y="94" fill="#94A3B8" font-family="monospace" font-size="11">gstin_number (String)</text>
+    <text x="14" y="114" fill="#94A3B8" font-family="monospace" font-size="11">pan_number (String)</text>
+    <text x="14" y="134" fill="#94A3B8" font-family="monospace" font-size="11">currency (INR/USD)</text>
+    <text x="14" y="154" fill="#64748B" font-family="monospace" font-size="10">Source: Frappe Core</text>
+  </g>
+
+  <!-- ENTITY 2: TENDER & BID ESTIMATION (EPC) -->
+  <g transform="translate(320, 100)" filter="url(#entity-shadow)">
+    <rect width="210" height="180" fill="#0F172A" rx="8" stroke="#818CF8" stroke-width="2"/>
+    <rect width="210" height="32" fill="rgba(129,140,248,0.2)" rx="8"/>
+    <text x="105" y="21" fill="#818CF8" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tender &amp; BOQ</text>
+    
+    <text x="14" y="54" fill="#E2E8F0" font-family="monospace" font-size="11">PK: tender_id (UUID)</text>
+    <text x="14" y="74" fill="#94A3B8" font-family="monospace" font-size="11">FK: tenant_id</text>
+    <text x="14" y="94" fill="#94A3B8" font-family="monospace" font-size="11">authority (NHAI/CPWD)</text>
+    <text x="14" y="114" fill="#94A3B8" font-family="monospace" font-size="11">boq_version (Int)</text>
+    <text x="14" y="134" fill="#94A3B8" font-family="monospace" font-size="11">emd_amount (Decimal)</text>
+    <text x="14" y="154" fill="#64748B" font-family="monospace" font-size="10">Source: Tender Engine</text>
+  </g>
+
+  <!-- ENTITY 3: PROJECT & SITE OPS -->
+  <g transform="translate(590, 100)" filter="url(#entity-shadow)">
+    <rect width="210" height="180" fill="#0F172A" rx="8" stroke="#34D399" stroke-width="2"/>
+    <rect width="210" height="32" fill="rgba(52,211,153,0.2)" rx="8"/>
+    <text x="105" y="21" fill="#34D399" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Project &amp; MB Ledger</text>
+    
+    <text x="14" y="54" fill="#E2E8F0" font-family="monospace" font-size="11">PK: project_id (UUID)</text>
+    <text x="14" y="74" fill="#94A3B8" font-family="monospace" font-size="11">FK: tender_id</text>
+    <text x="14" y="94" fill="#94A3B8" font-family="monospace" font-size="11">wbs_node_id (UUID)</text>
+    <text x="14" y="114" fill="#94A3B8" font-family="monospace" font-size="11">mb_recorded_qty (Num)</text>
+    <text x="14" y="134" fill="#94A3B8" font-family="monospace" font-size="11">ra_bill_draft_id</text>
+    <text x="14" y="154" fill="#64748B" font-family="monospace" font-size="10">Source: ERPNext Projects</text>
+  </g>
+
+  <!-- ENTITY 4: OWNER APPROVAL & RISK -->
+  <g transform="translate(860, 100)" filter="url(#entity-shadow)">
+    <rect width="200" height="180" fill="#0F172A" rx="8" stroke="#EC4899" stroke-width="2"/>
+    <rect width="200" height="32" fill="rgba(236,72,153,0.2)" rx="8"/>
+    <text x="100" y="21" fill="#EC4899" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">ApprovalDecision</text>
+    
+    <text x="14" y="54" fill="#E2E8F0" font-family="monospace" font-size="11">PK: action_id (UUID)</text>
+    <text x="14" y="74" fill="#94A3B8" font-family="monospace" font-size="11">risk_tier (R0-R4)</text>
+    <text x="14" y="94" fill="#94A3B8" font-family="monospace" font-size="11">payload_hash (SHA256)</text>
+    <text x="14" y="114" fill="#94A3B8" font-family="monospace" font-size="11">approver_user_id</text>
+    <text x="14" y="134" fill="#94A3B8" font-family="monospace" font-size="11">status (APPROVED)</text>
+    <text x="14" y="154" fill="#64748B" font-family="monospace" font-size="10">Source: Orchestrator</text>
+  </g>
+
+  <!-- ENTITY 5: INVENTORY & STOCK LEDGER -->
+  <g transform="translate(180, 330)" filter="url(#entity-shadow)">
+    <rect width="230" height="180" fill="#0F172A" rx="8" stroke="#F59E0B" stroke-width="2"/>
+    <rect width="230" height="32" fill="rgba(245,158,11,0.2)" rx="8"/>
+    <text x="115" y="21" fill="#F59E0B" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">StockLedgerEntry (SLE)</text>
+    
+    <text x="14" y="54" fill="#E2E8F0" font-family="monospace" font-size="11">PK: sle_id (UUID)</text>
+    <text x="14" y="74" fill="#94A3B8" font-family="monospace" font-size="11">item_code (SKU)</text>
+    <text x="14" y="94" fill="#94A3B8" font-family="monospace" font-size="11">warehouse_id (UUID)</text>
+    <text x="14" y="114" fill="#94A3B8" font-family="monospace" font-size="11">actual_qty (Decimal)</text>
+    <text x="14" y="134" fill="#94A3B8" font-family="monospace" font-size="11">valuation_rate (INR)</text>
+    <text x="14" y="154" fill="#64748B" font-family="monospace" font-size="10">Authority: ERPNext Stock</text>
+  </g>
+
+  <!-- ENTITY 6: COMMERCE ORDERS & CARTS -->
+  <g transform="translate(620, 330)" filter="url(#entity-shadow)">
+    <rect width="230" height="180" fill="#0F172A" rx="8" stroke="#10B981" stroke-width="2"/>
+    <rect width="230" height="32" fill="rgba(16,185,129,0.2)" rx="8"/>
+    <text x="115" y="21" fill="#10B981" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">CommerceOrder &amp; Cart</text>
+    
+    <text x="14" y="54" fill="#E2E8F0" font-family="monospace" font-size="11">PK: cart_order_id (UUID)</text>
+    <text x="14" y="74" fill="#94A3B8" font-family="monospace" font-size="11">customer_session_id</text>
+    <text x="14" y="94" fill="#94A3B8" font-family="monospace" font-size="11">soft_reservation_qty</text>
+    <text x="14" y="114" fill="#94A3B8" font-family="monospace" font-size="11">payment_status (Captured)</text>
+    <text x="14" y="134" fill="#94A3B8" font-family="monospace" font-size="11">outbox_event_id (UUID)</text>
+    <text x="14" y="154" fill="#64748B" font-family="monospace" font-size="10">Authority: Medusa v2</text>
+  </g>
+
+  <!-- Relationships Connectors -->
+  <line x1="260" y1="180" x2="320" y2="180" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="530" y1="180" x2="590" y2="180" stroke="#818CF8" stroke-width="2"/>
+  <line x1="800" y1="180" x2="860" y2="180" stroke="#EC4899" stroke-width="2"/>
+  <line x1="695" y1="280" x2="695" y2="330" stroke="#34D399" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="155" y1="280" x2="155" y2="420" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="155" y1="420" x2="180" y2="420" stroke="#F59E0B" stroke-width="2"/>
+</svg>
