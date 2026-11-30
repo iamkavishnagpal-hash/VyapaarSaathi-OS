@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pipe-bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B0F19"/>
+    </linearGradient>
+    <linearGradient id="pipe-pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Container -->
+  <rect width="1100" height="240" fill="url(#pipe-bg)" rx="14" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+
+  <!-- Pipeline Connector Track -->
+  <line x1="100" y1="120" x2="1000" y2="120" stroke="rgba(255,255,255,0.12)" stroke-width="4" stroke-dasharray="6,6"/>
+  
+  <!-- Glowing Animated/Flowing Event Stream Line -->
+  <line x1="100" y1="120" x2="1000" y2="120" stroke="url(#pipe-pulse)" stroke-width="3" filter="url(#glow)" opacity="0.85"/>
+
+  <!-- STAGE 1: INTAKE -->
+  <g transform="translate(100, 120)">
+    <circle r="36" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" filter="url(#glow)"/>
+    <text y="-4" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">INTAKE</text>
+    <text y="14" fill="#38BDF8" font-family="sans-serif" font-size="9" font-weight="600" text-anchor="middle">Tender/Doc</text>
+    <text y="58" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="500" text-anchor="middle">PDF, RFQ, OCR</text>
+  </g>
+
+  <!-- STAGE 2: AI EXTRACTION -->
+  <g transform="translate(280, 120)">
+    <circle r="36" fill="#0F172A" stroke="#818CF8" stroke-width="2.5"/>
+    <text y="-4" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">EXTRACT</text>
+    <text y="14" fill="#818CF8" font-family="sans-serif" font-size="9" font-weight="600" text-anchor="middle">ARJUN/NETRA</text>
+    <text y="58" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="500" text-anchor="middle">BOQ &amp; Clauses</text>
+  </g>
+
+  <!-- STAGE 3: POLICY & RISK GATING -->
+  <g transform="translate(460, 120)">
+    <circle r="38" fill="#0F172A" stroke="#F59E0B" stroke-width="3" filter="url(#glow)"/>
+    <text y="-4" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="800" text-anchor="middle">RISK TIER</text>
+    <text y="14" fill="#F59E0B" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle">R0 to R4</text>
+    <text y="58" fill="#F59E0B" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">Payload Hash</text>
+  </g>
+
+  <!-- STAGE 4: OWNER APPROVAL -->
+  <g transform="translate(640, 120)">
+    <circle r="40" fill="#1E293B" stroke="#EC4899" stroke-width="3" filter="url(#glow)"/>
+    <text y="-5" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="800" text-anchor="middle">APPROVAL</text>
+    <text y="13" fill="#EC4899" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle">HUMAN-IN-LOOP</text>
+    <text y="60" fill="#E2E8F0" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">Dual Sign-Off</text>
+  </g>
+
+  <!-- STAGE 5: OUTBOX DISPATCH -->
+  <g transform="translate(820, 120)">
+    <circle r="36" fill="#0F172A" stroke="#34D399" stroke-width="2.5"/>
+    <text y="-4" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">EXECUTE</text>
+    <text y="14" fill="#34D399" font-family="sans-serif" font-size="9" font-weight="600" text-anchor="middle">Outbox Event</text>
+    <text y="58" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="500" text-anchor="middle">Frappe / ERPNext</text>
+  </g>
+
+  <!-- STAGE 6: AUDIT & RECONCILIATION -->
+  <g transform="translate(1000, 120)">
+    <circle r="36" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" filter="url(#glow)"/>
+    <text y="-4" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">AUDIT</text>
+    <text y="14" fill="#38BDF8" font-family="sans-serif" font-size="9" font-weight="600" text-anchor="middle">DHRUV CFO</text>
+    <text y="58" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="500" text-anchor="middle">Immutable Ledger</text>
+  </g>
+
+  <!-- Flow Direction Arrows -->
+  <polygon points="190,116 200,120 190,124" fill="#38BDF8"/>
+  <polygon points="370,116 380,120 370,124" fill="#818CF8"/>
+  <polygon points="550,116 560,120 550,124" fill="#F59E0B"/>
+  <polygon points="730,116 740,120 730,124" fill="#EC4899"/>
+  <polygon points="910,116 920,120 910,124" fill="#34D399"/>
+</svg>
