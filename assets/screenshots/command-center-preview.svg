@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="100%" height="100%">
+  <defs>
+    <linearGradient id="canvas-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="browser-header" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="580" fill="url(#canvas-bg)" rx="16"/>
+
+  <!-- Browser Window Frame -->
+  <g transform="translate(50, 40)" filter="url(#card-shadow)">
+    <!-- Window Outline & Body -->
+    <rect width="1000" height="500" fill="#0F172A" rx="12" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+    
+    <!-- Window Titlebar -->
+    <rect width="1000" height="42" fill="url(#browser-header)" rx="12"/>
+    <rect y="32" width="1000" height="10" fill="#0F172A"/>
+    <line x1="0" y1="42" x2="1000" y2="42" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+    <!-- Traffic Lights -->
+    <circle cx="24" cy="21" r="5" fill="#EF4444"/>
+    <circle cx="40" cy="21" r="5" fill="#F59E0B"/>
+    <circle cx="56" cy="21" r="5" fill="#10B981"/>
+
+    <!-- Browser URL Bar -->
+    <rect x="280" y="8" width="440" height="26" fill="rgba(0,0,0,0.3)" rx="6" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <text x="500" y="25" fill="#94A3B8" font-family="monospace" font-size="11" text-anchor="middle">app.vyapaarsaathi.io/workspace/command-center</text>
+
+    <!-- Workspace Sidebar (Mock) -->
+    <g transform="translate(0, 42)">
+      <rect width="210" height="458" fill="#0A0F1D" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      
+      <!-- Brand Logo in Sidebar -->
+      <text x="24" y="36" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="800">VyapaarSaathi</text>
+      <rect x="140" y="24" width="46" height="16" fill="rgba(56,189,248,0.15)" rx="4"/>
+      <text x="163" y="35" fill="#38BDF8" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle">OS 2.0</text>
+
+      <!-- Nav Items -->
+      <rect x="12" y="60" width="186" height="32" fill="rgba(56,189,248,0.12)" rx="6"/>
+      <text x="36" y="80" fill="#38BDF8" font-family="sans-serif" font-size="12" font-weight="600">Command Centre</text>
+
+      <text x="36" y="118" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="500">Tenders &amp; BOQ</text>
+      <text x="36" y="152" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="500">Site Operations (DPR)</text>
+      <text x="36" y="186" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="500">Procurement &amp; POs</text>
+      <text x="36" y="220" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="500">Running Account Bills</text>
+      <text x="36" y="254" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="500">Inventory &amp; Stores</text>
+      <text x="36" y="288" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="500">Bhai-Khata Finance</text>
+      <text x="36" y="322" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="500">AI Approval Queue</text>
+      <text x="36" y="356" fill="#94A3B8" font-family="sans-serif" font-size="12" font-weight="500">Integration Hub</text>
+    </g>
+
+    <!-- Workspace Main Content -->
+    <g transform="translate(230, 60)">
+      <!-- Top Title Area -->
+      <text x="0" y="24" fill="#FFFFFF" font-family="sans-serif" font-size="20" font-weight="700">EPC Executive Cockpit</text>
+      <text x="0" y="44" fill="#64748B" font-family="sans-serif" font-size="12">Tenant: Tata Projects Infrastructure Ltd • Active Legal Entity: Engineering Div</text>
+
+      <!-- KPI Summary Cards Row -->
+      <!-- KPI 1 -->
+      <g transform="translate(0, 65)">
+        <rect width="175" height="74" fill="#1E293B" rx="8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="14" y="24" fill="#94A3B8" font-family="sans-serif" font-size="10" font-weight="600">ACTIVE TENDERS</text>
+        <text x="14" y="52" fill="#38BDF8" font-family="sans-serif" font-size="22" font-weight="800">14 Bids</text>
+      </g>
+      <!-- KPI 2 -->
+      <g transform="translate(190, 65)">
+        <rect width="175" height="74" fill="#1E293B" rx="8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="14" y="24" fill="#94A3B8" font-family="sans-serif" font-size="10" font-weight="600">RA BILLS DUE</text>
+        <text x="14" y="52" fill="#F59E0B" font-family="sans-serif" font-size="22" font-weight="800">₹ 4.82 Cr</text>
+      </g>
+      <!-- KPI 3 -->
+      <g transform="translate(380, 65)">
+        <rect width="175" height="74" fill="#1E293B" rx="8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="14" y="24" fill="#94A3B8" font-family="sans-serif" font-size="10" font-weight="600">COMMITTED MARGIN</text>
+        <text x="14" y="52" fill="#34D399" font-family="sans-serif" font-size="22" font-weight="800">18.4%</text>
+      </g>
+      <!-- KPI 4 -->
+      <g transform="translate(570, 65)">
+        <rect width="175" height="74" fill="#1E293B" rx="8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="14" y="24" fill="#94A3B8" font-family="sans-serif" font-size="10" font-weight="600">PENDING APPROVALS</text>
+        <text x="14" y="52" fill="#EC4899" font-family="sans-serif" font-size="22" font-weight="800">3 Actions</text>
+      </g>
+
+      <!-- Owner Approval Review Card (Prominent Centerpiece) -->
+      <g transform="translate(0, 160)">
+        <rect width="745" height="150" fill="rgba(30,41,59,0.7)" rx="10" stroke="rgba(236,72,153,0.3)" stroke-width="1.5"/>
+        <rect x="0" y="0" width="6" height="150" fill="#EC4899" rx="3"/>
+        
+        <text x="24" y="28" fill="#EC4899" font-family="sans-serif" font-size="11" font-weight="700">R3 ACTION APPROVAL REQUIRED • CHANAKYA STRATEGIST</text>
+        <text x="24" y="52" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="700">Issue Purchase Order #PO-2026-8941 to Tata Steel Ltd (TMT 500D 12mm)</text>
+        
+        <text x="24" y="82" fill="#94A3B8" font-family="sans-serif" font-size="12">
+          Amount: <tspan fill="#FFFFFF" font-weight="700">₹ 14,50,000</tspan> • Quantity: 25 MT @ ₹ 58,000/MT • Variance: -2.4% under BOQ baseline budget
+        </text>
+        <text x="24" y="104" fill="#64748B" font-family="monospace" font-size="10">
+          Payload Hash: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 (Verified)
+        </text>
+
+        <!-- Action Buttons -->
+        <g transform="translate(24, 116)">
+          <rect width="90" height="24" fill="#10B981" rx="4"/>
+          <text x="45" y="16" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">Approve</text>
+
+          <rect x="100" width="90" height="24" fill="#3B82F6" rx="4"/>
+          <text x="145" y="16" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">Edit &amp; Sign</text>
+
+          <rect x="200" width="80" height="24" fill="rgba(255,255,255,0.08)" rx="4"/>
+          <text x="240" y="16" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">Reject</text>
+
+          <rect x="290" width="110" height="24" fill="rgba(255,255,255,0.08)" rx="4"/>
+          <text x="345" y="16" fill="#94A3B8" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">View Evidence</text>
+        </g>
+      </g>
+
+      <!-- Active Tenders Table Sneak Peek -->
+      <g transform="translate(0, 325)">
+        <rect width="745" height="90" fill="#1E293B" rx="8" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="20" y="24" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">Tender Submissions Tracking</text>
+        
+        <text x="20" y="52" fill="#94A3B8" font-family="sans-serif" font-size="11">NHAI-PKG-4B (Delhi-Amritsar Exp.)</text>
+        <text x="320" y="52" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="600">₹ 84.50 Cr</text>
+        <text x="460" y="52" fill="#F59E0B" font-family="sans-serif" font-size="11">Corrigendum #2 Detected</text>
+        <text x="640" y="52" fill="#10B981" font-family="sans-serif" font-size="11">BOQ Extracted</text>
+
+        <text x="20" y="74" fill="#94A3B8" font-family="sans-serif" font-size="11">CPWD-HOSP-RENOV-CIVIL-09</text>
+        <text x="320" y="74" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="600">₹ 12.20 Cr</text>
+        <text x="460" y="74" fill="#38BDF8" font-family="sans-serif" font-size="11">Bid Review (R4 Gate)</text>
+        <text x="640" y="74" fill="#E2E8F0" font-family="sans-serif" font-size="11">Awaiting Signer</text>
+      </g>
+    </g>
+  </g>
+</svg>
