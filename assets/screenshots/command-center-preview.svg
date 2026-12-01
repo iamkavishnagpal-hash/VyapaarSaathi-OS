@@ -8,15 +8,12 @@
       <stop offset="0%" stop-color="#1E293B"/>
       <stop offset="100%" stop-color="#0F172A"/>
     </linearGradient>
-    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
-      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.6"/>
-    </filter>
   </defs>
 
   <rect width="1100" height="580" fill="url(#canvas-bg)" rx="16"/>
 
   <!-- Browser Window Frame -->
-  <g transform="translate(50, 40)" filter="url(#card-shadow)">
+  <g transform="translate(50, 40)">
     <!-- Window Outline & Body -->
     <rect width="1000" height="500" fill="#0F172A" rx="12" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
     

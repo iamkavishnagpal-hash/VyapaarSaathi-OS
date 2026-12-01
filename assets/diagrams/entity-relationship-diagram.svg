@@ -4,9 +4,6 @@
       <stop offset="0%" stop-color="#0B0F19"/>
       <stop offset="100%" stop-color="#030712"/>
     </linearGradient>
-    <filter id="entity-shadow" x="-5%" y="-5%" width="110%" height="110%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/>
-    </filter>
   </defs>
 
   <rect width="1100" height="560" fill="url(#erd-bg)" rx="16" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
@@ -16,7 +13,7 @@
   <text x="50" y="68" fill="#64748B" font-family="sans-serif" font-size="12">Single Tenant Scope • Strict Ownership Boundaries: ERPNext (GL/Inventory) vs Medusa (Commerce/Session)</text>
 
   <!-- ENTITY 1: TENANT & LEGAL ENTITY -->
-  <g transform="translate(50, 100)" filter="url(#entity-shadow)">
+  <g transform="translate(50, 100)">
     <rect width="210" height="180" fill="#0F172A" rx="8" stroke="#38BDF8" stroke-width="2"/>
     <rect width="210" height="32" fill="rgba(56,189,248,0.2)" rx="8"/>
     <text x="105" y="21" fill="#38BDF8" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tenant &amp; LegalEntity</text>
@@ -30,7 +27,7 @@
   </g>
 
   <!-- ENTITY 2: TENDER & BID ESTIMATION (EPC) -->
-  <g transform="translate(320, 100)" filter="url(#entity-shadow)">
+  <g transform="translate(320, 100)">
     <rect width="210" height="180" fill="#0F172A" rx="8" stroke="#818CF8" stroke-width="2"/>
     <rect width="210" height="32" fill="rgba(129,140,248,0.2)" rx="8"/>
     <text x="105" y="21" fill="#818CF8" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Tender &amp; BOQ</text>
@@ -44,7 +41,7 @@
   </g>
 
   <!-- ENTITY 3: PROJECT & SITE OPS -->
-  <g transform="translate(590, 100)" filter="url(#entity-shadow)">
+  <g transform="translate(590, 100)">
     <rect width="210" height="180" fill="#0F172A" rx="8" stroke="#34D399" stroke-width="2"/>
     <rect width="210" height="32" fill="rgba(52,211,153,0.2)" rx="8"/>
     <text x="105" y="21" fill="#34D399" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Project &amp; MB Ledger</text>
@@ -58,7 +55,7 @@
   </g>
 
   <!-- ENTITY 4: OWNER APPROVAL & RISK -->
-  <g transform="translate(860, 100)" filter="url(#entity-shadow)">
+  <g transform="translate(860, 100)">
     <rect width="200" height="180" fill="#0F172A" rx="8" stroke="#EC4899" stroke-width="2"/>
     <rect width="200" height="32" fill="rgba(236,72,153,0.2)" rx="8"/>
     <text x="100" y="21" fill="#EC4899" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">ApprovalDecision</text>
@@ -72,7 +69,7 @@
   </g>
 
   <!-- ENTITY 5: INVENTORY & STOCK LEDGER -->
-  <g transform="translate(180, 330)" filter="url(#entity-shadow)">
+  <g transform="translate(180, 330)">
     <rect width="230" height="180" fill="#0F172A" rx="8" stroke="#F59E0B" stroke-width="2"/>
     <rect width="230" height="32" fill="rgba(245,158,11,0.2)" rx="8"/>
     <text x="115" y="21" fill="#F59E0B" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">StockLedgerEntry (SLE)</text>
@@ -86,7 +83,7 @@
   </g>
 
   <!-- ENTITY 6: COMMERCE ORDERS & CARTS -->
-  <g transform="translate(620, 330)" filter="url(#entity-shadow)">
+  <g transform="translate(620, 330)">
     <rect width="230" height="180" fill="#0F172A" rx="8" stroke="#10B981" stroke-width="2"/>
     <rect width="230" height="32" fill="rgba(16,185,129,0.2)" rx="8"/>
     <text x="115" y="21" fill="#10B981" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">CommerceOrder &amp; Cart</text>

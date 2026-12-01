@@ -14,24 +14,32 @@
       <stop offset="0%" stop-color="rgba(30, 41, 59, 0.7)"/>
       <stop offset="100%" stop-color="rgba(15, 23, 42, 0.85)"/>
     </linearGradient>
+    <radialGradient id="glow-blue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
   <!-- Background Base -->
   <rect width="1200" height="380" fill="url(#bg-grad)" rx="16"/>
   <rect x="2" y="2" width="1196" height="376" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2" rx="14"/>
 
-  <!-- Subtle Atmospheric Glows -->
-  <circle cx="180" cy="100" r="220" fill="#38BDF8" opacity="0.10" filter="blur(60px)"/>
-  <circle cx="1060" cy="260" r="200" fill="#34D399" opacity="0.08" filter="blur(50px)"/>
+  <!-- Crisp Radial Accents (No Gaussian Blur Filter) -->
+  <circle cx="180" cy="100" r="240" fill="url(#glow-blue)"/>
+  <circle cx="1060" cy="260" r="220" fill="url(#glow-teal)"/>
 
   <!-- Pill Badge -->
   <rect x="75" y="48" width="310" height="30" fill="rgba(56, 189, 248, 0.12)" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1" rx="15"/>
   <circle cx="92" cy="63" r="4" fill="#38BDF8"/>
-  <text x="106" y="68" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">ENTERPRISE BUSINESS EXECUTION OS</text>
+  <text x="106" y="68" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BUSINESS EXECUTION OS • WORKING CODENAME</text>
 
   <!-- Product Title & Positioning -->
   <text x="75" y="132" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">VyapaarSaathi Business OS</text>
-  <text x="75" y="172" fill="url(#brand-grad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="600">The Autonomous Business Execution Platform for Indian Commerce &amp; EPC</text>
+  <text x="75" y="172" fill="url(#brand-grad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="600">Modular Operations, EPC Tender-to-Cash &amp; Human-Gated Workflows</text>
 
   <!-- Technical Description Paragraph -->
   <text x="75" y="214" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="400">
@@ -76,6 +84,6 @@
     <rect y="206" width="325" height="88" fill="url(#card-grad)" stroke="rgba(255,255,255,0.09)" rx="12"/>
     <text x="24" y="238" fill="#64748B" font-size="11" font-weight="700" letter-spacing="1" font-family="sans-serif">PILOT INDUSTRY WEDGE</text>
     <text x="24" y="268" fill="#818CF8" font-size="22" font-weight="800" font-family="sans-serif">EPC Tender-to-Cash</text>
-    <text x="24" y="284" fill="#94A3B8" font-family="sans-serif">BOQ Extraction • DPR • MB Line RA Bills</text>
+    <text x="24" y="284" fill="#94A3B8" font-size="11" font-family="sans-serif">BOQ Extraction • DPR • MB Line RA Bills</text>
   </g>
 </svg>
