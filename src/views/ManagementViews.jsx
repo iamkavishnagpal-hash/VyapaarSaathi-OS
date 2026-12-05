@@ -1,9 +1,11 @@
 import React from "react";
 import { useRetail } from "../context/RetailContext";
 import { Users, Building2, ShieldCheck, Store, Plus } from "lucide-react";
+import { formatINR } from "../services/dataAdapter.js";
 
-export const ManagementViews = () => {
-  const { activeView, customers, stores, role, addToast } = useRetail();
+export const ManagementViews = ({ view = "roles" }) => {
+  const { customers, stores, addToast } = useRetail();
+  const activeView = view;
 
   if (activeView === "customers") {
     return (
@@ -31,19 +33,23 @@ export const ManagementViews = () => {
               </tr>
             </thead>
             <tbody>
-              {customers.map((c) => (
-                <tr key={c.id}>
-                  <td style={{ fontWeight: "700", color: "var(--text-main)" }}>{c.name}</td>
-                  <td>
-                    <div>{c.email}</div>
-                    <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>{c.phone}</div>
-                  </td>
-                  <td style={{ fontWeight: "700" }}>${c.totalSpent.toFixed(2)}</td>
-                  <td>{c.totalPurchases} orders</td>
-                  <td><span className="status-badge badge-primary">{c.tier}</span></td>
-                  <td style={{ color: "var(--text-muted)" }}>{c.lastOrderDate}</td>
-                </tr>
-              ))}
+              {customers.map((c) => {
+                const safeSpend = Number.isFinite(Number(c?.totalSpend)) ? Number(c.totalSpend) : 0;
+                const orderCount = c?.totalOrders ?? c?.totalPurchases ?? 0;
+                return (
+                  <tr key={c.id}>
+                    <td style={{ fontWeight: "700", color: "var(--text-main)" }}>{c.name}</td>
+                    <td>
+                      <div>{c.email}</div>
+                      <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>{c.phone}</div>
+                    </td>
+                    <td style={{ fontWeight: "700" }}>{formatINR(safeSpend)}</td>
+                    <td>{orderCount} orders</td>
+                    <td><span className="status-badge badge-primary">{c.tier}</span></td>
+                    <td style={{ color: "var(--text-muted)" }}>{c.lastOrderDate}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

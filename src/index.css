@@ -204,6 +204,10 @@ body {
   gap: 16px;
 }
 
+.grid-12 > * {
+  min-width: 0;
+}
+
 .col-12 { grid-column: span 12; }
 .col-8 { grid-column: span 8; }
 .col-7 { grid-column: span 7; }
@@ -215,6 +219,15 @@ body {
 
 @media (max-width: 1024px) {
   .col-8, .col-7, .col-6, .col-5, .col-4, .col-3 {
+    grid-column: span 12;
+  }
+  .col-2 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .col-2 {
     grid-column: span 12;
   }
 }
