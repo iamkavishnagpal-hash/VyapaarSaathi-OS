@@ -1,0 +1,62 @@
+:root {
+  /* Core Brand Surfaces & Ink (WCAG 2.1 AA/AAA verified) */
+  --brand-obsidian: #171C1B;
+  --brand-obsidian-soft: #202725;
+  --brand-obsidian-border: rgba(245, 241, 232, 0.14);
+
+  --brand-porcelain: #F5F1E8;
+  --brand-porcelain-soft: #EBE5D8;
+  --brand-porcelain-border: rgba(23, 28, 27, 0.14);
+
+  --brand-brass: #B58A55;
+  --brand-brass-ink: #8A6232;
+
+  --brand-olive: #777D70;
+  --brand-olive-ink: #575D52;
+  --brand-olive-light: #A9AFA3;
+
+  --status-implemented: #1D6F4E;
+  --status-demo: #8A6232;
+  --status-partial: #6B5B35;
+  --status-planned: #575D52;
+
+  /* Typography */
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'DM Serif Display', Georgia, serif;
+
+  /* Type Scale */
+  --text-hero: clamp(2.125rem, 4.2vw, 3.5rem);
+  --text-h1: clamp(1.75rem, 3.2vw, 2.625rem);
+  --text-h2: clamp(1.5rem, 2.4vw, 2rem);
+  --text-h3: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-lead: clamp(1rem, 1.25vw, 1.1875rem);
+  --text-body: 1rem;
+  --text-caption: 0.8125rem;
+  --text-overline: 0.6875rem;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --gutter: 24px;
+  --section-py: 96px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 180ms;
+  --dur-ui: 320ms;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --section-py: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+    --section-py: 56px;
+  }
+}
