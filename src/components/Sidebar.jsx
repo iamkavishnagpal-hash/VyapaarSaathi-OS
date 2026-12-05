@@ -25,11 +25,13 @@ import {
   Building2,
   ShieldCheck,
   Store,
-  CreditCard
+  CreditCard,
+  X
 } from "lucide-react";
 
-export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
+export const Sidebar = ({ isCollapsed, setIsCollapsed, isMobileOpen = false, onCloseMobile }) => {
   const { lang, setLang, role, setRole } = useRetail();
+  const effectiveCollapsed = isMobileOpen ? false : isCollapsed;
 
   const pillarNavGroups = [
     {
@@ -87,29 +89,22 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
   return (
     <aside
       aria-label="Primary navigation"
+      className={`sidebar-shell ${isMobileOpen ? "sidebar-mobile-open" : ""}`}
       style={{
-        width: isCollapsed ? "72px" : "250px",
-        backgroundColor: "var(--bg-surface)",
-        borderRight: "1px solid var(--border-color)",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        transition: "width 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-        zIndex: 100,
-        userSelect: "none"
+        width: effectiveCollapsed ? "72px" : "250px"
       }}
     >
       <div>
         <div
           style={{
-            padding: isCollapsed ? "16px 8px" : "16px 18px",
+            padding: effectiveCollapsed ? "16px 8px" : "16px 18px",
             display: "flex",
             alignItems: "center",
-            justifyContent: isCollapsed ? "center" : "space-between",
+            justifyContent: effectiveCollapsed ? "center" : "space-between",
             borderBottom: "1px solid var(--border-color)"
           }}
         >
-          {!isCollapsed && (
+          {!effectiveCollapsed && (
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <div style={{ width: "24px", height: "24px", borderRadius: "var(--radius-xs)", backgroundColor: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFF", fontWeight: "800", fontSize: "12px" }}>
                 V
@@ -123,15 +118,27 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           <button
             type="button"
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="btn btn-ghost"
+            className="btn btn-ghost sidebar-collapse-desktop"
             style={{ padding: "4px" }}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
           </button>
+
+          {onCloseMobile && (
+            <button
+              type="button"
+              onClick={onCloseMobile}
+              className="btn btn-ghost sidebar-close-btn"
+              style={{ padding: "4px" }}
+              aria-label="Close navigation menu"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
 
-        {!isCollapsed && (
+        {!effectiveCollapsed && (
           <div style={{ padding: "10px 14px", borderBottom: "1px solid var(--border-color)", display: "flex", flexDirection: "column", gap: "6px" }}>
             <div>
               <label htmlFor="role-select" style={{ fontSize: "10px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)" }}>
@@ -188,7 +195,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
 
             return (
               <div key={gIdx} style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                {!isCollapsed && (
+                {!effectiveCollapsed && (
                   <div style={{ fontSize: "9px", fontWeight: "800", color: "var(--text-muted)", letterSpacing: "0.05em", padding: "4px 8px" }}>
                     {group.pillarTitle}
                   </div>
@@ -199,9 +206,12 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                     <NavLink
                       key={item.path}
                       to={item.path}
+                      onClick={() => {
+                        if (isMobileOpen && onCloseMobile) onCloseMobile();
+                      }}
                       className={({ isActive }) => `btn btn-ghost ${isActive ? "active-nav-link" : ""}`}
                       style={({ isActive }) => ({
-                        justifyContent: isCollapsed ? "center" : "flex-start",
+                        justifyContent: effectiveCollapsed ? "center" : "flex-start",
                         gap: "10px",
                         padding: "8px 10px",
                         fontSize: "12px",
@@ -213,7 +223,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                       title={item.label}
                     >
                       <Icon size={16} />
-                      {!isCollapsed && <span>{item.label}</span>}
+                      {!effectiveCollapsed && <span>{item.label}</span>}
                     </NavLink>
                   );
                 })}
@@ -223,7 +233,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
         </nav>
       </div>
 
-      {!isCollapsed && (
+      {!effectiveCollapsed && (
         <div style={{ padding: "10px 14px", borderTop: "1px solid var(--border-color)", fontSize: "11px", color: "var(--text-muted)", display: "flex", justifyContent: "space-between" }}>
           <NavLink to="/preferences" style={{ color: "var(--text-muted)", textDecoration: "none" }}>
             Preferences

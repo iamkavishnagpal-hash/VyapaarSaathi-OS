@@ -63,6 +63,7 @@ const MainLayout = () => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(
     () => typeof window !== "undefined" && window.innerWidth <= 768
   );
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -70,20 +71,53 @@ const MainLayout = () => {
       if (window.innerWidth <= 768) {
         setIsSidebarCollapsed(true);
       }
+      if (window.innerWidth > 640) {
+        setIsMobileNavOpen(false);
+      }
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  useEffect(() => {
+    setIsMobileNavOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!isMobileNavOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsMobileNavOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileNavOpen]);
+
   return (
     <LayoutGroup>
       <div className="app-layout">
-        {/* PERSISTENT SIDEBAR */}
-        <Sidebar isCollapsed={isSidebarCollapsed} setIsCollapsed={setIsSidebarCollapsed} />
+        {/* MOBILE DRAWER BACKDROP */}
+        <div
+          className={`sidebar-backdrop ${isMobileNavOpen ? "sidebar-mobile-open" : ""}`}
+          onClick={() => setIsMobileNavOpen(false)}
+          aria-hidden="true"
+        />
 
-        <div className="main-wrapper">
+        {/* PERSISTENT SIDEBAR / MOBILE DRAWER */}
+        <Sidebar
+          isCollapsed={isSidebarCollapsed}
+          setIsCollapsed={setIsSidebarCollapsed}
+          isMobileOpen={isMobileNavOpen}
+          onCloseMobile={() => setIsMobileNavOpen(false)}
+        />
+
+        <div className="main-wrapper" aria-hidden={isMobileNavOpen ? "true" : undefined}>
           {/* TOP BAR */}
-          <Navbar />
+          <Navbar
+            isMobileNavOpen={isMobileNavOpen}
+            onOpenMobileNav={() => setIsMobileNavOpen(true)}
+          />
 
           {/* MAIN VIEW CONTENT WITH ANIMATED SLIDE-UP-FADE ROUTE TRANSITIONS */}
           <main className="view-content">
