@@ -234,7 +234,10 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed, isMobileOpen = false, onC
       </div>
 
       {!effectiveCollapsed && (
-        <div style={{ padding: "10px 14px", borderTop: "1px solid var(--border-color)", fontSize: "11px", color: "var(--text-muted)", display: "flex", justifyContent: "space-between" }}>
+        <div style={{ padding: "10px 14px", borderTop: "1px solid var(--border-color)", fontSize: "11px", color: "var(--text-muted)", display: "flex", justifyContent: "space-between", gap: "8px" }}>
+          <NavLink to="/" style={{ color: "var(--text-muted)", textDecoration: "none" }}>
+            Website
+          </NavLink>
           <NavLink to="/preferences" style={{ color: "var(--text-muted)", textDecoration: "none" }}>
             Preferences
           </NavLink>
