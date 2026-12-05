@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useRetail } from "../context/RetailContext";
 import { DollarSign, TrendingUp, TrendingDown, FileText, Camera, Plus, CheckCircle2, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { formatINR } from "../services/dataAdapter.js";
 
 export const FinanceView = () => {
   const { orders, purchases, addToast } = useRetail();
@@ -36,7 +37,7 @@ export const FinanceView = () => {
     setExpenses([entry, ...expenses]);
     setNewExpenseTitle("");
     setNewExpenseAmount("");
-    addToast(`Added expense "${entry.title}" ($${entry.amount})`, "success");
+    addToast(`Added expense "${entry.title}" (${formatINR(entry.amount)})`, "success");
   };
 
   const totalExpensesAmt = expenses.reduce((sum, e) => sum + e.amount, 0);
@@ -63,7 +64,7 @@ export const FinanceView = () => {
             <ArrowUpRight size={16} color="var(--success)" />
           </div>
           <div className="kpi-text" style={{ marginTop: "4px", color: "var(--success)" }}>
-            ${totalRevenue.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+            {formatINR(totalRevenue)}
           </div>
         </div>
 
@@ -73,7 +74,7 @@ export const FinanceView = () => {
             <ArrowDownRight size={16} color="var(--warning)" />
           </div>
           <div className="kpi-text" style={{ marginTop: "4px" }}>
-            ${totalExpensesAmt.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+            {formatINR(totalExpensesAmt)}
           </div>
         </div>
 
@@ -83,7 +84,7 @@ export const FinanceView = () => {
             <DollarSign size={16} color="var(--primary)" />
           </div>
           <div className="kpi-text" style={{ marginTop: "4px", color: netProfit >= 0 ? "var(--success)" : "var(--error)" }}>
-            ${netProfit.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+            {formatINR(netProfit)}
           </div>
         </div>
 
@@ -92,7 +93,7 @@ export const FinanceView = () => {
             <span style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)" }}>Receivables Overdue</span>
             <span className="status-badge badge-warning">Net-30</span>
           </div>
-          <div className="kpi-text" style={{ marginTop: "4px" }}>$42,000.00</div>
+          <div className="kpi-text" style={{ marginTop: "4px" }}>{formatINR(42000)}</div>
         </div>
       </div>
 
@@ -131,7 +132,7 @@ export const FinanceView = () => {
               </div>
 
               <div>
-                <label style={{ fontSize: "11px", fontWeight: "600", color: "var(--text-muted)" }}>Amount ($)</label>
+                <label style={{ fontSize: "11px", fontWeight: "600", color: "var(--text-muted)" }}>Amount (₹)</label>
                 <input
                   type="number"
                   className="input-field"
@@ -146,7 +147,7 @@ export const FinanceView = () => {
               <button type="submit" className="btn btn-primary" style={{ flex: 1, gap: "6px" }}>
                 <Plus size={14} /> Record Expense
               </button>
-              <button type="button" onClick={() => addToast("Receipt OCR simulated — detected $145.00 Transport receipt", "info")} className="btn btn-secondary" style={{ gap: "6px" }}>
+              <button type="button" onClick={() => addToast("Receipt OCR simulated — detected ₹145.00 Transport receipt", "info")} className="btn btn-secondary" style={{ gap: "6px" }}>
                 <Camera size={14} /> OCR Scan
               </button>
             </div>
@@ -177,7 +178,7 @@ export const FinanceView = () => {
                       <div style={{ fontWeight: "700", color: "var(--text-main)" }}>{e.title}</div>
                       <span className="status-badge badge-muted" style={{ fontSize: "10px", marginTop: "2px" }}>{e.category}</span>
                     </td>
-                    <td style={{ fontWeight: "700", color: "var(--text-main)" }}>${e.amount.toFixed(2)}</td>
+                    <td style={{ fontWeight: "700", color: "var(--text-main)" }}>{formatINR(e.amount)}</td>
                     <td>
                       <span className="status-badge badge-success">● {e.status}</span>
                     </td>

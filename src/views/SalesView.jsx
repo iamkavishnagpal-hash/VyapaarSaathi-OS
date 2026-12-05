@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useRetail } from "../context/RetailContext";
+import { formatINR } from "../services/dataAdapter.js";
 import { 
   ScanLine, 
   Search, 
@@ -110,7 +111,7 @@ export const SalesView = () => {
               </div>
 
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "12px", paddingTop: "8px", borderTop: "1px solid var(--border-color)" }}>
-                <span style={{ fontSize: "14px", fontWeight: "800", color: "var(--text-main)" }}>${p.sellingPrice.toFixed(2)}</span>
+                <span style={{ fontSize: "14px", fontWeight: "800", color: "var(--text-main)" }}>{formatINR(p.sellingPrice)}</span>
                 <button className="btn btn-secondary btn-sm" style={{ padding: "2px 8px" }}>
                   + Add
                 </button>
@@ -183,7 +184,7 @@ export const SalesView = () => {
                   >
                     <div>
                       <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--text-main)" }}>{item.product.title}</div>
-                      <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>${item.unitPrice.toFixed(2)} each</div>
+                      <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>{formatINR(item.unitPrice)} each</div>
                     </div>
 
                     <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -209,7 +210,7 @@ export const SalesView = () => {
             
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", color: "var(--text-secondary)" }}>
               <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>{formatINR(subtotal)}</span>
             </div>
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: "var(--text-secondary)" }}>
@@ -225,12 +226,12 @@ export const SalesView = () => {
 
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", color: "var(--text-secondary)" }}>
               <span>Estimated Tax (18%)</span>
-              <span>${estimatedTax.toFixed(2)}</span>
+              <span>{formatINR(estimatedTax)}</span>
             </div>
 
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "16px", fontWeight: "800", color: "var(--text-main)", borderTop: "1px solid var(--border-color)", paddingTop: "8px" }}>
               <span>Grand Total</span>
-              <span>${finalTotal.toFixed(2)}</span>
+              <span>{formatINR(finalTotal)}</span>
             </div>
 
             {/* CHECKOUT PAYMENT ACTION BUTTONS */}
@@ -305,7 +306,7 @@ export const SalesView = () => {
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", fontWeight: "800", fontSize: "14px", borderTop: "1px solid var(--border-color)", paddingTop: "6px", marginTop: "6px" }}>
                 <span>Total Paid</span>
-                <span>${completedOrder.totalAmount.toFixed(2)}</span>
+                <span>{formatINR(completedOrder.totalAmount)}</span>
               </div>
             </div>
 

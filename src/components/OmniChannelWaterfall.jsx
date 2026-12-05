@@ -7,7 +7,7 @@ export const OmniChannelWaterfall = () => {
     { label: "POS Store Walk-in Sale", value: "38 units", change: "-4 units", channel: "POS Store", type: "deduction" },
     { label: "Amazon Order #8912", value: "36 units", change: "-2 units", channel: "Amazon", type: "deduction" },
     { label: "Flipkart Order #4120", value: "35 units", change: "-1 unit", channel: "Flipkart", type: "deduction" },
-    { label: "Available Net Master Stock", value: "35 units", change: "Broadcasting Live", type: "result" }
+    { label: "Available Net Master Stock", value: "35 units", change: "Demo Sync Preview", type: "result" }
   ];
 
   return (
@@ -15,13 +15,13 @@ export const OmniChannelWaterfall = () => {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
         <div>
           <div style={{ fontSize: "14px", fontWeight: "800", color: "var(--text-main)" }}>
-            Real-Time Inventory Deduction Waterfall
+            Inventory Deduction Waterfall (Demo)
           </div>
           <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>
-            Live step-by-step master stock deduction ledger for Kapda Mafia Hoodie (SKU: KM-HD-001)
+            Simulated step-by-step master stock deduction ledger (Demo SKU: NS-HD-001)
           </div>
         </div>
-        <span className="status-badge badge-success" style={{ fontSize: "10px" }}>● Live Calculation</span>
+        <span className="status-badge badge-success" style={{ fontSize: "10px" }}>● Demo Simulation</span>
       </div>
 
       {/* STEP-BY-STEP WATERFALL GRID */}

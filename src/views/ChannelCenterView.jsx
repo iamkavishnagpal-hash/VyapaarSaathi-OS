@@ -33,12 +33,12 @@ export const ChannelCenterView = () => {
   ]);
 
   const [syncErrors, setSyncErrors] = useState([
-    { id: "err-1", channel: "Shopify Store", productTitle: "Kapda Mafia Oversized Graphic Hoodie", reason: "Missing category mapping in Shopify", action: "Fix Category & Sync" },
-    { id: "err-2", channel: "Amazon Marketplace", productTitle: "Shoe Mafia Retro Chunky Sneakers", reason: "ASIN barcode mapping pending confirmation", action: "Confirm ASIN" }
+    { id: "err-1", channel: "Shopify Store", productTitle: "Northstar Heavyweight Oversized Hoodie", reason: "Missing category mapping in Shopify", action: "Fix Category & Sync" },
+    { id: "err-2", channel: "Amazon Marketplace", productTitle: "Northstar Court Low Sneakers", reason: "ASIN barcode mapping pending confirmation", action: "Confirm ASIN" }
   ]);
 
   const [conflict, setConflict] = useState({
-    productTitle: "Shoe Mafia Obsidian High-Top Kicks",
+    productTitle: "Northstar Court Low Sneakers",
     storeStock: 12,
     shopifyStock: 15,
     recommendation: "Set All Channels = 12 (Master Inventory Truth)"

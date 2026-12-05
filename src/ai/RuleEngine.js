@@ -1,5 +1,6 @@
 // OPERATIONAL AI RULE ENGINE FOR RETAIL OS
 import { getBusinessMemory, predictDemandForProduct } from "./BusinessMemory";
+import { formatINR } from "../services/dataAdapter.js";
 
 export const evaluateRules = (products = [], stores = [], orders = []) => {
   const actions = [];
@@ -50,7 +51,7 @@ export const evaluateRules = (products = [], stores = [], orders = []) => {
           priority: "MEDIUM",
           severity: "info",
           title: `Low profit margin (${marginPct.toFixed(1)}%) on ${prod.title}`,
-          description: `Cost price ($${prod.costPrice}) relative to selling price ($${prod.sellingPrice}).`,
+          description: `Cost price (${formatINR(prod.costPrice)}) relative to selling price (${formatINR(prod.sellingPrice)}).`,
           targetProduct: prod,
           actionLabel: "Adjust Pricing",
           actionPath: "/products"

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRetail } from "../context/RetailContext";
 import { Mic, MicOff, X, Sparkles, CheckCircle2, ArrowRight } from "lucide-react";
+import { formatINR } from "../services/dataAdapter.js";
 
 export const VoiceOSModal = () => {
   const { isVoiceModalOpen, setIsVoiceModalOpen, products, orders, addToast } = useRetail();
@@ -41,7 +42,7 @@ export const VoiceOSModal = () => {
         const totalRev = orders.reduce((sum, o) => sum + o.totalAmount, 0);
         setVoiceResult({
           intent: "SALES_QUERY",
-          reply: `Aaj total **$${totalRev.toLocaleString()}** ki sales hui hain from ${orders.length} orders.`,
+          reply: `Aaj total **${formatINR(totalRev)}** ki sales hui hain from ${orders.length} orders.`,
           actionLabel: "Open Sales POS",
           actionPath: "/sales"
         });

@@ -121,7 +121,7 @@ export const ManagementViews = ({ view = "roles" }) => {
                   <div style={{ fontSize: "16px", fontWeight: "800", color: "var(--text-main)" }}>{s.name}</div>
                   <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>{s.code} • {s.city}</div>
                 </div>
-                <span className="status-badge badge-success">Online</span>
+                <span className="status-badge badge-primary">Demo Active</span>
               </div>
               <div style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{s.location}</div>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "var(--text-muted)", borderTop: "1px solid var(--border-color)", paddingTop: "8px" }}>

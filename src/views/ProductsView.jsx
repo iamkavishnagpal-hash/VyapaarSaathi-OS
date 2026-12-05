@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useRetail } from "../context/RetailContext";
+import { formatINR } from "../services/dataAdapter.js";
 import { IdentityRing } from "../components/IdentityRing";
 import { 
   Package, 
@@ -117,8 +118,8 @@ export const ProductsView = () => {
                   <span className="status-badge badge-muted">{p.category}</span>
                 </td>
                 <td>
-                  <div style={{ fontWeight: "700", color: "var(--text-main)" }}>${p.sellingPrice.toFixed(2)}</div>
-                  <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>Cost: ${p.costPrice.toFixed(2)}</div>
+                  <div style={{ fontWeight: "700", color: "var(--text-main)" }}>{formatINR(p.sellingPrice)}</div>
+                  <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>Cost: {formatINR(p.costPrice)}</div>
                 </td>
                 <td>
                   <span style={{ fontWeight: "700", color: p.stockQty <= p.lowStockThreshold ? "var(--warning)" : "var(--success)" }}>

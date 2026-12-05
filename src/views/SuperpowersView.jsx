@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useRetail } from "../context/RetailContext";
+import { formatINR } from "../services/dataAdapter.js";
 import { 
   Zap, 
   Sparkles, 
@@ -47,7 +48,7 @@ export const SuperpowersView = () => {
       setIsRescuing(false);
       setRescueResult({
         primaryRisk: "Stockout of Top 3 Revenue Drivers within 4.5 days",
-        impact: "Potential lost revenue of $8,450.00",
+        impact: `Potential lost revenue of ${formatINR(8450)}`,
         recommendedAction: "Issue replenishment PO for 50 units of Headphones & 20 desk frames from AeroTech Labs.",
         actionPath: "/purchases"
       });
@@ -131,7 +132,7 @@ export const SuperpowersView = () => {
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           {[
             { priority: "Priority 1", title: "12 products need restocking", desc: "High velocity sales indicate stockout risk in 4.5 days", path: "/purchases", action: "Create PO" },
-            { priority: "Priority 2", title: "$42,000 receivables overdue", desc: "3 customer accounts have passed net-30 payment terms", path: "/customers", action: "Send Reminders" },
+            { priority: "Priority 2", title: `${formatINR(42000)} receivables overdue`, desc: "3 customer accounts have passed net-30 payment terms", path: "/customers", action: "Send Reminders" },
             { priority: "Priority 3", title: "1 shipment awaiting receiving", desc: "Supplier PO-981 delivered to Flagship Warehouse", path: "/purchases", action: "Verify Receiving" },
             { priority: "Priority 4", title: "3 products have low margins (<25%)", desc: "Cost price increased on sound accessories", path: "/products", action: "Adjust Pricing" }
           ].map((item, idx) => (
@@ -202,23 +203,23 @@ export const SuperpowersView = () => {
             Superpower #4: Cash Locked in Inventory
           </div>
           <div style={{ fontSize: "20px", fontWeight: "800", color: "var(--text-main)" }}>
-            ${totalInventoryVal.toLocaleString("en-US", { minimumFractionDigits: 2 })} Total Inventory Capital
+            {formatINR(totalInventoryVal)} Total Inventory Capital
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px" }}>
             <div style={{ padding: "8px", borderRadius: "var(--radius-xs)", backgroundColor: "var(--bg-elevated)", border: "1px solid var(--border-color)" }}>
               <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>Fast Moving</div>
-              <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--success)" }}>${fastMovingVal.toLocaleString()}</div>
+              <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--success)" }}>{formatINR(fastMovingVal)}</div>
             </div>
 
             <div style={{ padding: "8px", borderRadius: "var(--radius-xs)", backgroundColor: "var(--bg-elevated)", border: "1px solid var(--border-color)" }}>
               <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>Slow Moving</div>
-              <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--warning)" }}>${slowMovingVal.toLocaleString()}</div>
+              <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--warning)" }}>{formatINR(slowMovingVal)}</div>
             </div>
 
             <div style={{ padding: "8px", borderRadius: "var(--radius-xs)", backgroundColor: "var(--bg-elevated)", border: "1px solid var(--border-color)" }}>
               <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>Dead Stock</div>
-              <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--error)" }}>${deadStockVal.toLocaleString()}</div>
+              <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--error)" }}>{formatINR(deadStockVal)}</div>
             </div>
           </div>
         </div>
@@ -235,7 +236,7 @@ export const SuperpowersView = () => {
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", fontWeight: "600", color: "var(--text-main)", marginBottom: "4px" }}>
                 <span>What if I increase pricing by +{simPriceAdj}%?</span>
-                <span style={{ color: "var(--success)" }}>+$1,420 Estimated Net Revenue</span>
+                <span style={{ color: "var(--success)" }}>+{formatINR(1420)} Estimated Net Revenue</span>
               </div>
               <input
                 type="range"
@@ -250,7 +251,7 @@ export const SuperpowersView = () => {
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", fontWeight: "600", color: "var(--text-main)", marginBottom: "4px" }}>
                 <span>What if I discount slow stock by -{simDiscount}%?</span>
-                <span style={{ color: "var(--primary)" }}>+$3,850 Liquidity Recovery</span>
+                <span style={{ color: "var(--primary)" }}>+{formatINR(3850)} Liquidity Recovery</span>
               </div>
               <input
                 type="range"

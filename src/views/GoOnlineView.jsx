@@ -36,7 +36,7 @@ export const GoOnlineView = () => {
     { title: "Choose selling channels", status: "active", detail: "WhatsApp Commerce + Brand Storefront active" },
     { title: "Turn on inventory sync", status: "completed", detail: "Omni-channel reservation brain active" },
     { title: "Turn on fulfillment autopilot", status: "completed", detail: "Packing scan verification ready" },
-    { title: "You're Online!", status: "completed", detail: "Live store URL: https://store.vyapaarsaathi.com/demo" }
+    { title: "Storefront Preview Ready", status: "completed", detail: "Demo preview URL (simulated): https://store.vyapaarsaathi.com/demo" }
   ];
 
   return (
