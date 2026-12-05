@@ -28,6 +28,7 @@ import { OrderCenterView } from "./views/OrderCenterView";
 import { Customer360View } from "./views/Customer360View";
 import { ManagementViews } from "./views/ManagementViews";
 import { SettingsViews } from "./views/SettingsViews";
+import { PublicWebsiteView } from "./views/PublicWebsiteView";
 import { ProductPassportHeroRoute } from "./components/ProductPassportView";
 
 import { CommandPaletteModal } from "./components/CommandPaletteModal";
@@ -173,7 +174,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <RetailProvider>
-        <MainLayout />
+        <Routes>
+          <Route path="/" element={<PublicWebsiteView />} />
+          <Route path="/website" element={<PublicWebsiteView />} />
+          <Route path="/*" element={<MainLayout />} />
+        </Routes>
       </RetailProvider>
     </BrowserRouter>
   );
