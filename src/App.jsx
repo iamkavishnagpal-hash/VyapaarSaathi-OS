@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, LayoutGroup } from "framer-motion";
-import { RetailProvider } from "./context/RetailContext";
+import { RetailProvider, useRetail } from "./context/RetailContext";
 import { Sidebar } from "./components/Sidebar";
 import { Navbar } from "./components/Navbar";
 
@@ -37,12 +37,22 @@ import { UnifiedScannerModal } from "./components/UnifiedScannerModal";
 import { VoiceOSModal } from "./components/VoiceOSModal";
 
 const AnimatedPageWrapper = ({ children }) => {
+  const { reducedMotion } = useRetail();
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reducedMotion || prefersReduced) {
+    return <div>{children}</div>;
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>

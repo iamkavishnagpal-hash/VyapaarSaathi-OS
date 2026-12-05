@@ -24,18 +24,12 @@ export const ChannelCenterView = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const [channels, setChannels] = useState([
-    { id: "store", name: "Kapda & Shoe POS", type: "Offline Retail Store", status: "Connected", syncHealth: 100, lastSync: "Live (0s ago)", errors: 0 },
-    { id: "whatsapp", name: "WhatsApp AI Commerce", type: "AI Chat Order Bot", status: "Connected", syncHealth: 98, lastSync: "1 min ago", errors: 0 },
-    { id: "website", name: "Kapda Mafia Web Store", type: "Brand Storefront", status: "Connected", syncHealth: 100, lastSync: "Live (0s ago)", errors: 0 },
-    { id: "shopify", name: "Shopify Store", type: "Ecommerce Platform", status: "Connected", syncHealth: 94, lastSync: "2 mins ago", errors: 2 },
-    { id: "amazon", name: "Amazon Marketplace", type: "Global Marketplace", status: "Connected", syncHealth: 96, lastSync: "3 mins ago", errors: 1 },
-    { id: "flipkart", name: "Flipkart Marketplace", type: "Domestic Marketplace", status: "Connected", syncHealth: 95, lastSync: "4 mins ago", errors: 0 },
-    { id: "meesho", name: "Meesho Reseller Hub", type: "Social Commerce", status: "Connected", syncHealth: 90, lastSync: "6 mins ago", errors: 0 },
-    { id: "etsy", name: "Etsy Global Shop", type: "Handmade & Vintage", status: "Connected", syncHealth: 92, lastSync: "10 mins ago", errors: 0 },
-    { id: "ebay", name: "eBay Store", type: "Global Auction", status: "Connected", syncHealth: 89, lastSync: "12 mins ago", errors: 0 },
-    { id: "walmart", name: "Walmart Marketplace", type: "US Retail Network", status: "Connected", syncHealth: 91, lastSync: "15 mins ago", errors: 0 },
-    { id: "woocommerce", name: "WooCommerce Site", type: "WordPress Store", status: "Connected", syncHealth: 88, lastSync: "18 mins ago", errors: 0 },
-    { id: "instagram", name: "Instagram / Facebook Shop", type: "Social Storefront", status: "Connected", syncHealth: 93, lastSync: "5 mins ago", errors: 0 }
+    { id: "store", name: "Northstar POS", type: "Offline Retail Store", status: "Demo Simulated", syncHealth: 100, lastSync: "Demo State", errors: 0 },
+    { id: "whatsapp", name: "WhatsApp Commerce", type: "Order Intake", status: "Connector Required", syncHealth: 0, lastSync: "Not Connected", errors: 0 },
+    { id: "website", name: "Northstar Web Store", type: "Puck / Medusa Target", status: "Demo Simulated", syncHealth: 100, lastSync: "Demo State", errors: 0 },
+    { id: "shopify", name: "Shopify Store", type: "Ecommerce Platform", status: "Connector Required", syncHealth: 0, lastSync: "Not Connected", errors: 2 },
+    { id: "amazon", name: "Amazon Marketplace", type: "Marketplace", status: "Connector Required", syncHealth: 0, lastSync: "Not Connected", errors: 1 },
+    { id: "flipkart", name: "Flipkart Marketplace", type: "Domestic Marketplace", status: "Connector Required", syncHealth: 0, lastSync: "Not Connected", errors: 0 }
   ]);
 
   const [syncErrors, setSyncErrors] = useState([
@@ -181,8 +175,11 @@ export const ChannelCenterView = () => {
                     <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>{ch.type}</div>
                   </div>
                 </div>
-                <span className="status-badge badge-success" style={{ fontSize: "9px" }}>
-                  ● Connected
+                <span
+                  className={`status-badge ${ch.status === "Demo Simulated" ? "badge-primary" : "badge-muted"}`}
+                  style={{ fontSize: "9px" }}
+                >
+                  {ch.status}
                 </span>
               </div>
 

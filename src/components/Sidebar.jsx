@@ -2,79 +2,83 @@ import React from "react";
 import { NavLink } from "react-router-dom";
 import { useRetail } from "../context/RetailContext";
 import { languagesList } from "../data/translations";
-import { 
-  LayoutDashboard, 
-  Package, 
-  Layers, 
-  ShoppingBag, 
-  Truck, 
-  RotateCcw, 
-  BarChart3, 
-  Bot, 
-  Zap, 
-  DollarSign, 
-  HelpCircle, 
-  Globe, 
-  MessageSquare, 
-  Users, 
-  Sliders, 
-  ChevronLeft, 
+import {
+  LayoutDashboard,
+  Package,
+  Layers,
+  ShoppingBag,
+  Truck,
+  RotateCcw,
+  BarChart3,
+  Bot,
+  Zap,
+  DollarSign,
+  HelpCircle,
+  Globe,
+  MessageSquare,
+  Users,
+  Sliders,
+  ChevronLeft,
   ChevronRight,
-  Upload
+  Upload,
+  ClipboardList
 } from "lucide-react";
 
 export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
-  const { lang, setLang, role, setRole, t } = useRetail();
+  const { lang, setLang, role, setRole } = useRetail();
 
   const pillarNavGroups = [
     {
-      pillarTitle: "01 COMMAND CENTER",
+      pillarTitle: "01 COMMAND CENTRE",
       items: [
-        { path: "/dashboard", label: "Business Pulse", icon: LayoutDashboard, roles: ["Store Owner", "Admin", "Manager"] },
-        { path: "/superpowers", label: "My Day & Superpowers", icon: Zap, roles: ["Store Owner", "Admin", "Manager"] }
+        { path: "/dashboard", label: "Owner Command Centre", icon: LayoutDashboard, roles: ["Store Owner", "Admin", "Manager"] },
+        { path: "/superpowers", label: "Daily Priorities", icon: Zap, roles: ["Store Owner", "Admin", "Manager"] }
       ]
     },
     {
-      pillarTitle: "02 GROW & GO ONLINE",
+      pillarTitle: "02 OPERATE (CORE FLOWS)",
       items: [
-        { path: "/go-online", label: "Go Online Launcher", icon: Globe, roles: ["Store Owner", "Admin", "Manager"] },
-        { path: "/listings", label: "Master Product Listings", icon: Upload, roles: ["Store Owner", "Admin", "Manager"] },
-        { path: "/channels", label: "Channel Center & Shopify", icon: Layers, roles: ["Store Owner", "Admin", "Manager"] },
-        { path: "/whatsapp-commerce", label: "WhatsApp AI Commerce", icon: MessageSquare, roles: ["Store Owner", "Admin", "Manager", "Salesman"] },
-        { path: "/customers", label: "Customer 360 CRM", icon: Users, roles: ["Store Owner", "Admin", "Manager", "Salesman"] }
-      ]
-    },
-    {
-      pillarTitle: "03 OPERATE",
-      items: [
-        { path: "/products", label: "Products Catalog", icon: Package, roles: ["Store Owner", "Admin", "Manager", "Salesman", "Warehouse Worker"] },
-        { path: "/inventory", label: "Inventory Matrix", icon: Layers, roles: ["Store Owner", "Admin", "Manager", "Warehouse Worker"] },
-        { path: "/sales", label: "POS Sales & Billing", icon: Zap, roles: ["Store Owner", "Admin", "Manager", "Salesman"] },
-        { path: "/purchases", label: "Purchases & Orders", icon: ShoppingBag, roles: ["Store Owner", "Admin", "Manager"] },
+        { path: "/orders", label: "Order-to-Fulfillment", icon: ClipboardList, roles: ["Store Owner", "Admin", "Manager", "Salesman", "Warehouse Worker"] },
+        { path: "/inventory", label: "Inventory by Location", icon: Layers, roles: ["Store Owner", "Admin", "Manager", "Warehouse Worker"] },
+        { path: "/purchases", label: "Purchases & R3 Drafts", icon: ShoppingBag, roles: ["Store Owner", "Admin", "Manager", "Warehouse Worker"] },
+        { path: "/sales", label: "POS Billing", icon: Zap, roles: ["Store Owner", "Admin", "Manager", "Salesman"] },
+        { path: "/products", label: "Product Catalog", icon: Package, roles: ["Store Owner", "Admin", "Manager", "Salesman", "Warehouse Worker"] },
+        { path: "/fulfillment", label: "Packing Verification", icon: Truck, roles: ["Store Owner", "Admin", "Manager", "Warehouse Worker"] },
         { path: "/transfers", label: "Stock Transfers", icon: Truck, roles: ["Store Owner", "Admin", "Manager", "Warehouse Worker"] },
-        { path: "/returns", label: "Customer Returns", icon: RotateCcw, roles: ["Store Owner", "Admin", "Manager", "Salesman"] },
-        { path: "/fulfillment", label: "Fulfillment Autopilot", icon: Truck, roles: ["Store Owner", "Admin", "Manager", "Warehouse Worker"] }
+        { path: "/returns", label: "Customer Returns", icon: RotateCcw, roles: ["Store Owner", "Admin", "Manager", "Salesman"] }
       ]
     },
     {
-      pillarTitle: "04 UNDERSTAND & FINANCE",
+      pillarTitle: "03 CHANNELS & CRM (DEMO)",
       items: [
-        { path: "/analytics", label: "Analytics & Forecasts", icon: BarChart3, roles: ["Store Owner", "Admin", "Manager"] },
-        { path: "/finance", label: "Finance & Cash Flow", icon: DollarSign, roles: ["Store Owner", "Admin", "Accountant"] }
+        { path: "/channels", label: "Channel Sync Status", icon: Layers, roles: ["Store Owner", "Admin", "Manager"] },
+        { path: "/listings", label: "Master Listings", icon: Upload, roles: ["Store Owner", "Admin", "Manager"] },
+        { path: "/whatsapp-commerce", label: "WhatsApp Commerce", icon: MessageSquare, roles: ["Store Owner", "Admin", "Manager", "Salesman"] },
+        { path: "/customers", label: "Customer 360", icon: Users, roles: ["Store Owner", "Admin", "Manager", "Salesman"] },
+        { path: "/go-online", label: "Storefront Launcher", icon: Globe, roles: ["Store Owner", "Admin", "Manager"] }
       ]
     },
     {
-      pillarTitle: "05 AUTOMATE & LEARN",
+      pillarTitle: "04 FINANCE & ANALYTICS",
       items: [
-        { path: "/ai", label: "Saathi 12-AI Team", icon: Bot, roles: ["Store Owner", "Admin", "Manager", "Salesman", "Warehouse Worker", "Accountant"] },
+        { path: "/finance", label: "Finance & Cash Flow", icon: DollarSign, roles: ["Store Owner", "Admin", "Accountant"] },
+        { path: "/analytics", label: "Analytics & Forecasts", icon: BarChart3, roles: ["Store Owner", "Admin", "Manager", "Accountant"] }
+      ]
+    },
+    {
+      pillarTitle: "05 SAATHI & SETTINGS",
+      items: [
+        { path: "/ai", label: "Saathi Co-pilot", icon: Bot, roles: ["Store Owner", "Admin", "Manager", "Salesman", "Warehouse Worker", "Accountant"] },
         { path: "/automations", label: "SOP Automations", icon: Sliders, roles: ["Store Owner", "Admin", "Manager"] },
-        { path: "/help", label: "Help & Learn Center", icon: HelpCircle, roles: ["Store Owner", "Admin", "Manager", "Salesman", "Warehouse Worker", "Accountant"] }
+        { path: "/integrations", label: "Integrations", icon: Sliders, roles: ["Store Owner", "Admin"] },
+        { path: "/help", label: "Help & Walkthrough", icon: HelpCircle, roles: ["Store Owner", "Admin", "Manager", "Salesman", "Warehouse Worker", "Accountant"] }
       ]
     }
   ];
 
   return (
     <aside
+      aria-label="Primary navigation"
       style={{
         width: isCollapsed ? "72px" : "250px",
         backgroundColor: "var(--bg-surface)",
@@ -88,7 +92,6 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
       }}
     >
       <div>
-        {/* BRAND HEADER & COLLAPSE TOGGLE */}
         <div
           style={{
             padding: isCollapsed ? "16px 8px" : "16px 18px",
@@ -104,7 +107,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
                 V
               </div>
               <span style={{ fontSize: "15px", fontWeight: "800", color: "var(--text-main)", letterSpacing: "-0.01em" }}>
-                VyapaarSaathi OS
+                VyapaarSaathi
               </span>
             </div>
           )}
@@ -114,20 +117,22 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
             onClick={() => setIsCollapsed(!isCollapsed)}
             className="btn btn-ghost"
             style={{ padding: "4px" }}
-            title={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
           </button>
         </div>
 
-        {/* ROLE & LANGUAGE SELECTORS */}
         {!isCollapsed && (
           <div style={{ padding: "10px 14px", borderBottom: "1px solid var(--border-color)", display: "flex", flexDirection: "column", gap: "6px" }}>
             <div>
-              <label style={{ fontSize: "9px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)" }}>Active Role</label>
+              <label htmlFor="role-select" style={{ fontSize: "10px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)" }}>
+                Active Role
+              </label>
               <select
+                id="role-select"
                 className="input-field"
-                style={{ padding: "3px 6px", fontSize: "11px", marginTop: "2px" }}
+                style={{ padding: "4px 6px", fontSize: "11px", marginTop: "2px" }}
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
               >
@@ -141,10 +146,13 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
             </div>
 
             <div>
-              <label style={{ fontSize: "9px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)" }}>Language</label>
+              <label htmlFor="lang-select" style={{ fontSize: "10px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)" }}>
+                Language
+              </label>
               <select
+                id="lang-select"
                 className="input-field"
-                style={{ padding: "3px 6px", fontSize: "11px", marginTop: "2px" }}
+                style={{ padding: "4px 6px", fontSize: "11px", marginTop: "2px" }}
                 value={lang}
                 onChange={(e) => {
                   const selectedLang = e.target.value;
@@ -165,8 +173,7 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           </div>
         )}
 
-        {/* NAVIGATION PILLARS */}
-        <nav style={{ padding: "10px 8px", display: "flex", flexDirection: "column", gap: "12px", maxHeight: "calc(100vh - 180px)", overflowY: "auto" }}>
+        <nav style={{ padding: "10px 8px", display: "flex", flexDirection: "column", gap: "12px", maxHeight: "calc(100vh - 190px)", overflowY: "auto" }}>
           {pillarNavGroups.map((group, gIdx) => {
             const visibleItems = group.items.filter((item) => item.roles.includes(role));
             if (visibleItems.length === 0) return null;
@@ -209,9 +216,12 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
       </div>
 
       {!isCollapsed && (
-        <div style={{ padding: "10px 14px", borderTop: "1px solid var(--border-color)", fontSize: "11px", color: "var(--text-muted)" }}>
+        <div style={{ padding: "10px 14px", borderTop: "1px solid var(--border-color)", fontSize: "11px", color: "var(--text-muted)", display: "flex", justifyContent: "space-between" }}>
+          <NavLink to="/preferences" style={{ color: "var(--text-muted)", textDecoration: "none" }}>
+            Preferences
+          </NavLink>
           <NavLink to="/onboarding" style={{ color: "var(--text-muted)", textDecoration: "none" }}>
-            ⚙️ Setup Wizard
+            Setup
           </NavLink>
         </div>
       )}
