@@ -147,7 +147,7 @@ export const InventoryCubeCanvas3D = () => {
             3D Interactive Inventory Stack Visualizer
           </div>
           <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>
-            Real-time isometric 3D height scaling for Kapda Mafia & Shoe Mafia stock levels
+            Simulated isometric 3D height scaling for active workspace stock levels
           </div>
         </div>
         <span className="status-badge badge-primary" style={{ fontSize: "10px" }}>3D Isometric Rendering</span>

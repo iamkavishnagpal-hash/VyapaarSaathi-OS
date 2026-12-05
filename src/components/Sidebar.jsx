@@ -21,7 +21,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Upload,
-  ClipboardList
+  ClipboardList,
+  Building2,
+  ShieldCheck,
+  Store,
+  CreditCard
 } from "lucide-react";
 
 export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
@@ -70,7 +74,11 @@ export const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
       items: [
         { path: "/ai", label: "Saathi Co-pilot", icon: Bot, roles: ["Store Owner", "Admin", "Manager", "Salesman", "Warehouse Worker", "Accountant"] },
         { path: "/automations", label: "SOP Automations", icon: Sliders, roles: ["Store Owner", "Admin", "Manager"] },
+        { path: "/suppliers", label: "Suppliers", icon: Building2, roles: ["Store Owner", "Admin", "Manager"] },
+        { path: "/stores", label: "Stores & Registers", icon: Store, roles: ["Store Owner", "Admin", "Manager"] },
+        { path: "/roles", label: "Users & Roles (RBAC)", icon: ShieldCheck, roles: ["Store Owner", "Admin"] },
         { path: "/integrations", label: "Integrations", icon: Sliders, roles: ["Store Owner", "Admin"] },
+        { path: "/billing", label: "Workspace Plan", icon: CreditCard, roles: ["Store Owner", "Admin"] },
         { path: "/help", label: "Help & Walkthrough", icon: HelpCircle, roles: ["Store Owner", "Admin", "Manager", "Salesman", "Warehouse Worker", "Accountant"] }
       ]
     }

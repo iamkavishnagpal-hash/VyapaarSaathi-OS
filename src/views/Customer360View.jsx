@@ -1,13 +1,16 @@
 import React, { useState } from "react";
 import { useRetail } from "../context/RetailContext";
 import { Users, MessageSquare, ShoppingBag, Store, Calendar, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { formatINR } from "../services/dataAdapter.js";
 
 export const Customer360View = () => {
-  const { customers, addToast } = useRetail();
+  const { customers, orders = [], addToast } = useRetail();
 
   const [selectedCustId, setSelectedCustId] = useState(customers[0]?.id || "cust-1");
 
   const activeCust = customers.find((c) => c.id === selectedCustId) || customers[0];
+  const customerOrders = orders.filter((o) => o.customerName === activeCust?.name);
+  const latestOrder = customerOrders[0];
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -71,7 +74,9 @@ export const Customer360View = () => {
 
             <div style={{ textAlign: "right" }}>
               <div style={{ fontSize: "10px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)" }}>Lifetime Spend</div>
-              <div style={{ fontSize: "18px", fontWeight: "800", color: "var(--primary)" }}>${activeCust?.totalSpend?.toFixed(2) || "1,240.00"}</div>
+              <div style={{ fontSize: "18px", fontWeight: "800", color: "var(--primary)" }}>
+                {formatINR(Number.isFinite(Number(activeCust?.totalSpend)) ? Number(activeCust.totalSpend) : 0)}
+              </div>
             </div>
           </div>
 
@@ -84,7 +89,9 @@ export const Customer360View = () => {
                   <span style={{ fontSize: "13px", fontWeight: "800", color: "var(--text-main)" }}>AI Customer Retention Insight</span>
                 </div>
                 <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "4px" }}>
-                  Customer usually reorders Maggi 70g & Sugar every ~28 days. Last purchase was 26 days ago.
+                  {latestOrder
+                    ? `Latest demo order ${latestOrder.orderNumber} (${latestOrder.channel}) included ${latestOrder.items?.[0]?.title || "Northstar Streetwear items"} — ${latestOrder.orderStatus} / ${latestOrder.paymentStatus}.`
+                    : "No recorded demo orders yet for this customer in the Northstar Streetwear workspace."}
                 </div>
               </div>
 
@@ -107,30 +114,45 @@ export const Customer360View = () => {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-              {[
-                { date: "Yesterday, 4:15 PM", channel: "WhatsApp Commerce", desc: "Inquired stock for Sony WH-1000XM5 and confirmed order #WA-9821 ($5.20)" },
-                { date: "Aug 2, 2026", channel: "Physical Store POS", desc: "Walk-in store purchase. Paid $142.50 via UPI. Invoice #ROS-4819" },
-                { date: "Jul 14, 2026", channel: "Brand Online Store", desc: "Online web order #ORD-3019 ($89.00). Shipped via BlueDart" }
-              ].map((ev, idx) => (
+              {customerOrders.length === 0 ? (
                 <div
-                  key={idx}
                   style={{
-                    padding: "10px 12px",
+                    padding: "12px",
                     borderRadius: "var(--radius-xs)",
                     backgroundColor: "var(--bg-elevated)",
                     border: "1px solid var(--border-color)",
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center"
+                    fontSize: "12px",
+                    color: "var(--text-muted)"
                   }}
                 >
-                  <div>
-                    <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--text-main)" }}>{ev.desc}</div>
-                    <div style={{ fontSize: "10px", color: "var(--text-muted)", marginTop: "2px" }}>{ev.date}</div>
-                  </div>
-                  <span className="status-badge badge-primary">{ev.channel}</span>
+                  No recorded demo orders for {activeCust?.name || "this customer"} yet.
                 </div>
-              ))}
+              ) : (
+                customerOrders.map((ord) => (
+                  <div
+                    key={ord.id}
+                    style={{
+                      padding: "10px 12px",
+                      borderRadius: "var(--radius-xs)",
+                      backgroundColor: "var(--bg-elevated)",
+                      border: "1px solid var(--border-color)",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center"
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: "12px", fontWeight: "700", color: "var(--text-main)" }}>
+                        Order {ord.orderNumber} — {ord.items?.map((i) => `${i.title} x${i.qty}`).join(", ") || `${ord.itemCount || 1} item(s)`} ({formatINR(ord.totalAmount)})
+                      </div>
+                      <div style={{ fontSize: "10px", color: "var(--text-muted)", marginTop: "2px" }}>
+                        {ord.date} • {ord.paymentMethod} • {ord.orderStatus} ({ord.paymentStatus})
+                      </div>
+                    </div>
+                    <span className="status-badge badge-primary">{ord.channel}</span>
+                  </div>
+                ))
+              )}
             </div>
           </div>
 

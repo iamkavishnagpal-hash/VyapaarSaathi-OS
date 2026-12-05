@@ -1,6 +1,7 @@
 import React from "react";
 import { useRetail } from "../context/RetailContext";
 import { BarChart3, TrendingUp, DollarSign, Package, ShoppingBag, ArrowUpRight } from "lucide-react";
+import { formatINR } from "../services/dataAdapter.js";
 
 export const AnalyticsView = () => {
   const { products, orders } = useRetail();
@@ -30,13 +31,13 @@ export const AnalyticsView = () => {
       <div className="grid-12">
         <div className="col-3 card-panel">
           <span style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)" }}>Gross Sales Value</span>
-          <div className="kpi-text" style={{ marginTop: "4px" }}>${totalRev.toLocaleString("en-US", { minimumFractionDigits: 2 })}</div>
+          <div className="kpi-text" style={{ marginTop: "4px" }}>{formatINR(totalRev)}</div>
           <span style={{ fontSize: "11px", color: "var(--success)" }}>+18.4% vs last period</span>
         </div>
 
         <div className="col-3 card-panel">
           <span style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)" }}>Average Order Value (AOV)</span>
-          <div className="kpi-text" style={{ marginTop: "4px" }}>${orders.length ? (totalRev / orders.length).toFixed(2) : "0.00"}</div>
+          <div className="kpi-text" style={{ marginTop: "4px" }}>{formatINR(orders.length ? totalRev / orders.length : 0)}</div>
           <span style={{ fontSize: "11px", color: "var(--text-muted)" }}>Across {orders.length} transactions</span>
         </div>
 
@@ -69,7 +70,7 @@ export const AnalyticsView = () => {
                 <div key={cat} style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
                     <span style={{ fontWeight: "600", color: "var(--text-main)" }}>{cat}</span>
-                    <span style={{ color: "var(--text-muted)" }}>${val.toLocaleString("en-US", { minimumFractionDigits: 2 })} ({pct}%)</span>
+                    <span style={{ color: "var(--text-muted)" }}>{formatINR(val)} ({pct}%)</span>
                   </div>
                   <div style={{ width: "100%", height: "6px", backgroundColor: "var(--bg-elevated)", borderRadius: "3px", overflow: "hidden" }}>
                     <div style={{ width: `${pct}%`, height: "100%", backgroundColor: "var(--primary)" }} />

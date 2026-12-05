@@ -156,10 +156,10 @@ export const GlobalNodeNetworkCanvas = () => {
             Omni-Channel Sync Network
           </div>
           <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>
-            Monochromatic data stream connecting 10 active commerce nodes to Centralized Inventory
+            Simulated data stream illustrating 10 commerce nodes connected to centralized inventory
           </div>
         </div>
-        <span className="status-badge badge-primary" style={{ fontSize: "10px" }}>● 10 Nodes Connected</span>
+        <span className="status-badge badge-primary" style={{ fontSize: "10px" }}>● 10 Nodes (Demo Simulation)</span>
       </div>
 
       <canvas ref={canvasRef} style={{ width: "100%", height: "220px", display: "block" }} />

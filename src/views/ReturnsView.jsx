@@ -1,6 +1,7 @@
 import React from "react";
 import { useRetail } from "../context/RetailContext";
 import { RotateCcw, Plus, CheckCircle2, ShieldAlert } from "lucide-react";
+import { formatINR } from "../services/dataAdapter.js";
 
 export const ReturnsView = () => {
   const { returns, addToast } = useRetail();
@@ -44,7 +45,7 @@ export const ReturnsView = () => {
                 <td>{ret.date}</td>
                 <td style={{ fontWeight: "600" }}>{ret.productTitle}</td>
                 <td style={{ fontSize: "12px", color: "var(--text-muted)" }}>{ret.reason}</td>
-                <td style={{ fontWeight: "700", color: "var(--text-main)" }}>${ret.refundAmount.toFixed(2)}</td>
+                <td style={{ fontWeight: "700", color: "var(--text-main)" }}>{formatINR(ret.refundAmount)}</td>
                 <td>
                   <span className="status-badge badge-success">{ret.status}</span>
                 </td>
