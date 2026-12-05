@@ -230,6 +230,12 @@ body {
   .col-2 {
     grid-column: span 12;
   }
+  .view-content {
+    padding: 14px;
+  }
+  .card-panel {
+    padding: 14px;
+  }
 }
 
 /* TYPOGRAPHY */

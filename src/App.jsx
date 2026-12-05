@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, LayoutGroup } from "framer-motion";
 import { RetailProvider, useRetail } from "./context/RetailContext";
@@ -60,8 +60,20 @@ const AnimatedPageWrapper = ({ children }) => {
 };
 
 const MainLayout = () => {
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(
+    () => typeof window !== "undefined" && window.innerWidth <= 768
+  );
   const location = useLocation();
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth <= 768) {
+        setIsSidebarCollapsed(true);
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   return (
     <LayoutGroup>
