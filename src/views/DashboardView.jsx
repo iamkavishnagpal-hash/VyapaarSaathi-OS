@@ -51,8 +51,7 @@ export const DashboardView = () => {
       <div
         className="card-panel"
         style={{
-          borderLeft: "4px solid var(--primary)",
-          padding: "20px 24px"
+          borderLeft: "4px solid var(--primary)"
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px" }}>
@@ -201,10 +200,11 @@ export const DashboardView = () => {
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
+                      flexWrap: "wrap",
                       gap: "10px"
                     }}
                   >
-                    <div>
+                    <div style={{ flex: "1 1 180px", minWidth: 0, overflowWrap: "anywhere" }}>
                       <div style={{ fontSize: "13px", fontWeight: "700", color: "var(--text-main)" }}>
                         {ord.orderNumber} • {ord.customerName}
                       </div>
@@ -212,7 +212,7 @@ export const DashboardView = () => {
                         {ord.channel} • {loc?.code || ord.storeId} • Order: {ord.orderStatus}
                       </div>
                     </div>
-                    <div style={{ textAlign: "right" }}>
+                    <div style={{ textAlign: "right", flexShrink: 0 }}>
                       <div style={{ fontSize: "13px", fontWeight: "800", color: "var(--text-main)" }}>
                         {formatINR(ord.totalAmount)}
                       </div>
@@ -284,7 +284,7 @@ export const DashboardView = () => {
                   cursor: "pointer"
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
                   <span style={{ fontSize: "13px", fontWeight: "700", color: "var(--text-main)" }}>{pack.name}</span>
                   <span className={`status-badge ${pack.status === "ACTIVE_DEMO" ? "badge-success" : "badge-muted"}`}>
                     {pack.statusLabel}
