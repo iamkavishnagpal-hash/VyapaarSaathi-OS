@@ -1,24 +1,29 @@
 :root {
-  /* Core Brand Surfaces & Ink (WCAG 2.1 AA/AAA verified) */
+  /* Locked Hybrid Brand Palette (Deep Navy + Electric Blue + Warm Light Surfaces) */
+  --brand-navy: #0B1220;
   --brand-obsidian: #171C1B;
-  --brand-obsidian-soft: #202725;
-  --brand-obsidian-border: rgba(245, 241, 232, 0.14);
+  --brand-navy-elevated: #111A2E;
+  --brand-dark-border: rgba(248, 250, 252, 0.12);
+  --border-dark: rgba(248, 250, 252, 0.12);
+
+  --brand-blue: #2563EB;
+  --brand-blue-bright: #3B82F6;
+  --brand-sky: #60A5FA;
+  --brand-cyan: #67E8F9;
 
   --brand-porcelain: #F5F1E8;
-  --brand-porcelain-soft: #EBE5D8;
-  --brand-porcelain-border: rgba(23, 28, 27, 0.14);
+  --brand-brass-ink: #2563EB;
+  --brand-white: #FFFFFF;
+  --surface-white: #FFFFFF;
+  --brand-light-soft: #F1F5F9;
+  --brand-light-border: rgba(11, 18, 32, 0.12);
+  --border-light: rgba(11, 18, 32, 0.12);
+  --border-warm: rgba(23, 28, 27, 0.12);
 
-  --brand-brass: #B58A55;
-  --brand-brass-ink: #8A6232;
-
-  --brand-olive: #777D70;
-  --brand-olive-ink: #575D52;
-  --brand-olive-light: #A9AFA3;
-
-  --status-implemented: #1D6F4E;
-  --status-demo: #8A6232;
-  --status-partial: #6B5B35;
-  --status-planned: #575D52;
+  --text-light-main: #F8FAFC;
+  --text-light-muted: #94A3B8;
+  --text-dark-main: #0B1220;
+  --text-dark-muted: #475569;
 
   /* Typography */
   --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
@@ -26,7 +31,7 @@
   --font-editorial: 'DM Serif Display', Georgia, serif;
 
   /* Type Scale */
-  --text-hero: clamp(2.125rem, 4.2vw, 3.5rem);
+  --text-hero: clamp(2.25rem, 4.4vw, 3.75rem);
   --text-h1: clamp(1.75rem, 3.2vw, 2.625rem);
   --text-h2: clamp(1.5rem, 2.4vw, 2rem);
   --text-h3: clamp(1.125rem, 1.6vw, 1.375rem);
@@ -40,12 +45,14 @@
   --gutter: 24px;
   --section-py: 96px;
   --radius-sm: 8px;
-  --radius-md: 12px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
-  /* Motion */
+  /* Motion (Balanced) */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-micro: 180ms;
-  --dur-ui: 320ms;
+  --dur-micro: 150ms;
+  --dur-ui: 260ms;
+  --dur-reveal: 450ms;
 }
 
 @media (max-width: 1024px) {

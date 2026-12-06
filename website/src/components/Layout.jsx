@@ -1,13 +1,18 @@
 import React, { useState, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { NAV_LINKS, FOOTER_COLUMNS } from "../data/siteContent.js";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { APP_URL, NAV_LINKS, FOOTER_COLUMNS } from "../data/siteContent.js";
 
 const BrandMark = () => (
-  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style={{ flexShrink: 0 }}>
-    <rect width="32" height="32" rx="6" fill="#171C1B" />
-    <rect x="4.5" y="4.5" width="23" height="23" rx="4" fill="none" stroke="#B58A55" strokeWidth="1.5" />
-    <path d="M10.5 11L16 22L21.5 11" fill="none" stroke="#F5F1E8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <defs>
+      <linearGradient id="vsBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#2563EB" />
+        <stop offset="100%" stopColor="#67E8F9" />
+      </linearGradient>
+    </defs>
+    <rect width="32" height="32" rx="8" fill="#0F172A" stroke="rgba(96, 165, 250, 0.35)" strokeWidth="1" />
+    <path d="M9.5 10.5L16 22.5L22.5 10.5" fill="none" stroke="url(#vsBrandGrad)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -31,9 +36,9 @@ export const Layout = ({ children }) => {
           position: "sticky",
           top: 0,
           zIndex: 50,
-          backgroundColor: "rgba(245, 241, 232, 0.94)",
-          backdropFilter: "blur(8px)",
-          borderBottom: "1px solid var(--brand-porcelain-border)"
+          backgroundColor: "rgba(11, 18, 32, 0.88)",
+          backdropFilter: "blur(14px)",
+          borderBottom: "1px solid var(--border-dark)"
         }}
       >
         <div
@@ -53,7 +58,7 @@ export const Layout = ({ children }) => {
               alignItems: "center",
               gap: "10px",
               textDecoration: "none",
-              color: "var(--brand-obsidian)"
+              color: "var(--text-light-main)"
             }}
           >
             <BrandMark />
@@ -64,10 +69,10 @@ export const Layout = ({ children }) => {
               <span
                 style={{
                   fontSize: "11px",
-                  fontWeight: 600,
+                  fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
-                  color: "var(--brand-olive-ink)"
+                  color: "var(--brand-cyan)"
                 }}
               >
                 Business OS
@@ -75,7 +80,7 @@ export const Layout = ({ children }) => {
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="desktop-nav" style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+          <nav aria-label="Primary" className="desktop-nav" style={{ display: "flex", alignItems: "center", gap: "22px" }}>
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.path}
@@ -83,10 +88,11 @@ export const Layout = ({ children }) => {
                 style={({ isActive }) => ({
                   fontSize: "14px",
                   fontWeight: isActive ? 600 : 500,
-                  color: isActive ? "var(--brand-obsidian)" : "var(--brand-olive-ink)",
+                  color: isActive ? "var(--text-light-main)" : "var(--text-light-muted)",
                   textDecoration: "none",
-                  borderBottom: isActive ? "2px solid var(--brand-brass-ink)" : "2px solid transparent",
-                  padding: "6px 0"
+                  borderBottom: isActive ? "2px solid var(--brand-sky)" : "2px solid transparent",
+                  padding: "6px 0",
+                  transition: "color 150ms ease"
                 })}
               >
                 {item.label}
@@ -95,12 +101,18 @@ export const Layout = ({ children }) => {
           </nav>
 
           <div className="desktop-nav" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <Link to="/book-a-demo" className="btn btn-light-secondary" style={{ minHeight: "40px", padding: "0 14px", fontSize: "14px" }}>
-              Book a Walkthrough
+            <Link to="/book-a-demo" className="btn btn-dark-secondary" style={{ minHeight: "40px", padding: "0 14px", fontSize: "13px" }}>
+              Book Walkthrough
             </Link>
-            <Link to="/early-access" className="btn btn-light-primary" style={{ minHeight: "40px", padding: "0 16px", fontSize: "14px" }}>
-              Get Early Access
-            </Link>
+            <a
+              href={APP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-blue-primary"
+              style={{ minHeight: "40px", padding: "0 16px", fontSize: "13px" }}
+            >
+              Live Demo <ArrowUpRight size={15} />
+            </a>
           </div>
 
           <button
@@ -116,9 +128,9 @@ export const Layout = ({ children }) => {
               width: "44px",
               height: "44px",
               borderRadius: "8px",
-              border: "1px solid var(--brand-porcelain-border)",
-              background: "transparent",
-              color: "var(--brand-obsidian)",
+              border: "1px solid var(--border-dark)",
+              background: "rgba(15, 23, 42, 0.7)",
+              color: "var(--text-light-main)",
               cursor: "pointer"
             }}
           >
@@ -130,8 +142,8 @@ export const Layout = ({ children }) => {
           <div
             className="mobile-drawer"
             style={{
-              borderTop: "1px solid var(--brand-porcelain-border)",
-              backgroundColor: "var(--brand-porcelain)",
+              borderTop: "1px solid var(--border-dark)",
+              backgroundColor: "var(--brand-navy)",
               padding: "16px 20px 24px"
             }}
           >
@@ -146,21 +158,21 @@ export const Layout = ({ children }) => {
                     alignItems: "center",
                     fontSize: "16px",
                     fontWeight: 500,
-                    color: "var(--brand-obsidian)",
+                    color: "var(--text-light-main)",
                     textDecoration: "none",
-                    borderBottom: "1px solid rgba(23, 28, 27, 0.08)"
+                    borderBottom: "1px solid rgba(148, 163, 184, 0.14)"
                   }}
                 >
                   {item.label}
                 </Link>
               ))}
               <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "16px" }}>
-                <Link to="/book-a-demo" className="btn btn-light-secondary">
+                <Link to="/book-a-demo" className="btn btn-dark-secondary">
                   Book a Product Walkthrough
                 </Link>
-                <Link to="/early-access" className="btn btn-light-primary">
-                  Get Early Access
-                </Link>
+                <a href={APP_URL} target="_blank" rel="noreferrer" className="btn btn-blue-primary">
+                  Explore Live Demo <ArrowUpRight size={16} />
+                </a>
               </div>
             </nav>
           </div>
@@ -178,37 +190,37 @@ export const Layout = ({ children }) => {
         {children}
       </main>
 
-      <footer className="surface-obsidian" style={{ borderTop: "1px solid var(--brand-obsidian-border)", padding: "64px 0 40px" }}>
+      <footer className="surface-dark" style={{ borderTop: "1px solid var(--border-dark)", padding: "64px 0 40px" }}>
         <div className="container">
           <div className="grid-12" style={{ marginBottom: "48px" }}>
             <div className="span-4">
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "14px" }}>
                 <BrandMark />
-                <span className="font-display" style={{ fontSize: "18px", fontWeight: 700, color: "var(--brand-porcelain)" }}>
+                <span className="font-display" style={{ fontSize: "18px", fontWeight: 700, color: "var(--text-light-main)" }}>
                   VyapaarSaathi
                 </span>
               </div>
-              <p className="muted-dark" style={{ fontSize: "14px", maxWidth: "300px", margin: "0 0 12px 0" }}>
-                Universal Business Management Operating System — one connected workspace with human-gated operational controls.
+              <p className="muted-dark" style={{ fontSize: "14px", maxWidth: "320px", margin: "0 0 12px 0", lineHeight: 1.6 }}>
+                Universal Business Management Operating System — one connected workspace for operations, inventory, orders, finance, and human-gated AI.
               </p>
               <p className="muted-dark" style={{ fontSize: "12px", margin: 0 }}>
-                Working codename: VyapaarSaathi Business OS. Proposed domains: www.vyapaarsaathi.com &amp; app.vyapaarsaathi.com.
+                Stage 0 Public Preview · Synthetic Northstar Streetwear demo workspace.
               </p>
             </div>
 
             {FOOTER_COLUMNS.map((col) => (
-              <div key={col.heading} className="span-2" style={{ gridColumn: "span 2" }}>
+              <div key={col.title} className="span-2" style={{ gridColumn: "span 2" }}>
                 <div
                   style={{
                     fontSize: "12px",
-                    fontWeight: 600,
+                    fontWeight: 700,
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
-                    color: "var(--brand-brass)",
+                    color: "var(--brand-cyan)",
                     marginBottom: "14px"
                   }}
                 >
-                  {col.heading}
+                  {col.title}
                 </div>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
                   {col.links.map((lnk) => (
@@ -217,7 +229,7 @@ export const Layout = ({ children }) => {
                         to={lnk.path}
                         style={{
                           fontSize: "14px",
-                          color: "var(--brand-olive-light)",
+                          color: "var(--text-light-muted)",
                           textDecoration: "none"
                         }}
                       >
@@ -232,18 +244,18 @@ export const Layout = ({ children }) => {
 
           <div
             style={{
-              borderTop: "1px solid var(--brand-obsidian-border)",
+              borderTop: "1px solid var(--border-dark)",
               paddingTop: "24px",
               display: "flex",
               flexWrap: "wrap",
               justifyContent: "space-between",
               gap: "12px",
               fontSize: "13px",
-              color: "var(--brand-olive-light)"
+              color: "var(--text-light-muted)"
             }}
           >
-            <span>VyapaarSaathi Business OS — Stage 0 Public Website Foundation (Milestone C)</span>
-            <span>All product previews use synthetic Northstar Streetwear demo fixtures.</span>
+            <span>VyapaarSaathi Business OS</span>
+            <span>Interactive Demo Preview — Synthetic Data (Northstar Streetwear)</span>
           </div>
         </div>
       </footer>

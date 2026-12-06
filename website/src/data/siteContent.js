@@ -1,53 +1,49 @@
-// Configurable verified public contact email. Leave empty until a real address is supplied.
+import { SCREENSHOT_ASSETS } from "../assets/screenshotsBundle.js";
+import {
+  heroFounder,
+  founderFashion,
+  founderFood,
+  founderDistribution,
+  founderEpc,
+  founderFinance
+} from "../assets/charactersBundle.js";
+
 export const PUBLIC_CONTACT_EMAIL = "";
+export const APP_URL = "https://vyapaar-saathi-os.vercel.app/";
 
 export const NAV_LINKS = [
   { label: "Platform", path: "/platform" },
-  { label: "Features", path: "/features" },
-  { label: "Solutions", path: "/solutions" },
-  { label: "Developers", path: "/developers" },
-  { label: "Company", path: "/company" },
-  { label: "Investors", path: "/investors" }
+  { label: "Industries", path: "/industries" },
+  { label: "AI & Governance", path: "/ai-governance" },
+  { label: "Product Tour", path: "/product-tour" },
+  { label: "Early Access", path: "/pricing" }
 ];
 
 export const FOOTER_COLUMNS = [
   {
-    heading: "Platform",
+    title: "Platform",
     links: [
-      { label: "Platform Overview", path: "/platform" },
-      { label: "Features", path: "/features" },
-      { label: "How It Works", path: "/how-it-works" },
-      { label: "Pricing", path: "/pricing" }
+      { label: "Operating Foundation", path: "/platform" },
+      { label: "Interactive Tour", path: "/product-tour" },
+      { label: "AI & R0–R4 Governance", path: "/ai-governance" },
+      { label: "Roadmap & Status", path: "/architecture-roadmap" }
     ]
   },
   {
-    heading: "Solutions",
+    title: "Solutions",
     links: [
-      { label: "Retail & Omnichannel", path: "/solutions/retail" },
-      { label: "Engineering / EPC", path: "/solutions/engineering" },
-      { label: "Food & QSR", path: "/solutions/food" },
-      { label: "Trading & Distribution", path: "/solutions/distribution" },
-      { label: "Manufacturing", path: "/solutions/manufacturing" },
-      { label: "Services & Agencies", path: "/solutions/services" }
+      { label: "Industry Packs", path: "/industries" },
+      { label: "Early Access & Pilot", path: "/pricing" },
+      { label: "About VyapaarSaathi", path: "/about" }
     ]
   },
   {
-    heading: "Developers & Company",
-    links: [
-      { label: "Developers", path: "/developers" },
-      { label: "Resources", path: "/resources" },
-      { label: "Company", path: "/company" },
-      { label: "Investors", path: "/investors" }
-    ]
-  },
-  {
-    heading: "Connect & Legal",
+    title: "Connect",
     links: [
       { label: "Book a Walkthrough", path: "/book-a-demo" },
-      { label: "Get Early Access", path: "/early-access" },
       { label: "Contact", path: "/contact" },
-      { label: "Privacy", path: "/privacy" },
-      { label: "Terms", path: "/terms" }
+      { label: "Privacy Policy", path: "/privacy" },
+      { label: "Terms of Use", path: "/terms" }
     ]
   }
 ];
@@ -56,195 +52,460 @@ export const SCREENSHOT_PREVIEWS = [
   {
     id: "dashboard",
     label: "Command Centre",
-    route: "/dashboard",
+    title: "Owner Command Centre",
     status: "DEMO",
     src: "/screenshots/01-dashboard.png",
-    alt: "VyapaarSaathi Owner Command Centre showing synthetic Northstar Streetwear demo KPIs in INR",
-    caption: "Unified operational pulse across today's sales, pending actions, low-stock SKUs, and business pack selection.",
-    hotspots: ["INR KPI Drill-down", "Action Center Alerts", "Industry Pack Switcher"]
+    bundledSrc: SCREENSHOT_ASSETS.dashboard,
+    caption: "Unified daily pulse showing today's sales, pending orders, low-stock SKUs, R3 approvals, and AI Action Center.",
+    workspaceNote: "Interactive Demo Preview — Synthetic Data (Northstar Streetwear)"
   },
   {
     id: "inventory",
     label: "Inventory",
-    route: "/inventory",
-    status: "DEMO",
+    title: "Inventory by Location",
+    status: "IMPLEMENTED",
     src: "/screenshots/02-inventory.png",
-    alt: "VyapaarSaathi Inventory by Location showing On-Hand, Reserved, and Available stock",
-    caption: "Location-level stock tracking separating On-Hand, Reserved, In-Transit, and Available units.",
-    hotspots: ["Location Filters (NS-DEL / NS-BLR / NS-WH1)", "Available = On-Hand - Reserved"]
+    bundledSrc: SCREENSHOT_ASSETS.inventory,
+    caption: "Multi-location stock tracking across flagship stores and warehouses with reorder thresholds and SKU lookup.",
+    workspaceNote: "Interactive Demo Preview — Synthetic Data"
   },
   {
     id: "orders",
-    label: "Order Center",
-    route: "/orders",
-    status: "DEMO",
+    label: "Orders",
+    title: "Order-to-Fulfillment",
+    status: "IMPLEMENTED",
     src: "/screenshots/03-orders.png",
-    alt: "VyapaarSaathi Order-to-Fulfillment view with separate order and payment status lifecycles",
-    caption: "Decoupled fulfillment and payment state machines prevent premature dispatch or false settlement.",
-    hotspots: ["Independent Order vs Payment Status", "Reservation Lock Tracking"]
+    bundledSrc: SCREENSHOT_ASSETS.orders,
+    caption: "End-to-end order lifecycle from confirmation and packing verification to dispatch and returns.",
+    workspaceNote: "Interactive Demo Preview — Synthetic Data"
   },
   {
     id: "purchases",
-    label: "Purchases & R3 Gate",
-    route: "/purchases",
-    status: "DEMO",
+    label: "Purchases & R3",
+    title: "Purchases & R3 Drafts",
+    status: "IMPLEMENTED",
     src: "/screenshots/04-purchases-r3.png",
-    alt: "VyapaarSaathi Purchase Drafts with R3 role gating and payload hash verification",
-    caption: "AI-prepared replenishment drafts require authorized role sign-off bound to a canonical payload hash.",
-    hotspots: ["R3 Risk Tier Badge", "Role-Restricted Approval", "Demo Payload Hash"]
+    bundledSrc: SCREENSHOT_ASSETS.purchases,
+    caption: "Supplier purchase orders gated by R3 human approval before inventory commitment or vendor dispatch.",
+    workspaceNote: "Interactive Demo Preview — Synthetic Data"
   },
   {
     id: "finance",
     label: "Finance",
-    route: "/finance",
-    status: "PARTIAL",
+    title: "Finance & Receivables",
+    status: "DEMO",
     src: "/screenshots/05-finance.png",
-    alt: "VyapaarSaathi Finance and Expense Ledger in INR",
-    caption: "Cash flow, expense ledger, and P&L overview in INR. Canonical Frappe/ERPNext GL sync is planned.",
-    hotspots: ["INR Revenue & Expense Summary", "Expense Entry & Simulated OCR"]
+    bundledSrc: SCREENSHOT_ASSETS.finance,
+    caption: "Receivables tracking, GST-ready invoice totals in INR, and overdue payment visibility.",
+    workspaceNote: "Interactive Demo Preview — Synthetic Data"
   },
   {
-    id: "ai",
-    label: "Saathi Co-pilot",
-    route: "/ai",
+    id: "ai-center",
+    label: "Saathi AI",
+    title: "Saathi AI Command Center",
     status: "DEMO",
     src: "/screenshots/06-ai-center.png",
-    alt: "VyapaarSaathi Saathi Co-pilot showing 6 specialist agents and Demo-Scripted responses",
-    caption: "Six specialist agents (ARJUN, MAYA, NETRA, CHANAKYA, PHANTOM, DHRUV) cite workspace records and propose drafts.",
-    hotspots: ["6 Governed Agents", "Source Record Citations", "Demo-Scripted Disclosure"]
+    bundledSrc: SCREENSHOT_ASSETS["ai-center"],
+    caption: "Six domain-aware AI assistants proposing structured drafts and operational recommendations under R0–R4 rules.",
+    workspaceNote: "Interactive Demo Preview — Synthetic Data"
   },
   {
     id: "preferences",
-    label: "Governance & Reset",
-    route: "/preferences",
+    label: "Preferences",
+    title: "Workspace & Role Controls",
     status: "IMPLEMENTED",
     src: "/screenshots/07-preferences.png",
-    alt: "VyapaarSaathi Preferences, Accessibility, and Demo Reset controls",
-    caption: "Theme, accessibility, reduced-motion controls, and isolated demo state reset.",
-    hotspots: ["Demo Storage Isolation", "Reduced Motion Support"]
+    bundledSrc: SCREENSHOT_ASSETS.preferences,
+    caption: "Role switching, industry pack configuration, bilingual labels, and workspace safety controls.",
+    workspaceNote: "Interactive Demo Preview — Synthetic Data"
+  }
+];
+
+export const CHARACTER_CAST = [
+  {
+    id: "d2c-founder",
+    name: "Aarav Mehta",
+    role: "D2C & Retail Founder",
+    industry: "Retail & Omnichannel",
+    image: heroFounder,
+    alt: "3D stylized portrait of an Indian D2C retail founder holding a smartphone",
+    headline: "Runs store POS, online orders, and warehouse stock from one screen.",
+    workflow: "Checks morning command centre on mobile, approves R3 restock drafts, and tracks same-day dispatch.",
+    badge: "Command Centre"
+  },
+  {
+    id: "fashion-founder",
+    name: "Ananya Kapoor",
+    role: "Fashion & Boutique Founder",
+    industry: "Fashion & Lifestyle",
+    image: founderFashion,
+    alt: "3D stylized portrait of an Indian fashion boutique founder reviewing a product tag with a tablet",
+    headline: "Turns physical garment samples into verified SKUs in seconds.",
+    workflow: "Captures hang-tag and size matrix, verifies catalog identity, and syncs boutique + online stock.",
+    badge: "Catalog & Variants"
+  },
+  {
+    id: "food-founder",
+    name: "Kabir Nair",
+    role: "Cafe & Cloud Kitchen Founder",
+    industry: "Food & QSR",
+    image: founderFood,
+    alt: "3D stylized portrait of an Indian cafe and cloud kitchen founder checking an order tablet",
+    headline: "Keeps kitchen prep, counter billing, and ingredient stock in lockstep.",
+    workflow: "Monitors high-velocity orders, tracks perishable thresholds, and closes daily shift ledgers cleanly.",
+    badge: "High-Velocity POS"
+  },
+  {
+    id: "distribution-founder",
+    name: "Vikram Sethi",
+    role: "Wholesale & Distribution Lead",
+    industry: "Wholesale & Distribution",
+    image: founderDistribution,
+    alt: "3D stylized portrait of an Indian wholesale entrepreneur scanning a parcel barcode",
+    headline: "Eliminates dispatch mismatches across godowns and B2B buyers.",
+    workflow: "Scans parcel barcodes during packing verification, tracks credit receivables, and automates reorder alerts.",
+    badge: "Barcode & Dispatch"
+  },
+  {
+    id: "epc-lead",
+    name: "Siddharth Rao",
+    role: "Engineering & EPC Project Lead",
+    industry: "Engineering / EPC",
+    image: founderEpc,
+    alt: "3D stylized portrait of an Indian EPC project manager holding a hard hat and rugged tablet",
+    headline: "Brings site procurement, material transfers, and approvals under control.",
+    workflow: "Requests site materials, routes high-value POs through R3 sign-off, and audits vendor deliveries.",
+    badge: "Site Transfers & POs"
+  },
+  {
+    id: "finance-director",
+    name: "Meera Iyer",
+    role: "Finance & Operations Director",
+    industry: "Finance & Governance",
+    image: founderFinance,
+    alt: "3D stylized portrait of an Indian female finance and operations director with a laptop",
+    headline: "Enforces approval gates and clean INR ledgers without slowing teams.",
+    workflow: "Reviews pending R3 financial drafts, reconciles expected vs. overdue payments, and audits role activity.",
+    badge: "R3 Approvals & Ledger"
+  }
+];
+
+export const CAPABILITIES_BENTO = [
+  {
+    id: "command-centre",
+    title: "Owner Command Centre",
+    summary: "Real-time daily pulse across sales, pending orders, low-stock SKUs, and approval queues.",
+    status: "DEMO",
+    span: "wide",
+    metric: "1 unified workspace"
+  },
+  {
+    id: "inventory",
+    title: "Multi-Location Inventory",
+    summary: "Track quantities across flagship stores, godowns, and transit with reorder alerts.",
+    status: "IMPLEMENTED",
+    span: "normal",
+    metric: "SKU + Bin level"
+  },
+  {
+    id: "pos-billing",
+    title: "POS Billing & GST Invoices",
+    summary: "Fast counter checkout with INR formatting, customer attach, and instant stock deduction.",
+    status: "IMPLEMENTED",
+    span: "normal",
+    metric: "Instant sync"
+  },
+  {
+    id: "orders",
+    title: "Order-to-Fulfillment",
+    summary: "Structured states from confirmation and packing verification to dispatch and returns.",
+    status: "IMPLEMENTED",
+    span: "normal",
+    metric: "Zero lost tickets"
+  },
+  {
+    id: "purchases-r3",
+    title: "Purchases & R3 Approvals",
+    summary: "Draft supplier POs automatically, then require explicit human sign-off before commitment.",
+    status: "IMPLEMENTED",
+    span: "wide",
+    metric: "Human-in-the-loop"
+  },
+  {
+    id: "finance",
+    title: "Finance & Receivables",
+    summary: "Monitor expected collections, overdue invoices, and cash-flow impact in real time.",
+    status: "DEMO",
+    span: "normal",
+    metric: "INR Ledger"
+  },
+  {
+    id: "catalog",
+    title: "Digital Product Identity",
+    summary: "Verify product completeness, attributes, HSN/tax readiness, and barcode mapping.",
+    status: "IMPLEMENTED",
+    span: "normal",
+    metric: "Verified SKUs"
+  },
+  {
+    id: "transfers",
+    title: "Stock Transfers",
+    summary: "Move inventory between branches with full dispatch and receipt audit trails.",
+    status: "IMPLEMENTED",
+    span: "normal",
+    metric: "Branch-to-branch"
+  },
+  {
+    id: "whatsapp",
+    title: "Customer 360 & WhatsApp",
+    summary: "Unified buyer history, repeat order context, and conversational commerce previews.",
+    status: "DEMO",
+    span: "normal",
+    metric: "CRM + Messaging"
+  },
+  {
+    id: "saathi-ai",
+    title: "Saathi AI Action Center",
+    summary: "Six domain specialists surface prioritized actions without silent autonomous execution.",
+    status: "DEMO",
+    span: "wide",
+    metric: "6 Domain Agents"
+  }
+];
+
+export const PRODUCT_STORY_STEPS = [
+  {
+    step: "01",
+    title: "Physical Product",
+    short: "Physical",
+    status: "IMPLEMENTED",
+    detail: "A new garment, box, or spare part arrives at your store or warehouse.",
+    output: "Raw item ready for intake"
+  },
+  {
+    step: "02",
+    title: "Camera Capture",
+    short: "Capture",
+    status: "DEMO",
+    detail: "Staff snaps the product or hang-tag from mobile or desktop intake.",
+    output: "Visual + tag frame captured"
+  },
+  {
+    step: "03",
+    title: "AI Product Understanding",
+    short: "AI Parse",
+    status: "DEMO",
+    detail: "NETRA extracts category, attributes, variants, and flags missing verification.",
+    output: "Structured attribute draft"
+  },
+  {
+    step: "04",
+    title: "Digital Product Identity",
+    short: "Identity",
+    status: "IMPLEMENTED",
+    detail: "Product record is verified with pricing, tax class, and completeness score.",
+    output: "Verified catalog master"
+  },
+  {
+    step: "05",
+    title: "SKU / Barcode",
+    short: "SKU",
+    status: "IMPLEMENTED",
+    detail: "Unique SKU and scannable barcode bind physical stock to the digital record.",
+    output: "NS-TRK-09 assigned"
+  },
+  {
+    step: "06",
+    title: "Inventory",
+    short: "Inventory",
+    status: "IMPLEMENTED",
+    detail: "Stock levels update across store and warehouse locations with reorder rules.",
+    output: "Live multi-location count"
+  },
+  {
+    step: "07",
+    title: "Orders",
+    short: "Orders",
+    status: "IMPLEMENTED",
+    detail: "POS bills and online orders reserve stock cleanly without overselling.",
+    output: "Confirmed order queue"
+  },
+  {
+    step: "08",
+    title: "Fulfilment",
+    short: "Fulfilment",
+    status: "IMPLEMENTED",
+    detail: "Packing verification and dispatch close the loop with customer tracking.",
+    output: "Verified dispatch & receipt"
+  },
+  {
+    step: "09",
+    title: "Business Intelligence",
+    short: "Intel",
+    status: "DEMO",
+    detail: "CHANAKYA & Command Centre surface margin, velocity, and restock priorities.",
+    output: "Actionable daily pulse"
+  }
+];
+
+export const SAATHI_AGENTS = [
+  {
+    code: "ARJUN",
+    domain: "Operations & Dispatch",
+    status: "DEMO",
+    focus: "Flags stuck orders, packing bottlenecks, and same-day dispatch priorities.",
+    guardrail: "Proposes dispatch batches; never ships without operator confirmation."
+  },
+  {
+    code: "MAYA",
+    domain: "Inventory & Reorder",
+    status: "DEMO",
+    focus: "Detects SKUs approaching reorder thresholds and drafts supplier PO quantities.",
+    guardrail: "Routes every restock draft through R3 purchase approval."
+  },
+  {
+    code: "NETRA",
+    domain: "Catalog & Product Identity",
+    status: "DEMO",
+    focus: "Identifies incomplete SKU metadata, missing barcodes, and verification gaps.",
+    guardrail: "Highlights catalog fixes for human review before publishing."
+  },
+  {
+    code: "CHANAKYA",
+    domain: "Finance & Margin Intel",
+    status: "DEMO",
+    focus: "Tracks expected vs. overdue receivables, cash-flow exposure, and unit margins.",
+    guardrail: "Read-only financial analysis; never alters ledger entries autonomously."
+  },
+  {
+    code: "PHANTOM",
+    domain: "Risk & Anomaly Guard",
+    status: "DEMO",
+    focus: "Spots unusual stock adjustments, high-value discounts, and return spikes.",
+    guardrail: "Escalates anomalies to Store Owner and Finance Director."
+  },
+  {
+    code: "DHRUV",
+    domain: "Approvals & Audit Trail",
+    status: "IMPLEMENTED",
+    focus: "Coordinates R0–R4 permission checks and preserves traceable decision context.",
+    guardrail: "Enforces role-based boundaries across every consequential workflow."
+  }
+];
+
+export const GOVERNANCE_TIERS = [
+  {
+    tier: "R0",
+    label: "Read-Only Visibility",
+    rule: "Safe queries, KPI summaries, and stock lookups with zero state mutation.",
+    example: "Viewing Command Centre metrics or checking branch stock."
+  },
+  {
+    tier: "R1",
+    label: "Low-Risk Drafts",
+    rule: "Reversible local drafts and catalog notes created for operator review.",
+    example: "Drafting a product description or customer follow-up note."
+  },
+  {
+    tier: "R2",
+    label: "Operational Execution",
+    rule: "Standard day-to-day workflows executed by authorized staff roles.",
+    example: "Completing a POS bill, packing verification, or stock transfer receipt."
+  },
+  {
+    tier: "R3",
+    label: "High-Impact Approval Gate",
+    rule: "Consequential financial or inventory commitments paused for explicit sign-off.",
+    example: "Approving supplier Purchase Orders or bulk inventory write-offs."
+  },
+  {
+    tier: "R4",
+    label: "Restricted Admin Control",
+    rule: "System-wide configuration, role policy changes, and sensitive overrides.",
+    example: "Modifying approval thresholds or resetting workspace state."
   }
 ];
 
 export const PLATFORM_FEATURES = [
   {
-    name: "Business Dashboard",
+    id: "command-centre",
+    title: "Owner Command Centre",
     status: "DEMO",
-    what: "Unifies sales, overdue receivables, low-stock alerts, and pending approvals in one view.",
-    why: "Eliminates daily tab-switching across accounting, chat, and spreadsheet tools.",
-    how: "Computes drill-down KPIs deterministically from the active workspace state."
+    summary: "Real-time operational summary across sales, pending orders, low-stock SKUs, and R3 approvals."
   },
   {
-    name: "Sales & Billing",
-    status: "PARTIAL",
-    what: "Supports POS cart checkout, barcode lookup, and GST-inclusive INR calculations.",
-    why: "Speeds up counter billing while keeping stock counts aligned.",
-    how: "Deducts available stock and generates an order record in the demo workspace."
+    id: "inventory",
+    title: "Multi-Location Inventory",
+    status: "IMPLEMENTED",
+    summary: "Track stock across flagship retail stores and warehouses with threshold alerts and transfers."
   },
   {
-    name: "Inventory",
+    id: "orders",
+    title: "Order-to-Fulfillment",
+    status: "IMPLEMENTED",
+    summary: "Manage order confirmation, packing verification, dispatch, and customer returns in one flow."
+  },
+  {
+    id: "purchases-r3",
+    title: "Purchases & R3 Approval Gate",
+    status: "IMPLEMENTED",
+    summary: "Draft supplier purchase orders and enforce explicit human sign-off before commitment."
+  },
+  {
+    id: "pos-billing",
+    title: "POS Billing",
+    status: "IMPLEMENTED",
+    summary: "Fast counter checkout with INR currency formatting, GST breakdown, and instant stock sync."
+  },
+  {
+    id: "saathi-ai",
+    title: "Saathi AI Specialists",
     status: "DEMO",
-    what: "Tracks On-Hand, Reserved, Available, In-Transit, and Damaged stock by location.",
-    why: "Prevents overselling across physical counters and digital channels.",
-    how: "Separates physical stock from active order reservations per store or warehouse."
-  },
-  {
-    name: "Procurement",
-    status: "DEMO",
-    what: "Generates reorder drafts with supplier, unit cost, GST, and reorder reason.",
-    why: "Prevents silent restock errors and unauthorized purchasing.",
-    how: "Enforces R3 role checks and canonical payload-hash validation before approval."
-  },
-  {
-    name: "Orders & Fulfillment",
-    status: "DEMO",
-    what: "Manages order intake, packing verification, and delivery progress.",
-    why: "Keeps fulfillment progress independent from payment settlement status.",
-    how: "Maintains separate Order Status and Payment Status state machines."
-  },
-  {
-    name: "Finance",
-    status: "PARTIAL",
-    what: "Tracks revenue, operating expenses, and net P&L visibility in INR.",
-    why: "Gives owners immediate cash-flow context alongside daily operations.",
-    how: "Front-end ledger today; Frappe/ERPNext is the planned canonical GL authority."
-  },
-  {
-    name: "Analytics",
-    status: "PARTIAL",
-    what: "Breaks down gross sales, average order value, and category stock capital.",
-    why: "Highlights where working capital is concentrated or slowing down.",
-    how: "Aggregates product valuation and order totals from workspace records."
-  },
-  {
-    name: "Workforce & Locations",
-    status: "PARTIAL",
-    what: "Provides views for stores, registers, suppliers, and role assignments.",
-    why: "Clarifies operational accountability across multi-branch teams.",
-    how: "Client-side role switcher in Demo Mode; server-side RBAC/ABAC is planned."
-  },
-  {
-    name: "AI Assistant (Saathi)",
-    status: "DEMO",
-    what: "Routes operational questions across 6 specialist agents and prepares action drafts.",
-    why: "Reduces manual lookup while keeping humans in full command.",
-    how: "Scripted Demo Router today citing workspace records; live LLM tools are planned."
-  },
-  {
-    name: "Integrations",
-    status: "PLANNED",
-    what: "Defines clean boundaries for ERPNext, Medusa v2, Puck, WhatsApp, and marketplaces.",
-    why: "Avoids dual-ledger drift by assigning one system of record per domain.",
-    how: "Specified via transactional outbox and idempotency contracts in architecture docs."
+    summary: "Six domain-focused assistants (ARJUN, MAYA, NETRA, CHANAKYA, PHANTOM, DHRUV) under R0–R4 rules."
   }
 ];
 
 export const INDUSTRY_PACKS = [
   {
-    slug: "retail",
-    name: "Retail & Omnichannel",
-    workflow: "Product-to-Order",
-    status: "DEMO",
-    summary: "Multi-location stock reservations, POS & channel orders, and R3 purchase replenishment.",
-    path: "/solutions/retail"
+    id: "retail-d2c",
+    name: "Retail & Omnichannel D2C",
+    status: "IMPLEMENTED",
+    summary: "POS counter billing, multi-store inventory, packing verification, and customer returns."
   },
   {
-    slug: "engineering",
-    name: "Engineering / EPC",
-    workflow: "Tender-to-Cash",
-    status: "PLANNED",
-    summary: "Planned first backend pilot wedge: tender intake, corrigenda diffs, BOQ, site DPR/MB, and RA billing.",
-    path: "/solutions/engineering"
+    id: "fashion-lifestyle",
+    name: "Fashion & Lifestyle",
+    status: "IMPLEMENTED",
+    summary: "Size/color SKU matrices, hang-tag verification, and seasonal restock planning."
   },
   {
-    slug: "food",
+    id: "wholesale-distribution",
+    name: "Wholesale & Distribution",
+    status: "PARTIAL",
+    summary: "Warehouse-to-branch transfers, barcode parcel verification, and B2B receivables tracking."
+  },
+  {
+    id: "food-qsr",
     name: "Food & QSR",
-    workflow: "Recipe-to-Order",
     status: "PLANNED",
-    summary: "Planned pack for recipe BOM, batch expiry, kitchen routing, and aggregator reconciliation.",
-    path: "/solutions/food"
+    summary: "High-velocity counter orders, kitchen prep queues, and perishable batch thresholds."
   },
   {
-    slug: "distribution",
-    name: "Trading & Distribution",
-    workflow: "Purchase-to-Sales",
-    status: "PLANNED",
-    summary: "Planned pack for wholesale price lists, credit limits, beat dispatch, and GRN matching.",
-    path: "/solutions/distribution"
-  },
-  {
-    slug: "manufacturing",
+    id: "manufacturing",
     name: "Manufacturing",
-    workflow: "Plan-to-Produce",
     status: "PLANNED",
-    summary: "Planned pack on ERPNext manufacturing backbone for multi-level BOM, MRP, and QC.",
-    path: "/solutions/manufacturing"
+    summary: "Bill of materials, raw-to-finished conversion, and batch quality checkpoints."
   },
   {
-    slug: "services",
+    id: "services-agencies",
     name: "Services & Agencies",
-    workflow: "Scope-to-Retainer",
     status: "PLANNED",
-    summary: "Planned pack for milestone timesheets, retainers, expense recovery, and recurring billing.",
-    path: "/solutions/services"
+    summary: "Project milestones, retainer invoicing, and team capacity utilization."
+  },
+  {
+    id: "engineering-epc",
+    name: "Engineering / EPC",
+    status: "PLANNED",
+    summary: "Site material requisitions, vendor PO approvals, and project cost governance."
   }
 ];
