@@ -1,29 +1,36 @@
 :root {
-  /* Locked Hybrid Brand Palette (Deep Navy + Electric Blue + Warm Light Surfaces) */
-  --brand-navy: #0B1220;
-  --brand-obsidian: #171C1B;
-  --brand-navy-elevated: #111A2E;
-  --brand-dark-border: rgba(248, 250, 252, 0.12);
-  --border-dark: rgba(248, 250, 252, 0.12);
+  /* Modern Indian Editorial Luxury Palette (Non-Blue) */
+  --brand-ink: #171714;
+  --brand-ink-elevated: #22221D;
+  --brand-ivory: #F4EFE5;
+  --brand-paper: #FBF8F2;
+  --brand-forest: #244C3B;
+  --brand-forest-deep: #1A382B;
+  --brand-terracotta: #C76D45;
+  --brand-terracotta-dark: #AD5834;
+  --brand-copper: #B68B55;
+  --brand-sand: #D8CBB8;
 
-  --brand-blue: #2563EB;
-  --brand-blue-bright: #3B82F6;
-  --brand-sky: #60A5FA;
-  --brand-cyan: #67E8F9;
+  /* Compatibility Aliases mapped strictly to Editorial Luxury Tokens */
+  --brand-navy: var(--brand-ink);
+  --brand-obsidian: var(--brand-ink);
+  --brand-porcelain: var(--brand-ivory);
+  --brand-white: var(--brand-paper);
+  --surface-white: var(--brand-paper);
+  --brand-brass-ink: var(--brand-forest);
 
-  --brand-porcelain: #F5F1E8;
-  --brand-brass-ink: #2563EB;
-  --brand-white: #FFFFFF;
-  --surface-white: #FFFFFF;
-  --brand-light-soft: #F1F5F9;
-  --brand-light-border: rgba(11, 18, 32, 0.12);
-  --border-light: rgba(11, 18, 32, 0.12);
-  --border-warm: rgba(23, 28, 27, 0.12);
+  /* Hairline Borders */
+  --border-light: rgba(23, 23, 20, 0.14);
+  --border-sand: rgba(23, 23, 20, 0.18);
+  --border-warm: rgba(23, 23, 20, 0.14);
+  --border-dark: rgba(244, 239, 229, 0.16);
+  --border-forest: rgba(244, 239, 229, 0.18);
 
-  --text-light-main: #F8FAFC;
-  --text-light-muted: #94A3B8;
-  --text-dark-main: #0B1220;
-  --text-dark-muted: #475569;
+  /* Accessible Text Colors (WCAG AA+) */
+  --text-dark-main: #171714;
+  --text-dark-muted: #524E46;
+  --text-light-main: #F4EFE5;
+  --text-light-muted: #D8CBB8;
 
   /* Typography */
   --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
@@ -31,28 +38,28 @@
   --font-editorial: 'DM Serif Display', Georgia, serif;
 
   /* Type Scale */
-  --text-hero: clamp(2.25rem, 4.4vw, 3.75rem);
-  --text-h1: clamp(1.75rem, 3.2vw, 2.625rem);
-  --text-h2: clamp(1.5rem, 2.4vw, 2rem);
+  --text-hero: clamp(2.35rem, 4.6vw, 4rem);
+  --text-h1: clamp(1.85rem, 3.2vw, 2.75rem);
+  --text-h2: clamp(1.5rem, 2.5vw, 2.15rem);
   --text-h3: clamp(1.125rem, 1.6vw, 1.375rem);
-  --text-lead: clamp(1rem, 1.25vw, 1.1875rem);
+  --text-lead: clamp(1.05rem, 1.3vw, 1.2rem);
   --text-body: 1rem;
   --text-caption: 0.8125rem;
-  --text-overline: 0.6875rem;
+  --text-overline: 0.72rem;
 
-  /* Spacing & Layout */
+  /* Spacing & Consistent Radius Personality (Architectural 6px / 12px / 18px) */
   --container-max: 1280px;
   --gutter: 24px;
   --section-py: 96px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
 
-  /* Motion (Balanced) */
+  /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-micro: 150ms;
-  --dur-ui: 260ms;
-  --dur-reveal: 450ms;
+  --dur-micro: 160ms;
+  --dur-ui: 280ms;
+  --dur-reveal: 480ms;
 }
 
 @media (max-width: 1024px) {
