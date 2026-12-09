@@ -6,20 +6,15 @@
   <img src="assets/hero/hero-banner.svg" alt="VyapaarSaathi Business OS" width="100%" />
 </p>
 
-<div align="center">
-
-[![Stage](https://img.shields.io/badge/Stage-Stage%200%20Demo%20%26%20Architecture-38bdf8.svg?style=for-the-badge)](docs/status-matrix.md)
-[![Frontend](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%206-34d399.svg?style=for-the-badge)](package.json)
-[![Policy](https://img.shields.io/badge/Risk%20Gate-R0%20to%20R4-ec4899.svg?style=for-the-badge)](docs/architecture/approval-and-policy-engine.md)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-5%2F5%20Passing-10b981.svg?style=for-the-badge)](tests/demoWorkflow.test.mjs)
-
-</div>
-
 > *Working codename: VyapaarSaathi Business OS (trademark and domain clearance pending).*
 
-VyapaarSaathi Business OS is an adaptive, multi-tenant Business Execution Operating System for Indian businesses. It unifies operations, inventory, orders, purchases, finance, documents, and governed AI assistance into one workspace where consequential and financial actions are always gated behind explicit human approval.
+VyapaarSaathi Business OS is a Business Execution Operating System for Indian businesses. It brings operations, inventory, orders, purchases, finance, documents, and human-gated Saathi assistance into one workspace where financial and vendor actions always require explicit human approval.
 
-**Truthful current state:** The root application (`src/`) is a working **React 19 + Vite 6 client prototype** running **Northstar Streetwear — Demo Workspace** in browser `localStorage` (`vs_demo_v2_*`). Backend services (Frappe/ERPNext, Medusa v2, Puck, GrapesJS, ComfyUI) and live third-party integrations are `PLANNED` architectural targets, not connected backends.
+**Public live website:** [https://vyapaarsaath-os-pwa.vercel.app/](https://vyapaarsaath-os-pwa.vercel.app/) (`website/`)
+
+**Current workspace state:**
+- **Marketing Website (`website/`):** React 19 + Vite 6 site deployed at `https://vyapaarsaath-os-pwa.vercel.app/` featuring interactive Northstar retail demos, 10-stage business workflow, 7 industry packs, and R0–R4 governance previews.
+- **Retail OS App Prototype (`src/`):** React 19 + Vite 6 client prototype running **Northstar Streetwear — Demo Workspace** in browser `localStorage` (`vs_demo_v2_*`). Backend services (Frappe/ERPNext, Medusa v2, Puck, GrapesJS, ComfyUI) and live third-party integrations are `PLANNED` targets, not connected backends.
 
 ---
 
@@ -102,10 +97,18 @@ flowchart TD
 
 ```bash
 npm install
-npm run dev       # Starts Vite dev server at http://localhost:3000
+npm run dev       # Starts Retail OS app at http://localhost:3000
 npm run lint      # Runs oxlint (0 errors)
-npm test          # Runs Node workflow & state-machine tests (5/5 passing)
+npm test          # Runs Node workflow & state-machine tests
 npm run build     # Builds production bundle into dist/
+
+# Marketing website (website/ -> https://vyapaarsaath-os-pwa.vercel.app/)
+cd website
+npm install
+npm run dev       # Starts website at http://localhost:3001
+npm run lint      # Runs oxlint
+npm test          # Runs website foundation tests
+npm run build     # Builds website into website/dist/
 ```
 
 ---

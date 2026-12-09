@@ -46,7 +46,7 @@ export default function App() {
                 title="Industry Solutions"
                 overline="Modular Packs"
                 status="DEMO"
-                description="Retail & Omnichannel is active in Stage 0 Demo Mode; Engineering/EPC and four additional industry packs are planned."
+                description="Retail & D2C is active in Demo Mode; Engineering & EPC and four additional industry packs are planned."
               />
             }
           />
@@ -95,9 +95,9 @@ export default function App() {
             element={
               <FoundationInfoPage
                 title="Investor Overview"
-                overline="Stage 0 Progress"
+                overline="Product Progress"
                 status="DEMO"
-                description="Problem, wedge strategy (Retail demo to EPC backend pilot), and Stage 0–7 execution gates without fabricated metrics."
+                description="Problem, wedge strategy (Retail demo to EPC pilot), and disciplined execution gates without fabricated metrics."
               />
             }
           />
@@ -122,7 +122,7 @@ export default function App() {
                 title="Privacy Policy"
                 overline="Legal & Data Handling"
                 status="IMPLEMENTED"
-                description="This Stage 0 public website performs client-side form validation only and does not store submitted PII in browser storage or external CRMs."
+                description="This public website performs client-side form validation only and does not store submitted PII in browser storage or external CRMs."
               />
             }
           />
@@ -133,7 +133,7 @@ export default function App() {
                 title="Terms of Use"
                 overline="Legal Disclosure"
                 status="IMPLEMENTED"
-                description="VyapaarSaathi Business OS is a working codename. All product screenshots depict synthetic Northstar Streetwear demo fixtures."
+                description="VyapaarSaathi Business OS is a working codename. All product previews depict sample Northstar Streetwear demo records."
               />
             }
           />

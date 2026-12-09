@@ -52,7 +52,7 @@ export const LeadForm = ({ mode = "demo" }) => {
 
   const buildSummaryText = (payload) =>
     [
-      `VyapaarSaathi Business OS — ${mode === "demo" ? "Product Walkthrough Request" : mode === "early-access" ? "Early Access Request" : "Contact Enquiry"} (Stage 0 Preview)`,
+      `VyapaarSaathi Business OS — ${mode === "demo" ? "Product Walkthrough Request" : mode === "early-access" ? "Early Access Request" : "Contact Enquiry"}`,
       `Name: ${payload.name}`,
       `Email: ${payload.email}`,
       `Company: ${payload.company}`,
@@ -75,13 +75,13 @@ export const LeadForm = ({ mode = "demo" }) => {
     return (
       <div className="editorial-card" role="status" aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px" }}>
-          <span className="status-pill status-demo">Stage 0 Preview Confirmation</span>
+          <span className="status-pill status-demo">Local Preview</span>
           <span className="muted-light" style={{ fontSize: "12px" }}>Not stored in browser storage • No live CRM connected</span>
         </div>
 
         <h2 className="h3-title">Request Summary Prepared</h2>
         <p className="muted-light" style={{ margin: 0, fontSize: "15px" }}>
-          This Stage 0 website validates your enquiry locally without sending data to an external CRM or booking a live calendar slot.
+          This preview validates your enquiry locally without sending data to an external CRM or booking a live calendar slot.
           Copy the structured request below to share directly with the team.
         </p>
 
@@ -126,7 +126,7 @@ export const LeadForm = ({ mode = "demo" }) => {
   return (
     <form onSubmit={handleSubmit} noValidate className="editorial-card" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
       <div style={{ padding: "12px 14px", borderRadius: "8px", backgroundColor: "var(--brand-porcelain-soft)", fontSize: "13px", color: "var(--brand-olive-ink)" }}>
-        <strong>Stage 0 Integration Boundary:</strong> Submitting validates your details and prepares a copyable request summary. No account, booking, or CRM transmission is performed here.
+        <strong>Preview Boundary:</strong> Submitting validates your details locally and prepares a copyable request summary. No account, booking, or CRM transmission is performed here.
       </div>
 
       <div className="form-group">
