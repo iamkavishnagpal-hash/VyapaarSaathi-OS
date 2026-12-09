@@ -87,7 +87,7 @@ export const HomePage = () => {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(150px, 100%), 1fr))",
                   gap: "16px",
                   paddingTop: "18px",
                   borderTop: "1px solid var(--border-light)"
@@ -139,7 +139,7 @@ export const HomePage = () => {
                 <div
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))",
                     gap: "10px"
                   }}
                 >

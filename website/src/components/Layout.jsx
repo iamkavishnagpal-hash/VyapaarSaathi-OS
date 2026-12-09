@@ -185,12 +185,7 @@ export const Layout = ({ children }) => {
         @media (max-width: 1024px) {
           .desktop-nav { display: none !important; }
           .mobile-menu-btn { display: inline-flex !important; }
-        }
-        @media (max-width: 768px) {
-          .footer-col { grid-column: span 6 !important; }
-        }
-        @media (max-width: 520px) {
-          .footer-col { grid-column: span 12 !important; }
+          .footer-col { grid-column: span 1 !important; }
         }
       `}</style>
 
