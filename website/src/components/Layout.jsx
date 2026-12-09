@@ -1,24 +1,123 @@
-import React, { useState, useEffect } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { NAV_LINKS, FOOTER_COLUMNS } from "../data/siteContent.js";
+import React, { useState, useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ChevronDown, Menu, X } from "lucide-react";
+import {
+  APP_URL,
+  LIVE_DEMO_URL,
+  HEADER_NAV,
+  FOOTER_COLUMNS
+} from "../data/siteContent.js";
 
-const BrandMark = () => (
-  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style={{ flexShrink: 0 }}>
-    <rect width="32" height="32" rx="6" fill="#171C1B" />
-    <rect x="4.5" y="4.5" width="23" height="23" rx="4" fill="none" stroke="#B58A55" strokeWidth="1.5" />
-    <path d="M10.5 11L16 22L21.5 11" fill="none" stroke="#F5F1E8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+const SmartLink = ({ href, className, onClick, children, ...props }) => {
+  if (!href) return null;
+  if (href.startsWith("http")) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        className={className}
+        onClick={onClick}
+        {...props}
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to={href} className={className} onClick={onClick} {...props}>
+      {children}
+    </Link>
+  );
+};
 
 export const Layout = ({ children }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [pinnedDropdown, setPinnedDropdown] = useState(null);
+  const [mobileExpandedId, setMobileExpandedId] = useState(null);
   const location = useLocation();
+  const navRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const demoHref = LIVE_DEMO_URL || APP_URL;
+
+  const cancelHoverClose = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const scheduleHoverClose = () => {
+    cancelHoverClose();
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenDropdown(null);
+    }, 120);
+  };
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setOpenDropdown(null);
+    setPinnedDropdown(null);
+    setMobileExpandedId(null);
+
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          const prefersReduced =
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          targetEl.scrollIntoView({
+            behavior: prefersReduced ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+      }, 40);
+      return () => window.clearTimeout(timer);
+    }
+
     window.scrollTo(0, 0);
-  }, [location.pathname]);
+    return undefined;
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+        setPinnedDropdown(null);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpenDropdown(null);
+        setPinnedDropdown(null);
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      cancelHoverClose();
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const closeAllMenus = () => {
+    cancelHoverClose();
+    setOpenDropdown(null);
+    setPinnedDropdown(null);
+    setMobileMenuOpen(false);
+    setMobileExpandedId(null);
+  };
+
+  const footerLinks = FOOTER_COLUMNS.flatMap((col) => col.links).filter(
+    (item, idx, arr) => arr.findIndex((x) => x.path === item.path) === idx
+  );
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
@@ -26,151 +125,213 @@ export const Layout = ({ children }) => {
         Skip to main content
       </a>
 
-      <header
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 50,
-          backgroundColor: "rgba(245, 241, 232, 0.94)",
-          backdropFilter: "blur(8px)",
-          borderBottom: "1px solid var(--brand-porcelain-border)"
-        }}
-      >
-        <div
-          className="container"
-          style={{
-            height: "72px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "16px"
-          }}
+      <div className="topline">
+        <span>
+          INDIA-FIRST BUSINESS SOFTWARE <strong>•</strong> ENGLISH + HINDI READY
+        </span>
+        <span>
+          RETAIL DEMO AVAILABLE <strong>•</strong> GLOBAL EXPANSION BY MARKET
+        </span>
+      </div>
+
+      <header className="header">
+        <Link
+          className="brand"
+          to="/#top"
+          aria-label="VyapaarSaathi Business Operating System Home"
+          onClick={closeAllMenus}
         >
-          <Link
-            to="/"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "10px",
-              textDecoration: "none",
-              color: "var(--brand-obsidian)"
-            }}
-          >
-            <BrandMark />
-            <span style={{ display: "inline-flex", alignItems: "baseline", gap: "8px" }}>
-              <span className="font-display" style={{ fontSize: "19px", fontWeight: 700, letterSpacing: "-0.025em" }}>
-                VyapaarSaathi
-              </span>
-              <span
-                style={{
-                  fontSize: "11px",
-                  fontWeight: 600,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.08em",
-                  color: "var(--brand-olive-ink)"
+          <span className="brand-mark" aria-hidden="true">
+            V
+          </span>
+          <span className="brand-name">
+            <b>VyapaarSaathi</b>
+            <small>BUSINESS OPERATING SYSTEM</small>
+          </span>
+        </Link>
+
+        <button
+          type="button"
+          className="hamb"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="primary-nav"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+        >
+          {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+        </button>
+
+        <nav
+          ref={navRef}
+          id="primary-nav"
+          aria-label="Primary"
+          className={`nav${mobileMenuOpen ? " open" : ""}`}
+        >
+          {HEADER_NAV.map((group) => {
+            const isDesktopOpen = pinnedDropdown === group.id || openDropdown === group.id;
+            const isMobileOpen = mobileExpandedId === group.id;
+            const isExpanded = mobileMenuOpen ? isMobileOpen : isDesktopOpen;
+
+            return (
+              <div
+                key={group.id}
+                className="nav-item"
+                style={mobileMenuOpen ? { width: "100%" } : undefined}
+                onMouseEnter={() => {
+                  if (!mobileMenuOpen) {
+                    cancelHoverClose();
+                    setOpenDropdown(group.id);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (!mobileMenuOpen) {
+                    scheduleHoverClose();
+                  }
                 }}
               >
-                Business OS
-              </span>
-            </span>
-          </Link>
-
-          <nav aria-label="Primary" className="desktop-nav" style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                style={({ isActive }) => ({
-                  fontSize: "14px",
-                  fontWeight: isActive ? 600 : 500,
-                  color: isActive ? "var(--brand-obsidian)" : "var(--brand-olive-ink)",
-                  textDecoration: "none",
-                  borderBottom: isActive ? "2px solid var(--brand-brass-ink)" : "2px solid transparent",
-                  padding: "6px 0"
-                })}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="desktop-nav" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <Link to="/book-a-demo" className="btn btn-light-secondary" style={{ minHeight: "40px", padding: "0 14px", fontSize: "14px" }}>
-              Book a Walkthrough
-            </Link>
-            <Link to="/early-access" className="btn btn-light-primary" style={{ minHeight: "40px", padding: "0 16px", fontSize: "14px" }}>
-              Get Early Access
-            </Link>
-          </div>
-
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            style={{
-              display: "none",
-              alignItems: "center",
-              justifyContent: "center",
-              width: "44px",
-              height: "44px",
-              borderRadius: "8px",
-              border: "1px solid var(--brand-porcelain-border)",
-              background: "transparent",
-              color: "var(--brand-obsidian)",
-              cursor: "pointer"
-            }}
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <div
-            className="mobile-drawer"
-            style={{
-              borderTop: "1px solid var(--brand-porcelain-border)",
-              backgroundColor: "var(--brand-porcelain)",
-              padding: "16px 20px 24px"
-            }}
-          >
-            <nav aria-label="Mobile" style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  style={{
-                    minHeight: "44px",
-                    display: "flex",
-                    alignItems: "center",
-                    fontSize: "16px",
-                    fontWeight: 500,
-                    color: "var(--brand-obsidian)",
-                    textDecoration: "none",
-                    borderBottom: "1px solid rgba(23, 28, 27, 0.08)"
+                <button
+                  type="button"
+                  className="nav-trigger"
+                  aria-expanded={isExpanded}
+                  aria-haspopup="true"
+                  aria-controls={`nav-dropdown-${group.id}`}
+                  onClick={() => {
+                    if (mobileMenuOpen) {
+                      setMobileExpandedId((prev) => (prev === group.id ? null : group.id));
+                    } else if (pinnedDropdown === group.id) {
+                      setPinnedDropdown(null);
+                      setOpenDropdown(null);
+                    } else {
+                      cancelHoverClose();
+                      setPinnedDropdown(group.id);
+                      setOpenDropdown(group.id);
+                    }
                   }}
                 >
-                  {item.label}
-                </Link>
-              ))}
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "16px" }}>
-                <Link to="/book-a-demo" className="btn btn-light-secondary">
-                  Book a Product Walkthrough
-                </Link>
-                <Link to="/early-access" className="btn btn-light-primary">
-                  Get Early Access
-                </Link>
+                  {group.label}
+                  <ChevronDown
+                    size={13}
+                    aria-hidden="true"
+                    style={{
+                      transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 160ms ease"
+                    }}
+                  />
+                </button>
+
+                {isExpanded && (
+                  <div
+                    id={`nav-dropdown-${group.id}`}
+                    className="nav-dropdown"
+                    role="region"
+                    aria-label={`${group.label} links`}
+                  >
+                    {group.items.map((subItem) => (
+                      <SmartLink
+                        key={`${group.id}-${subItem.href}-${subItem.label}`}
+                        href={subItem.href}
+                        onClick={closeAllMenus}
+                      >
+                        <span>{subItem.label}</span>
+                        <small>{subItem.description}</small>
+                      </SmartLink>
+                    ))}
+                  </div>
+                )}
               </div>
-            </nav>
-          </div>
-        )}
+            );
+          })}
+
+          {mobileMenuOpen && (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "10px",
+                width: "100%",
+                paddingTop: "12px",
+                marginTop: "6px",
+                borderTop: "1px solid var(--line)"
+              }}
+            >
+              <Link
+                to="/#product"
+                className="btn btn-light-secondary"
+                onClick={closeAllMenus}
+                style={{ width: "100%" }}
+              >
+                Explore product
+              </Link>
+              <a
+                href={demoHref}
+                target="_blank"
+                rel="noreferrer"
+                className="btn dark"
+                onClick={closeAllMenus}
+                style={{ width: "100%" }}
+              >
+                Open live demo <span className="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+        </nav>
+
+        <div className="header-actions">
+          <Link className="login" to="/#product" onClick={closeAllMenus}>
+            Explore product
+          </Link>
+          <a
+            className="btn dark"
+            href={demoHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open live demo <span className="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </header>
 
       <style>{`
-        @media (max-width: 1024px) {
-          .desktop-nav { display: none !important; }
-          .mobile-menu-btn { display: inline-flex !important; }
+        @media (max-width: 980px) {
+          .header {
+            height: 68px;
+            padding: 0 20px;
+          }
+          .brand {
+            min-width: auto;
+          }
+          .nav {
+            display: none;
+            position: absolute;
+            top: 68px;
+            left: 0;
+            right: 0;
+            padding: 18px 20px 22px;
+            background: #fbf8f1;
+            border-bottom: 1px solid var(--line);
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            box-shadow: 0 18px 36px rgba(23, 27, 23, 0.12);
+          }
+          .nav.open {
+            display: flex;
+          }
+          .nav-dropdown {
+            position: static;
+            box-shadow: none;
+            border: 0;
+            background: var(--paper);
+            width: 100%;
+            margin-top: 4px;
+          }
+          .hamb {
+            display: inline-flex;
+            margin-left: auto;
+          }
+          .header-actions .login {
+            display: none;
+          }
         }
       `}</style>
 
@@ -178,75 +339,31 @@ export const Layout = ({ children }) => {
         {children}
       </main>
 
-      <footer className="surface-obsidian" style={{ borderTop: "1px solid var(--brand-obsidian-border)", padding: "64px 0 40px" }}>
-        <div className="container">
-          <div className="grid-12" style={{ marginBottom: "48px" }}>
-            <div className="span-4">
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "14px" }}>
-                <BrandMark />
-                <span className="font-display" style={{ fontSize: "18px", fontWeight: 700, color: "var(--brand-porcelain)" }}>
-                  VyapaarSaathi
-                </span>
-              </div>
-              <p className="muted-dark" style={{ fontSize: "14px", maxWidth: "300px", margin: "0 0 12px 0" }}>
-                Universal Business Management Operating System — one connected workspace with human-gated operational controls.
-              </p>
-              <p className="muted-dark" style={{ fontSize: "12px", margin: 0 }}>
-                Working codename: VyapaarSaathi Business OS. Proposed domains: www.vyapaarsaathi.com &amp; app.vyapaarsaathi.com.
-              </p>
-            </div>
+      <footer className="footer">
+        <Link className="brand" to="/#top" onClick={closeAllMenus}>
+          <span className="brand-mark" aria-hidden="true">
+            V
+          </span>
+          <span className="brand-name">
+            <b style={{ color: "#fffdf8" }}>VyapaarSaathi</b>
+            <small style={{ color: "#98a394" }}>BUSINESS OPERATING SYSTEM</small>
+          </span>
+        </Link>
 
-            {FOOTER_COLUMNS.map((col) => (
-              <div key={col.heading} className="span-2" style={{ gridColumn: "span 2" }}>
-                <div
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.08em",
-                    color: "var(--brand-brass)",
-                    marginBottom: "14px"
-                  }}
-                >
-                  {col.heading}
-                </div>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
-                  {col.links.map((lnk) => (
-                    <li key={lnk.path}>
-                      <Link
-                        to={lnk.path}
-                        style={{
-                          fontSize: "14px",
-                          color: "var(--brand-olive-light)",
-                          textDecoration: "none"
-                        }}
-                      >
-                        {lnk.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+        <nav className="footer-links" aria-label="Footer">
+          {footerLinks.slice(0, 9).map((lnk) => (
+            <SmartLink key={lnk.path} href={lnk.path} onClick={closeAllMenus}>
+              {lnk.label}
+            </SmartLink>
+          ))}
+        </nav>
 
-          <div
-            style={{
-              borderTop: "1px solid var(--brand-obsidian-border)",
-              paddingTop: "24px",
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              gap: "12px",
-              fontSize: "13px",
-              color: "var(--brand-olive-light)"
-            }}
-          >
-            <span>VyapaarSaathi Business OS — Stage 0 Public Website Foundation (Milestone C)</span>
-            <span>All product previews use synthetic Northstar Streetwear demo fixtures.</span>
-          </div>
-        </div>
+        <span className="foot-note">
+          INDIA FIRST · GLOBAL BY DESIGN · © 2026
+        </span>
       </footer>
     </div>
   );
 };
+
+export default Layout;
