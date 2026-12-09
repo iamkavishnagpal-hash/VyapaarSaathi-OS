@@ -9,7 +9,7 @@ export const BookDemoPage = () => (
   <section className="surface-porcelain section">
     <SeoHead
       title="Book a Product Walkthrough — VyapaarSaathi Business OS"
-      description="Prepare a structured walkthrough request for the VyapaarSaathi Business OS Stage 0 prototype."
+      description="Prepare a structured walkthrough request for VyapaarSaathi Business OS."
     />
     <div className="container">
       <div className="grid-12">
@@ -17,7 +17,7 @@ export const BookDemoPage = () => (
           <span className="overline" style={{ color: "var(--brand-brass-ink)" }}>Walkthrough</span>
           <h1 className="h1-title" style={{ marginBottom: "14px" }}>Book a Product Walkthrough</h1>
           <p className="lead-copy muted-light" style={{ marginBottom: "20px" }}>
-            See how the Stage 0 React prototype handles inventory reservations, independent order/payment lifecycles, and R3 purchase approvals.
+            See how the live retail workspace handles inventory reservations, independent order and payment tracking, and R3 purchase approvals.
           </p>
         </div>
         <div className="span-7">
@@ -32,7 +32,7 @@ export const EarlyAccessPage = () => (
   <section className="surface-porcelain section">
     <SeoHead
       title="Get Early Access — VyapaarSaathi Business OS"
-      description="Prepare an early access request for upcoming VyapaarSaathi Business OS industry packs and Stage 1 pilot."
+      description="Prepare an early access request for upcoming VyapaarSaathi Business OS industry packs and pilots."
     />
     <div className="container">
       <div className="grid-12">
@@ -40,7 +40,7 @@ export const EarlyAccessPage = () => (
           <span className="overline" style={{ color: "var(--brand-brass-ink)" }}>Pilot &amp; Early Access</span>
           <h1 className="h1-title" style={{ marginBottom: "14px" }}>Request Early Access</h1>
           <p className="lead-copy muted-light" style={{ marginBottom: "20px" }}>
-            Share your business category and intended workflow. Stage 0 collects no automated server submissions; you can review and copy your request summary cleanly.
+            Share your business category and intended workflow. This preview prepares a clean request summary locally without sending data to an unconfigured CRM.
           </p>
         </div>
         <div className="span-7">
@@ -63,7 +63,7 @@ export const ContactPage = () => (
           <span className="overline" style={{ color: "var(--brand-brass-ink)" }}>Contact</span>
           <h1 className="h1-title" style={{ marginBottom: "14px" }}>Get in Touch</h1>
           <p className="lead-copy muted-light">
-            Questions about our product architecture, Stage 1 Engineering/EPC pilot, or partnership enquiries.
+            Questions about product workflows, the upcoming Engineering &amp; EPC pilot, or partnership enquiries.
           </p>
         </div>
         <div className="span-7">
@@ -78,16 +78,16 @@ export const PricingPage = () => (
   <section className="surface-porcelain section">
     <SeoHead
       title="Pricing & Rollout — VyapaarSaathi Business OS"
-      description="Stage 0 Pilot & Early Access custom-scope rollout model for VyapaarSaathi Business OS."
+      description="Pilot & Early Access custom-scope rollout model for VyapaarSaathi Business OS."
     />
     <div className="container" style={{ maxWidth: "860px" }}>
       <span className="overline" style={{ color: "var(--brand-brass-ink)" }}>Pricing &amp; Rollout</span>
       <h1 className="h1-title" style={{ marginBottom: "16px" }}>Pilot &amp; Early Access — Custom Scope</h1>
       <p className="lead-copy muted-light" style={{ marginBottom: "32px" }}>
-        VyapaarSaathi Business OS is currently in Stage 0. Commercial subscription tiers are not published yet and will be scoped transparently with early-access pilot partners.
+        VyapaarSaathi Business OS is in active pilot scoping. Commercial subscription tiers are not published yet and will be scoped transparently with early-access partners.
       </p>
       <div className="editorial-card" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-        <span className="status-pill status-planned" style={{ alignSelf: "flex-start" }}>Stage 0 Pilot Model</span>
+        <span className="status-pill status-planned" style={{ alignSelf: "flex-start" }}>Pilot Model</span>
         <h2 className="h2-title">What Pilot Scoping Covers</h2>
         <ul style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
           <li>Selected industry pack scope (Retail &amp; Omnichannel or Engineering/EPC Tender-to-Cash).</li>
@@ -134,9 +134,9 @@ export const FoundationInfoPage = ({ title, overline, description, status = "PLA
         )}
 
         <div className="editorial-card" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <h2 className="h3-title">Milestone C Foundation Route</h2>
+          <h2 className="h3-title">Explore the Interactive Preview</h2>
           <p className="muted-light" style={{ margin: 0, fontSize: "15px" }}>
-            Full dedicated inner-page storytelling for this route is scheduled for Milestone D. Meanwhile, you can inspect the 12-section homepage showcase or request a walkthrough.
+            Inspect the live Retail &amp; D2C modules, 10-stage business workflow, and Saathi AI approval gates on the main page, or request a walkthrough with our team.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
             <Link to="/" className="btn btn-light-secondary">Back to Homepage</Link>
