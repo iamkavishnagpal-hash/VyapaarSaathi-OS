@@ -4,6 +4,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -109,6 +110,12 @@ body {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--gutter);
+}
+
+.grid-12 > *,
+.grid-2 > *,
+.grid-3 > * {
+  min-width: 0;
 }
 
 .span-12 { grid-column: span 12; }
