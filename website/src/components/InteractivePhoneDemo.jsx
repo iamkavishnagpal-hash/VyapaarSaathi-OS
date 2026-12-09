@@ -161,12 +161,12 @@ export const InteractivePhoneDemo = () => {
                   setStepIdx(idx);
                 }}
                 style={{
-                  minHeight: "38px",
+                  minHeight: "40px",
                   padding: "0 14px",
-                  borderRadius: "999px",
-                  border: active ? "1px solid var(--brand-blue)" : "1px solid var(--border-light)",
-                  backgroundColor: active ? "var(--brand-blue)" : "var(--surface-white)",
-                  color: active ? "#FFFFFF" : "var(--text-dark-main)",
+                  borderRadius: "6px",
+                  border: active ? "1px solid var(--brand-terracotta)" : "1px solid var(--border-light)",
+                  backgroundColor: active ? "var(--brand-terracotta)" : "var(--brand-paper)",
+                  color: active ? "#FBF8F2" : "var(--brand-ink)",
                   fontSize: "13px",
                   fontWeight: 600,
                   cursor: "pointer",
@@ -184,7 +184,7 @@ export const InteractivePhoneDemo = () => {
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
             className="btn btn-light-secondary"
-            style={{ minHeight: "38px", padding: "0 14px", fontSize: "13px" }}
+            style={{ minHeight: "40px", padding: "0 14px", fontSize: "13px" }}
           >
             {isPlaying ? <Pause size={15} /> : <Play size={15} />}
             {isPlaying ? "Pause Tour" : "Auto-Play Flow"}
@@ -197,53 +197,51 @@ export const InteractivePhoneDemo = () => {
               setStepIdx(0);
             }}
             className="btn btn-light-secondary"
-            style={{ minHeight: "38px", padding: "0 12px", fontSize: "13px" }}
+            style={{ minHeight: "40px", padding: "0 12px", fontSize: "13px" }}
           >
             <RotateCcw size={15} />
           </button>
         </div>
       </div>
 
-      {/* Side-by-Side Mobile Phone + Desktop Sync Frame */}
-      <div className="grid-2" style={{ gap: "24px", alignItems: "stretch" }}>
-        {/* Left: Interactive Phone Frame */}
+      {/* Side-by-Side Mobile Phone + Desktop Hardware Duo */}
+      <div className="grid-12" style={{ gap: "24px", alignItems: "stretch" }}>
+        {/* Left: Interactive Brushed-Ink Smartphone Frame */}
         <div
+          className="span-5"
           style={{
-            background: "linear-gradient(160deg, #0B1220 0%, #171C1B 100%)",
-            borderRadius: "24px",
-            padding: "28px 24px",
+            backgroundColor: "var(--brand-forest)",
+            borderRadius: "16px",
+            padding: "28px 20px",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            border: "1px solid var(--border-dark)",
-            position: "relative",
-            overflow: "hidden"
+            border: "1px solid var(--border-forest)"
           }}
         >
           <div
             style={{
               width: "100%",
               maxWidth: "320px",
-              borderRadius: "32px",
-              border: "6px solid #1E293B",
-              backgroundColor: "#0F172A",
-              boxShadow: "0 28px 60px rgba(0, 0, 0, 0.45)",
+              borderRadius: "28px",
+              border: "6px solid #171714",
+              backgroundColor: "#1D1D19",
+              boxShadow: "0 24px 48px rgba(23, 23, 20, 0.35)",
               overflow: "hidden"
             }}
           >
-            {/* Phone Notch */}
             <div
               style={{
-                height: "26px",
-                backgroundColor: "#090E1A",
+                height: "24px",
+                backgroundColor: "#12120F",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                borderBottom: "1px solid rgba(255,255,255,0.06)"
+                borderBottom: "1px solid rgba(244, 239, 229, 0.08)"
               }}
             >
-              <span style={{ width: "54px", height: "5px", borderRadius: "999px", backgroundColor: "#334155" }} />
+              <span style={{ width: "52px", height: "4px", borderRadius: "4px", backgroundColor: "#4A463E" }} />
             </div>
 
             <AnimatePresence mode="wait">
@@ -259,24 +257,27 @@ export const InteractivePhoneDemo = () => {
                   <div style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
                     <div
                       style={{
-                        width: "32px",
-                        height: "32px",
-                        borderRadius: "10px",
-                        backgroundColor: "rgba(37, 99, 235, 0.2)",
-                        border: "1px solid rgba(96, 165, 250, 0.35)",
+                        width: "34px",
+                        height: "34px",
+                        borderRadius: "8px",
+                        backgroundColor: "var(--brand-forest)",
+                        border: "1px solid var(--brand-copper)",
                         display: "grid",
                         placeItems: "center",
-                        color: "#67E8F9"
+                        color: "#F4EFE5"
                       }}
                     >
                       <StepIcon size={16} />
                     </div>
                     <div>
-                      <div style={{ fontSize: "14px", fontWeight: 700, color: "#F8FAFC" }}>{current.phoneTitle}</div>
-                      <div style={{ fontSize: "11px", color: "#94A3B8" }}>{current.phoneSubtitle}</div>
+                      <div style={{ fontSize: "14px", fontWeight: 700, color: "#F4EFE5" }}>{current.phoneTitle}</div>
+                      <div style={{ fontSize: "11px", color: "#D8CBB8" }}>{current.phoneSubtitle}</div>
                     </div>
                   </div>
-                  <span className={`status-pill ${current.badge === "IMPLEMENTED" ? "status-implemented" : "status-demo"}`}>
+                  <span
+                    className={`status-pill ${current.badge === "IMPLEMENTED" ? "status-implemented" : "status-demo"}`}
+                    style={{ color: "#E8A282", backgroundColor: "rgba(199, 109, 69, 0.16)" }}
+                  >
                     {current.badge}
                   </span>
                 </div>
@@ -287,15 +288,15 @@ export const InteractivePhoneDemo = () => {
                       key={kpi.label}
                       style={{
                         padding: "10px",
-                        borderRadius: "10px",
-                        backgroundColor: "rgba(255,255,255,0.04)",
-                        border: "1px solid rgba(255,255,255,0.08)"
+                        borderRadius: "8px",
+                        backgroundColor: "rgba(244, 239, 229, 0.05)",
+                        border: "1px solid rgba(244, 239, 229, 0.12)"
                       }}
                     >
-                      <div style={{ fontSize: "10px", color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                      <div style={{ fontSize: "10px", color: "#D8CBB8", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                         {kpi.label}
                       </div>
-                      <div style={{ fontSize: "14px", fontWeight: 700, color: "#F8FAFC", marginTop: "4px" }}>
+                      <div className="tabular-nums" style={{ fontSize: "14px", fontWeight: 700, color: "#F4EFE5", marginTop: "4px" }}>
                         {kpi.value}
                       </div>
                     </div>
@@ -305,33 +306,32 @@ export const InteractivePhoneDemo = () => {
                 <div
                   style={{
                     padding: "12px",
-                    borderRadius: "12px",
-                    background: "rgba(37, 99, 235, 0.14)",
-                    border: "1px solid rgba(59, 130, 246, 0.35)"
+                    borderRadius: "8px",
+                    backgroundColor: "rgba(36, 76, 59, 0.45)",
+                    border: "1px solid rgba(182, 139, 85, 0.45)"
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: 700, color: "#67E8F9" }}>
-                    <CheckCircle2 size={14} /> {current.actionTitle}
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: 700, color: "#F4EFE5" }}>
+                    <CheckCircle2 size={14} style={{ color: "#C76D45" }} /> {current.actionTitle}
                   </div>
-                  <p style={{ margin: "6px 0 0", fontSize: "12px", lineHeight: 1.45, color: "#CBD5E1" }}>
+                  <p style={{ margin: "6px 0 0", fontSize: "12px", lineHeight: 1.45, color: "#D8CBB8" }}>
                     {current.actionDesc}
                   </p>
                 </div>
 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "4px" }}>
-                  <span style={{ fontSize: "11px", color: "#64748B" }}>Step {stepIdx + 1} of {PHONE_STEPS.length}</span>
+                  <span style={{ fontSize: "11px", color: "#D8CBB8" }}>Step {stepIdx + 1} of {PHONE_STEPS.length}</span>
                   <button
                     type="button"
                     onClick={() => {
                       setIsPlaying(false);
                       setStepIdx((stepIdx + 1) % PHONE_STEPS.length);
                     }}
+                    className="btn-terracotta"
                     style={{
-                      background: "var(--brand-blue)",
-                      color: "#FFFFFF",
                       border: "none",
-                      borderRadius: "8px",
-                      padding: "6px 12px",
+                      borderRadius: "6px",
+                      padding: "7px 12px",
                       fontSize: "12px",
                       fontWeight: 600,
                       cursor: "pointer"
@@ -345,12 +345,13 @@ export const InteractivePhoneDemo = () => {
           </div>
         </div>
 
-        {/* Right: Synced Desktop Screen Preview */}
+        {/* Right: Synced Desktop Workspace Frame */}
         <div
+          className="span-7"
           style={{
-            backgroundColor: "#F8FAFC",
+            backgroundColor: "var(--brand-paper)",
             border: "1px solid var(--border-light)",
-            borderRadius: "24px",
+            borderRadius: "16px",
             padding: "24px",
             display: "flex",
             flexDirection: "column",
@@ -360,10 +361,10 @@ export const InteractivePhoneDemo = () => {
         >
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
             <div>
-              <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-blue)" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--brand-terracotta)" }}>
                 Synced Desktop Workspace
               </div>
-              <h3 className="font-display" style={{ margin: "4px 0 0", fontSize: "20px", fontWeight: 700, color: "var(--text-dark-main)" }}>
+              <h3 className="font-display" style={{ margin: "4px 0 0", fontSize: "20px", fontWeight: 700, color: "var(--brand-ink)" }}>
                 {current.desktopModule}
               </h3>
             </div>
@@ -372,10 +373,10 @@ export const InteractivePhoneDemo = () => {
 
           <div
             style={{
-              borderRadius: "14px",
+              borderRadius: "10px",
               overflow: "hidden",
-              border: "1px solid var(--border-light)",
-              backgroundColor: "#0B1220"
+              border: "2px solid var(--brand-ink)",
+              backgroundColor: "var(--brand-ink)"
             }}
           >
             <img
@@ -386,7 +387,7 @@ export const InteractivePhoneDemo = () => {
           </div>
 
           <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.55, color: "var(--text-dark-muted)" }}>
-            <strong style={{ color: "var(--text-dark-main)" }}>What happens in sync:</strong> {current.syncEvent}
+            <strong style={{ color: "var(--brand-ink)" }}>What happens in sync:</strong> {current.syncEvent}
           </p>
         </div>
       </div>

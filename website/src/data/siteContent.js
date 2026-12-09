@@ -4,6 +4,8 @@ import {
   founderFashion,
   founderFood,
   founderDistribution,
+  founderManufacturing,
+  founderServices,
   founderEpc,
   founderFinance
 } from "../assets/charactersBundle.js";
@@ -165,6 +167,28 @@ export const CHARACTER_CAST = [
     headline: "Eliminates dispatch mismatches across godowns and B2B buyers.",
     workflow: "Scans parcel barcodes during packing verification, tracks credit receivables, and automates reorder alerts.",
     badge: "Barcode & Dispatch"
+  },
+  {
+    id: "manufacturing-founder",
+    name: "Rohan Deshmukh",
+    role: "Manufacturing Founder",
+    industry: "Manufacturing",
+    image: founderManufacturing,
+    alt: "3D stylized portrait of an Indian manufacturing founder reviewing production data on a tablet",
+    headline: "Connects raw material procurement, batch stock, and finished-goods dispatch.",
+    workflow: "Monitors component reorder thresholds, approves vendor PO drafts at R3, and tracks batch readiness.",
+    badge: "BOM & Procurement"
+  },
+  {
+    id: "services-director",
+    name: "Nandini Verma",
+    role: "Service-Business & Ops Director",
+    industry: "Services & Agencies",
+    image: founderServices,
+    alt: "3D stylized portrait of an Indian service-business operations director in a deep forest blazer",
+    headline: "Unifies client billing, delivery milestones, and team approvals on one ledger.",
+    workflow: "Reviews daily receivables in INR, coordinates multi-role handoffs, and audits service delivery SLAs.",
+    badge: "Milestones & Billing"
   },
   {
     id: "epc-lead",

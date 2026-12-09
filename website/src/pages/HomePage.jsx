@@ -5,7 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Cpu,
+  Compass,
   Layers,
   ShieldCheck,
   Sparkles
@@ -38,69 +38,48 @@ export const HomePage = () => {
   const fadeProps = shouldReduceMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 16 },
+        initial: { opacity: 0, y: 14 },
         whileInView: { opacity: 1, y: 0 },
         viewport: { once: true, amount: 0.15 },
-        transition: { duration: 0.45 }
+        transition: { duration: 0.42 }
       };
 
   return (
     <>
-      {/* SECTION A: CINEMATIC HYBRID HERO (#0B1220) */}
+      {/* 1. CHARACTER-LED EDITORIAL HERO (Warm Ivory #F4EFE5) */}
       <section
-        className="surface-dark"
+        className="surface-ivory"
         style={{
-          padding: "72px 0 88px",
-          position: "relative",
-          overflow: "hidden",
-          background:
-            "radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.22) 0%, rgba(11, 18, 32, 0) 48%), #0B1220"
+          padding: "56px 0 80px",
+          borderBottom: "1px solid var(--border-light)"
         }}
       >
         <div className="container">
-          <div className="grid-12" style={{ alignItems: "center", gap: "36px" }}>
+          <div className="grid-12" style={{ alignItems: "center", gap: "40px" }}>
             <div className="span-6" style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", alignSelf: "flex-start" }}>
-                <span className="status-pill status-demo">VyapaarSaathi Business OS</span>
-                <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--brand-cyan)" }}>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "10px", alignSelf: "flex-start", flexWrap: "wrap" }}>
+                <span className="status-pill status-implemented">VyapaarSaathi Business OS</span>
+                <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em", color: "var(--brand-terracotta)", textTransform: "uppercase" }}>
                   Interactive Preview Ready
                 </span>
               </div>
 
-              <h1
-                className="font-display"
-                style={{
-                  margin: 0,
-                  fontSize: "clamp(2.4rem, 4.5vw, 3.75rem)",
-                  lineHeight: 1.06,
-                  fontWeight: 800,
-                  letterSpacing: "-0.03em",
-                  color: "var(--text-light-main)"
-                }}
-              >
+              <h1 className="hero-title" style={{ color: "var(--brand-ink)" }}>
                 Your Entire Business.{" "}
-                <span className="font-serif-accent" style={{ color: "var(--brand-sky)", fontWeight: 400 }}>
+                <span className="font-editorial" style={{ color: "var(--brand-forest)" }}>
                   Finally in Sync.
                 </span>
               </h1>
 
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: "18px",
-                  lineHeight: 1.65,
-                  color: "var(--text-light-muted)",
-                  maxWidth: "560px"
-                }}
-              >
-                One connected Business Operating System uniting inventory, POS billing, orders, purchases, finance, and human-gated AI — built for ambitious Indian and global businesses.
+              <p className="lead-copy muted-light" style={{ maxWidth: "540px" }}>
+                One connected operating system uniting product identity, multi-location inventory, POS billing, orders, procurement, finance, and human-gated AI — crafted for ambitious Indian and global businesses.
               </p>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", paddingTop: "6px" }}>
-                <a href={APP_URL} target="_blank" rel="noreferrer" className="btn btn-blue-primary">
+                <a href={APP_URL} target="_blank" rel="noreferrer" className="btn btn-terracotta">
                   Explore Live Demo <ArrowUpRight size={17} />
                 </a>
-                <Link to="/book-a-demo" className="btn btn-dark-secondary">
+                <Link to="/book-a-demo" className="btn btn-light-secondary">
                   Book a Walkthrough <ArrowRight size={16} />
                 </Link>
               </div>
@@ -108,83 +87,97 @@ export const HomePage = () => {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-                  gap: "12px",
-                  paddingTop: "12px",
-                  borderTop: "1px solid var(--border-dark)"
+                  gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+                  gap: "16px",
+                  paddingTop: "18px",
+                  borderTop: "1px solid var(--border-light)"
                 }}
               >
                 <div>
-                  <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--text-light-main)" }}>10+ Core Modules</div>
-                  <div style={{ fontSize: "12px", color: "var(--text-light-muted)" }}>POS, Stock, Orders, Finance</div>
+                  <div style={{ fontSize: "13px", fontWeight: 800, color: "var(--brand-ink)" }}>10+ Core Modules</div>
+                  <div style={{ fontSize: "12px", color: "var(--text-dark-muted)" }}>POS, Stock, Orders, Finance</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--text-light-main)" }}>R0–R4 Approval Gates</div>
-                  <div style={{ fontSize: "12px", color: "var(--text-light-muted)" }}>Human-signed AI actions</div>
+                  <div style={{ fontSize: "13px", fontWeight: 800, color: "var(--brand-ink)" }}>R0–R4 Approval Gates</div>
+                  <div style={{ fontSize: "12px", color: "var(--text-dark-muted)" }}>Human-signed AI actions</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--text-light-main)" }}>7 Industry Packs</div>
-                  <div style={{ fontSize: "12px", color: "var(--text-light-muted)" }}>Retail to EPC roadmap</div>
+                  <div style={{ fontSize: "13px", fontWeight: 800, color: "var(--brand-ink)" }}>7 Industry Packs</div>
+                  <div style={{ fontSize: "12px", color: "var(--text-dark-muted)" }}>Retail to EPC roadmap</div>
                 </div>
               </div>
             </div>
 
-            {/* Right: 3D Indian D2C Founder + Floating OS Glass Cards */}
+            {/* Right: 3D Indian D2C Founder + Deep Forest Live Telemetry Ledger */}
             <div className="span-6">
               <div
-                className="glass-panel"
                 style={{
-                  padding: "20px",
-                  position: "relative",
-                  borderRadius: "24px",
-                  background: "linear-gradient(165deg, rgba(15, 23, 42, 0.92) 0%, rgba(11, 18, 32, 0.96) 100%)"
+                  backgroundColor: "var(--brand-sand)",
+                  border: "1px solid var(--border-sand)",
+                  borderRadius: "16px",
+                  padding: "18px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "14px"
                 }}
               >
                 <div
                   style={{
-                    borderRadius: "16px",
+                    borderRadius: "12px",
                     overflow: "hidden",
-                    border: "1px solid rgba(96, 165, 250, 0.22)",
-                    backgroundColor: "#0B1220"
+                    border: "1px solid var(--border-light)",
+                    backgroundColor: "var(--brand-ivory)"
                   }}
                 >
                   <img
                     src={heroFounder}
                     alt="3D stylized portrait of an Indian business founder operating VyapaarSaathi Business OS on mobile"
-                    style={{ width: "100%", height: "auto", display: "block", maxHeight: "420px", objectFit: "cover" }}
+                    style={{ width: "100%", height: "auto", display: "block", maxHeight: "410px", objectFit: "cover" }}
                   />
                 </div>
 
-                {/* Live Sync Strip Below Portrait (no overlap on face) */}
                 <div
                   style={{
-                    marginTop: "14px",
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
                     gap: "10px"
                   }}
                 >
                   <div
                     style={{
-                      padding: "12px",
-                      borderRadius: "12px",
-                      backgroundColor: "rgba(37, 99, 235, 0.14)",
-                      border: "1px solid rgba(59, 130, 246, 0.35)"
+                      padding: "14px",
+                      borderRadius: "10px",
+                      backgroundColor: "var(--brand-forest)",
+                      color: "var(--brand-ivory)"
                     }}
                   >
-                    <div style={{ fontSize: "11px", color: "var(--brand-cyan)", fontWeight: 700 }}>COMMAND CENTRE (DEMO)</div>
-                    <div style={{ fontSize: "16px", fontWeight: 800, color: "#FFFFFF", marginTop: "2px" }}>₹21,994.00</div>
+                    <div style={{ fontSize: "11px", color: "var(--brand-copper)", fontWeight: 700, letterSpacing: "0.08em" }}>
+                      COMMAND CENTRE (DEMO)
+                    </div>
+                    <div className="tabular-nums" style={{ fontSize: "18px", fontWeight: 800, marginTop: "4px" }}>
+                      ₹21,994.00
+                    </div>
+                    <div style={{ fontSize: "12px", color: "var(--brand-sand)", marginTop: "2px" }}>
+                      Today&apos;s Flagship Sales
+                    </div>
                   </div>
                   <div
                     style={{
-                      padding: "12px",
-                      borderRadius: "12px",
-                      backgroundColor: "rgba(255, 255, 255, 0.04)",
-                      border: "1px solid var(--border-dark)"
+                      padding: "14px",
+                      borderRadius: "10px",
+                      backgroundColor: "var(--brand-paper)",
+                      border: "1px solid var(--border-light)"
                     }}
                   >
-                    <div style={{ fontSize: "11px", color: "var(--text-light-muted)", fontWeight: 700 }}>R3 APPROVAL GATE</div>
-                    <div style={{ fontSize: "14px", fontWeight: 700, color: "#FFFFFF", marginTop: "2px" }}>2 PO Drafts Awaiting Sign-Off</div>
+                    <div style={{ fontSize: "11px", color: "var(--brand-terracotta)", fontWeight: 700, letterSpacing: "0.08em" }}>
+                      R3 APPROVAL GATE
+                    </div>
+                    <div style={{ fontSize: "15px", fontWeight: 800, color: "var(--brand-ink)", marginTop: "4px" }}>
+                      2 PO Drafts Awaiting Sign-Off
+                    </div>
+                    <div style={{ fontSize: "12px", color: "var(--text-dark-muted)", marginTop: "2px" }}>
+                      Zero silent supplier spend
+                    </div>
                   </div>
                 </div>
               </div>
@@ -193,38 +186,44 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* SECTION B: ONE CONNECTED PLATFORM (#FFFFFF) */}
-      <section className="surface-light" style={{ padding: "84px 0" }}>
+      {/* 2. PHONE + DESKTOP HARDWARE DUO & CONNECTED SPINE (Paper White #FBF8F2) */}
+      <section className="surface-paper section" style={{ borderBottom: "1px solid var(--border-light)" }}>
         <div className="container">
           <motion.div {...fadeProps}>
-            <div style={{ maxWidth: "740px", marginBottom: "40px" }}>
-              <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-blue)" }}>
-                One Connected Platform
-              </span>
-              <h2 className="font-display" style={{ margin: "10px 0 12px", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 800 }}>
-                Stop stitching five disconnected tools together.
-              </h2>
-              <p className="muted-light" style={{ margin: 0, fontSize: "17px", lineHeight: 1.6 }}>
-                Growing businesses lose hours reconciling spreadsheets, WhatsApp orders, billing software, and godown stock. VyapaarSaathi unifies them on one shared operational spine.
-              </p>
+            <div className="grid-12" style={{ alignItems: "end", marginBottom: "36px", gap: "20px" }}>
+              <div className="span-7">
+                <span className="overline" style={{ color: "var(--brand-terracotta)" }}>
+                  One Connected Operating System
+                </span>
+                <h2 className="h1-title" style={{ color: "var(--brand-ink)" }}>
+                  Stop stitching five disconnected tools together.
+                </h2>
+              </div>
+              <div className="span-5">
+                <p className="muted-light" style={{ margin: 0, fontSize: "16px", lineHeight: 1.65 }}>
+                  Step through the mobile intake and watch the desktop workspace update in lockstep — from hang-tag capture to inventory deduction and INR receivables.
+                </p>
+              </div>
             </div>
 
-            <div className="grid-2" style={{ gap: "20px", marginBottom: "28px" }}>
+            <InteractivePhoneDemo />
+
+            <div className="grid-2" style={{ gap: "20px", marginTop: "36px" }}>
               <div
                 style={{
-                  padding: "28px",
-                  borderRadius: "18px",
+                  padding: "26px",
+                  borderRadius: "12px",
                   border: "1px solid var(--border-light)",
-                  backgroundColor: "#F8FAFC"
+                  backgroundColor: "var(--brand-ivory)"
                 }}
               >
-                <div style={{ fontSize: "12px", fontWeight: 700, textTransform: "uppercase", color: "#B91C1C", marginBottom: "10px" }}>
-                  Fragmented Operations
+                <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--brand-terracotta)", marginBottom: "8px" }}>
+                  Fragmented Tools
                 </div>
-                <h3 className="font-display" style={{ margin: "0 0 12px", fontSize: "20px", fontWeight: 700 }}>
-                  Disconnected billing, stock &amp; chats
+                <h3 className="h3-title" style={{ marginBottom: "10px" }}>
+                  Disconnected billing, godown &amp; chats
                 </h3>
-                <ul style={{ margin: 0, paddingLeft: "18px", color: "var(--text-dark-muted)", display: "flex", flexDirection: "column", gap: "8px", lineHeight: 1.5 }}>
+                <ul style={{ margin: 0, paddingLeft: "18px", color: "var(--text-dark-muted)", display: "flex", flexDirection: "column", gap: "8px", lineHeight: 1.55 }}>
                   <li>Stock counts drift between counter POS, warehouse, and online orders.</li>
                   <li>Supplier purchase orders happen in chats without approval trails.</li>
                   <li>Owners wait until month-end to see real receivables and margin.</li>
@@ -233,19 +232,20 @@ export const HomePage = () => {
 
               <div
                 style={{
-                  padding: "28px",
-                  borderRadius: "18px",
-                  border: "1px solid rgba(37, 99, 235, 0.28)",
-                  background: "linear-gradient(180deg, rgba(37, 99, 235, 0.06) 0%, #FFFFFF 100%)"
+                  padding: "26px",
+                  borderRadius: "12px",
+                  border: "1px solid var(--brand-forest)",
+                  backgroundColor: "var(--brand-forest)",
+                  color: "var(--brand-ivory)"
                 }}
               >
-                <div style={{ fontSize: "12px", fontWeight: 700, textTransform: "uppercase", color: "var(--brand-blue)", marginBottom: "10px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--brand-copper)", marginBottom: "8px" }}>
                   VyapaarSaathi Foundation
                 </div>
-                <h3 className="font-display" style={{ margin: "0 0 12px", fontSize: "20px", fontWeight: 700 }}>
+                <h3 className="h3-title" style={{ marginBottom: "10px", color: "var(--brand-ivory)" }}>
                   One shared operational state
                 </h3>
-                <ul style={{ margin: 0, paddingLeft: "18px", color: "var(--text-dark-main)", display: "flex", flexDirection: "column", gap: "8px", lineHeight: 1.5 }}>
+                <ul style={{ margin: 0, paddingLeft: "18px", color: "var(--brand-sand)", display: "flex", flexDirection: "column", gap: "8px", lineHeight: 1.55 }}>
                   <li>Every POS bill and order updates multi-location inventory immediately.</li>
                   <li>High-impact POs and adjustments pause cleanly at the R3 approval gate.</li>
                   <li>Saathi AI surfaces daily priorities without silent autonomous changes.</li>
@@ -256,27 +256,26 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* SECTION C: MEET THE BUSINESS OWNERS — 3D CHARACTER CAST (#0B1220) */}
-      <section className="surface-dark" style={{ padding: "88px 0" }}>
+      {/* 3. EXPRESSIVE 3D CHARACTER STORIES — 8 PERSONAS (Deep Forest #244C3B) */}
+      <section className="surface-forest section">
         <div className="container">
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "16px", marginBottom: "36px" }}>
-            <div style={{ maxWidth: "660px" }}>
-              <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-cyan)" }}>
-                Built for Real Operators
+            <div style={{ maxWidth: "680px" }}>
+              <span className="overline" style={{ color: "var(--brand-copper)" }}>
+                Built for Modern Indian Founders &amp; Operators
               </span>
-              <h2 className="font-display" style={{ margin: "10px 0 10px", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 800 }}>
-                Meet the founders &amp; teams VyapaarSaathi is built for.
+              <h2 className="h1-title" style={{ color: "var(--brand-ivory)" }}>
+                Meet the leaders running on one shared spine.
               </h2>
-              <p className="muted-dark" style={{ margin: 0, fontSize: "16px", lineHeight: 1.6 }}>
-                Select an operator persona below to see how one Business OS adapts across retail, fashion, food, distribution, EPC, and finance.
+              <p className="muted-dark" style={{ margin: "10px 0 0", fontSize: "16px", lineHeight: 1.6 }}>
+                Select an operator persona to inspect how VyapaarSaathi adapts across D2C retail, fashion, QSR, distribution, manufacturing, services, EPC, and finance.
               </p>
             </div>
-            <span className="status-pill status-demo">Illustrative Role Personas</span>
+            <span className="status-pill status-partial">Illustrative Role Personas</span>
           </div>
 
           <div className="grid-12" style={{ gap: "24px", alignItems: "stretch" }}>
-            {/* Character Grid */}
-            <div className="span-7" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "14px" }}>
+            <div className="span-7" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(158px, 1fr))", gap: "12px" }}>
               {CHARACTER_CAST.map((char) => {
                 const isSelected = char.id === activeCharacter.id;
                 return (
@@ -287,34 +286,33 @@ export const HomePage = () => {
                     aria-pressed={isSelected}
                     style={{
                       textAlign: "left",
-                      padding: "12px",
-                      borderRadius: "16px",
-                      border: isSelected ? "1px solid var(--brand-sky)" : "1px solid var(--border-dark)",
-                      backgroundColor: isSelected ? "rgba(37, 99, 235, 0.16)" : "rgba(15, 23, 42, 0.72)",
-                      color: "var(--text-light-main)",
+                      padding: "10px",
+                      borderRadius: "10px",
+                      border: isSelected ? "1px solid var(--brand-terracotta)" : "1px solid var(--border-forest)",
+                      backgroundColor: isSelected ? "var(--brand-ink)" : "var(--brand-forest-deep)",
+                      color: "var(--brand-ivory)",
                       cursor: "pointer",
                       display: "flex",
                       flexDirection: "column",
-                      gap: "10px",
-                      transition: "border-color 150ms ease, transform 150ms ease"
+                      gap: "8px",
+                      transition: "border-color 150ms ease, background-color 150ms ease"
                     }}
                   >
-                    <div style={{ borderRadius: "10px", overflow: "hidden", aspectRatio: "4 / 3", backgroundColor: "#0B1220" }}>
+                    <div style={{ borderRadius: "6px", overflow: "hidden", aspectRatio: "4 / 3", backgroundColor: "var(--brand-ivory)" }}>
                       <img src={char.image} alt={char.alt} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: "14px", fontWeight: 700 }}>{char.name}</div>
-                      <div style={{ fontSize: "12px", color: "var(--brand-cyan)", fontWeight: 600 }}>{char.role}</div>
+                      <div style={{ fontSize: "13px", fontWeight: 700 }}>{char.name}</div>
+                      <div style={{ fontSize: "11px", color: "var(--brand-copper)", fontWeight: 600 }}>{char.role}</div>
                     </div>
                   </button>
                 );
               })}
             </div>
 
-            {/* Active Character Detail */}
             <div className="span-5">
               <div
-                className="glass-panel"
+                className="editorial-panel"
                 style={{
                   height: "100%",
                   padding: "24px",
@@ -327,16 +325,16 @@ export const HomePage = () => {
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
                     <span className="status-pill status-implemented">{activeCharacter.industry}</span>
-                    <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--brand-cyan)" }}>{activeCharacter.badge}</span>
+                    <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--brand-copper)" }}>{activeCharacter.badge}</span>
                   </div>
-                  <div style={{ borderRadius: "14px", overflow: "hidden", marginBottom: "16px", border: "1px solid var(--border-dark)" }}>
+                  <div style={{ borderRadius: "10px", overflow: "hidden", marginBottom: "16px", border: "1px solid var(--border-forest)" }}>
                     <img
                       src={activeCharacter.image}
                       alt={activeCharacter.alt}
                       style={{ width: "100%", maxHeight: "260px", objectFit: "cover", display: "block" }}
                     />
                   </div>
-                  <h3 className="font-display" style={{ margin: "0 0 8px", fontSize: "22px", fontWeight: 700, color: "#FFFFFF" }}>
+                  <h3 className="font-display" style={{ margin: "0 0 8px", fontSize: "22px", fontWeight: 700, color: "var(--brand-ivory)" }}>
                     {activeCharacter.headline}
                   </h3>
                   <p className="muted-dark" style={{ margin: 0, fontSize: "15px", lineHeight: 1.6 }}>
@@ -344,7 +342,7 @@ export const HomePage = () => {
                   </p>
                 </div>
 
-                <Link to="/industries" className="btn btn-blue-primary" style={{ alignSelf: "flex-start" }}>
+                <Link to="/industries" className="btn btn-terracotta" style={{ alignSelf: "flex-start" }}>
                   Explore {activeCharacter.industry} <ArrowRight size={16} />
                 </Link>
               </div>
@@ -353,148 +351,169 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* SECTION D: 10 BUSINESS OS CAPABILITIES BENTO (#F5F1E8) */}
-      <section className="surface-warm" style={{ padding: "88px 0" }}>
+      {/* 4. 9-STAGE CONNECTED WORKFLOW SPINE (Warm Ivory #F4EFE5 -> Forest Panel) */}
+      <section className="surface-ivory section" style={{ borderBottom: "1px solid var(--border-light)" }}>
         <div className="container">
-          <div style={{ maxWidth: "700px", marginBottom: "36px" }}>
-            <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-blue)" }}>
-              Core Capabilities
-            </span>
-            <h2 className="font-display" style={{ margin: "10px 0 12px", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 800 }}>
-              10 connected Business OS modules. Zero bloat.
-            </h2>
-            <p className="muted-light" style={{ margin: 0, fontSize: "16px", lineHeight: 1.6 }}>
-              Every capability is labeled honestly by its current build state in the workspace.
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-              gap: "16px"
-            }}
-          >
-            {CAPABILITIES_BENTO.map((cap) => (
-              <div
-                key={cap.id}
-                className="bento-card"
-                style={{
-                  backgroundColor: "#FFFFFF",
-                  border: "1px solid var(--border-warm)",
-                  borderRadius: "16px",
-                  padding: "22px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: "12px"
-                }}
-              >
-                <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
-                    <span className={`status-pill ${STATUS_CLASS[cap.status] || "status-demo"}`}>{cap.status}</span>
-                    <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--brand-blue)" }}>{cap.metric}</span>
-                  </div>
-                  <h3 className="font-display" style={{ margin: "0 0 8px", fontSize: "18px", fontWeight: 700, color: "var(--text-dark-main)" }}>
-                    {cap.title}
-                  </h3>
-                  <p className="muted-light" style={{ margin: 0, fontSize: "14px", lineHeight: 1.55 }}>
-                    {cap.summary}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION E: ANIMATED END-TO-END PRODUCT STORY (#0B1220) */}
-      <section className="surface-dark" style={{ padding: "88px 0" }}>
-        <div className="container">
-          <div style={{ maxWidth: "740px", marginBottom: "36px" }}>
-            <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-cyan)" }}>
+          <div style={{ maxWidth: "740px", marginBottom: "32px" }}>
+            <span className="overline" style={{ color: "var(--brand-terracotta)" }}>
               End-to-End Product Story
             </span>
-            <h2 className="font-display" style={{ margin: "10px 0 12px", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 800 }}>
+            <h2 className="h1-title" style={{ color: "var(--brand-ink)" }}>
               From physical product on the shelf to live business intelligence.
             </h2>
-            <p className="muted-dark" style={{ margin: 0, fontSize: "16px", lineHeight: 1.6 }}>
+            <p className="muted-light" style={{ margin: "10px 0 0", fontSize: "16px", lineHeight: 1.6 }}>
               Follow how a single physical item moves through camera intake, AI identity, SKU/barcode assignment, inventory, orders, fulfilment, and owner intelligence.
             </p>
           </div>
-          <ProductStoryFlow />
-        </div>
-      </section>
-
-      {/* SECTION F: INTERACTIVE PHONE + DESKTOP SYNC DEMO (#FFFFFF) */}
-      <section className="surface-light" style={{ padding: "88px 0" }}>
-        <div className="container">
-          <div style={{ maxWidth: "720px", marginBottom: "36px" }}>
-            <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-blue)" }}>
-              Interactive Walkthrough
-            </span>
-            <h2 className="font-display" style={{ margin: "10px 0 12px", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 800 }}>
-              See mobile capture &amp; desktop operations work together.
-            </h2>
-            <p className="muted-light" style={{ margin: 0, fontSize: "16px", lineHeight: 1.6 }}>
-              Step through the workflow manually or press Auto-Play to watch how each action syncs across modules.
-            </p>
+          <div
+            style={{
+              backgroundColor: "var(--brand-forest)",
+              borderRadius: "16px",
+              padding: "28px",
+              border: "1px solid var(--border-light)"
+            }}
+          >
+            <ProductStoryFlow />
           </div>
-          <InteractivePhoneDemo />
         </div>
       </section>
 
-      {/* SECTION G: GENUINE PRODUCT SCREENSHOTS (#171C1B OBSIDIAN) */}
-      <section className="surface-obsidian" style={{ padding: "88px 0" }}>
+      {/* 5. REAL APPLICATION SCREENS + ARCHITECTURAL LEDGER INDEX (Ink #171714) */}
+      <section className="surface-dark section">
         <div className="container">
           <div style={{ maxWidth: "740px", marginBottom: "32px" }}>
-            <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-cyan)" }}>
+            <span className="overline" style={{ color: "var(--brand-copper)" }}>
               Inside the Real Application
             </span>
-            <h2 className="font-display" style={{ margin: "10px 0 12px", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 800 }}>
+            <h2 className="h1-title" style={{ color: "var(--brand-ivory)" }}>
               Genuine screens from VyapaarSaathi Business OS.
             </h2>
-            <p className="muted-dark" style={{ margin: 0, fontSize: "16px", lineHeight: 1.6 }}>
+            <p className="muted-dark" style={{ margin: "10px 0 0", fontSize: "16px", lineHeight: 1.6 }}>
               Unretouched Playwright captures of the live React workspace running synthetic Northstar Streetwear fixtures.
             </p>
           </div>
           <ProductShowcase />
+
+          {/* Architectural Ledger of 10 Capabilities */}
+          <div style={{ marginTop: "64px", paddingTop: "48px", borderTop: "1px solid var(--border-dark)" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "16px", marginBottom: "28px" }}>
+              <div>
+                <span className="overline" style={{ color: "var(--brand-copper)" }}>
+                  Capability Ledger
+                </span>
+                <h3 className="h2-title" style={{ color: "var(--brand-ivory)" }}>
+                  10 connected modules — honestly labeled by build state.
+                </h3>
+              </div>
+              <Link to="/platform" className="btn btn-dark-secondary">
+                Inspect Platform Architecture <ArrowRight size={16} />
+              </Link>
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                gap: "1px",
+                backgroundColor: "var(--border-dark)",
+                border: "1px solid var(--border-dark)",
+                borderRadius: "12px",
+                overflow: "hidden"
+              }}
+            >
+              {CAPABILITIES_BENTO.map((cap, i) => (
+                <div
+                  key={cap.id}
+                  style={{
+                    backgroundColor: "var(--brand-ink)",
+                    padding: "22px",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    gap: "12px"
+                  }}
+                >
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+                      <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--brand-copper)" }}>
+                        {String(i + 1).padStart(2, "0")} · {cap.metric}
+                      </span>
+                      <span className={`status-pill ${STATUS_CLASS[cap.status] || "status-demo"}`}>{cap.status}</span>
+                    </div>
+                    <h4 className="font-display" style={{ margin: "0 0 8px", fontSize: "17px", fontWeight: 700, color: "var(--brand-ivory)" }}>
+                      {cap.title}
+                    </h4>
+                    <p className="muted-dark" style={{ margin: 0, fontSize: "14px", lineHeight: 1.55 }}>
+                      {cap.summary}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* SECTION H: SAATHI AI CO-PILOT (#0B1220) */}
-      <section className="surface-dark" style={{ padding: "88px 0" }}>
+      {/* 6. SAATHI AI & HUMAN-CONTROLLED GOVERNANCE R0–R4 (Warm Ivory #F4EFE5) */}
+      <section className="surface-ivory section" style={{ borderBottom: "1px solid var(--border-light)" }}>
         <div className="container">
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "16px", marginBottom: "36px" }}>
             <div style={{ maxWidth: "700px" }}>
-              <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-cyan)" }}>
-                Saathi AI Co-Pilot
+              <span className="overline" style={{ color: "var(--brand-terracotta)" }}>
+                Saathi AI &amp; R0–R4 Governance
               </span>
-              <h2 className="font-display" style={{ margin: "10px 0 12px", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 800 }}>
+              <h2 className="h1-title" style={{ color: "var(--brand-ink)" }}>
                 Six domain specialists. Always human-controlled.
               </h2>
-              <p className="muted-dark" style={{ margin: 0, fontSize: "16px", lineHeight: 1.6 }}>
-                Instead of one vague chatbot, Saathi organizes operational recommendations across six specialized roles — with deterministic R0–R4 guardrails.
+              <p className="muted-light" style={{ margin: "10px 0 0", fontSize: "16px", lineHeight: 1.6 }}>
+                Instead of one opaque chatbot, Saathi organizes operational intelligence across six specialized roles — bounded by deterministic R0–R4 approval gates.
               </p>
             </div>
-            <Link to="/ai-governance" className="btn btn-dark-secondary">
+            <Link to="/ai-governance" className="btn btn-light-secondary">
               Inspect AI Governance <ArrowRight size={16} />
             </Link>
           </div>
 
-          <div className="grid-3" style={{ gap: "16px" }}>
+          <div className="grid-3" style={{ gap: "16px", marginBottom: "40px" }}>
             {SAATHI_AGENTS.map((agent) => (
-              <div key={agent.code} className="glass-panel" style={{ padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div key={agent.code} className="editorial-card" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 800, fontSize: "15px", color: "var(--brand-cyan)" }}>
-                    <Sparkles size={15} /> {agent.code}
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 800, fontSize: "15px", color: "var(--brand-forest)" }}>
+                    <Sparkles size={15} style={{ color: "var(--brand-terracotta)" }} /> {agent.code}
                   </span>
                   <span className={`status-pill ${STATUS_CLASS[agent.status] || "status-demo"}`}>{agent.status}</span>
                 </div>
-                <div style={{ fontSize: "14px", fontWeight: 700, color: "#FFFFFF" }}>{agent.domain}</div>
-                <p className="muted-dark" style={{ margin: 0, fontSize: "14px", lineHeight: 1.55 }}>{agent.focus}</p>
-                <div style={{ paddingTop: "10px", borderTop: "1px solid var(--border-dark)", fontSize: "12px", color: "#CBD5E1" }}>
-                  <strong style={{ color: "var(--brand-sky)" }}>Guardrail:</strong> {agent.guardrail}
+                <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--brand-ink)" }}>{agent.domain}</div>
+                <p className="muted-light" style={{ margin: 0, fontSize: "14px", lineHeight: 1.55 }}>{agent.focus}</p>
+                <div style={{ paddingTop: "10px", borderTop: "1px solid var(--border-light)", fontSize: "12px", color: "var(--text-dark-muted)" }}>
+                  <strong style={{ color: "var(--brand-terracotta)" }}>Guardrail:</strong> {agent.guardrail}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "14px" }}>
+            {GOVERNANCE_TIERS.map((g) => (
+              <div
+                key={g.tier}
+                style={{
+                  backgroundColor: "var(--brand-paper)",
+                  border: "1px solid var(--border-light)",
+                  borderRadius: "12px",
+                  padding: "20px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px"
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ fontSize: "18px", fontWeight: 800, color: "var(--brand-forest)" }}>{g.tier}</span>
+                  <ShieldCheck size={17} style={{ color: "var(--brand-terracotta)" }} />
+                </div>
+                <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--brand-ink)" }}>{g.label}</div>
+                <p className="muted-light" style={{ margin: 0, fontSize: "13px", lineHeight: 1.5 }}>{g.rule}</p>
+                <div style={{ fontSize: "12px", color: "var(--brand-ink)", paddingTop: "8px", borderTop: "1px solid var(--border-light)" }}>
+                  <strong>Example:</strong> {g.example}
                 </div>
               </div>
             ))}
@@ -502,21 +521,26 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* SECTION I: INDUSTRY SOLUTIONS (#FFFFFF) */}
-      <section className="surface-light" style={{ padding: "84px 0" }}>
+      {/* 7. INDUSTRY PACKS & INVESTOR ROADMAP (Paper White #FBF8F2) */}
+      <section className="surface-paper section" style={{ borderBottom: "1px solid var(--border-light)" }}>
         <div className="container">
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "16px", marginBottom: "32px" }}>
             <div style={{ maxWidth: "680px" }}>
-              <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-blue)" }}>
+              <span className="overline" style={{ color: "var(--brand-forest)" }}>
                 Modular Industry Architecture
               </span>
-              <h2 className="font-display" style={{ margin: "10px 0 10px", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 800 }}>
-                One foundation, tailored industry packs.
+              <h2 className="h1-title" style={{ color: "var(--brand-ink)" }}>
+                One foundation, seven tailored industry packs.
               </h2>
             </div>
-            <Link to="/industries" className="btn btn-light-secondary">
-              View All 7 Packs <ArrowRight size={16} />
-            </Link>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+              <Link to="/architecture-roadmap" className="btn btn-light-secondary">
+                <Compass size={16} /> Roadmap &amp; Status
+              </Link>
+              <Link to="/industries" className="btn btn-light-primary">
+                View All 7 Packs <ArrowRight size={16} />
+              </Link>
+            </div>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "16px" }}>
@@ -525,16 +549,16 @@ export const HomePage = () => {
                 key={pack.id}
                 style={{
                   padding: "22px",
-                  borderRadius: "16px",
+                  borderRadius: "12px",
                   border: "1px solid var(--border-light)",
-                  backgroundColor: "#F8FAFC",
+                  backgroundColor: "var(--brand-ivory)",
                   display: "flex",
                   flexDirection: "column",
                   gap: "10px"
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
-                  <Layers size={18} style={{ color: "var(--brand-blue)" }} />
+                  <Layers size={18} style={{ color: "var(--brand-forest)" }} />
                   <span className={`status-pill ${STATUS_CLASS[pack.status] || "status-planned"}`}>{pack.status}</span>
                 </div>
                 <h3 className="font-display" style={{ margin: 0, fontSize: "18px", fontWeight: 700 }}>{pack.name}</h3>
@@ -545,79 +569,34 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* SECTION J: TRUST & GOVERNANCE R0–R4 (#F5F1E8) */}
-      <section className="surface-warm" style={{ padding: "84px 0" }}>
-        <div className="container">
-          <div style={{ maxWidth: "740px", marginBottom: "32px" }}>
-            <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--brand-blue)" }}>
-              Trust &amp; Governance
-            </span>
-            <h2 className="font-display" style={{ margin: "10px 0 12px", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 800 }}>
-              Human-controlled consequential actions (R0–R4).
-            </h2>
-            <p className="muted-light" style={{ margin: 0, fontSize: "16px", lineHeight: 1.6 }}>
-              Every action inside VyapaarSaathi is classified by operational risk so AI assists speed without bypassing human accountability.
-            </p>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "14px" }}>
-            {GOVERNANCE_TIERS.map((g) => (
-              <div
-                key={g.tier}
-                style={{
-                  backgroundColor: "#FFFFFF",
-                  border: "1px solid var(--border-warm)",
-                  borderRadius: "16px",
-                  padding: "20px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "8px"
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <span style={{ fontSize: "18px", fontWeight: 800, color: "var(--brand-blue)" }}>{g.tier}</span>
-                  <ShieldCheck size={17} style={{ color: "var(--brand-blue)" }} />
-                </div>
-                <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--text-dark-main)" }}>{g.label}</div>
-                <p className="muted-light" style={{ margin: 0, fontSize: "13px", lineHeight: 1.5 }}>{g.rule}</p>
-                <div style={{ fontSize: "12px", color: "var(--text-dark-main)", paddingTop: "8px", borderTop: "1px solid var(--border-warm)" }}>
-                  <strong>Example:</strong> {g.example}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION K: INVESTOR & FINAL CTA (#0B1220) */}
-      <section className="surface-dark" style={{ padding: "88px 0" }}>
+      {/* 8. FINAL CONVERSION EXPERIENCE (Deep Forest #244C3B) */}
+      <section className="surface-forest section">
         <div className="container">
           <div
-            className="glass-panel"
+            className="editorial-panel"
             style={{
-              padding: "40px 32px",
-              borderRadius: "24px",
+              padding: "44px 36px",
+              borderRadius: "16px",
               display: "flex",
               flexWrap: "wrap",
               justifyContent: "space-between",
               alignItems: "center",
-              gap: "24px",
-              background: "linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(15, 23, 42, 0.92) 70%)"
+              gap: "24px"
             }}
           >
             <div style={{ maxWidth: "620px" }}>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "12px", fontWeight: 700, color: "var(--brand-cyan)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                <Cpu size={15} /> Pilot &amp; Early Access — Custom Scope
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--brand-copper)", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+                Pilot &amp; Early Access — Custom Scope
               </div>
-              <h2 className="font-display" style={{ margin: "10px 0 12px", fontSize: "clamp(1.75rem, 3vw, 2.4rem)", fontWeight: 800, color: "#FFFFFF" }}>
+              <h2 className="h1-title" style={{ margin: "10px 0 12px", color: "var(--brand-ivory)" }}>
                 Ready to see your business operations in sync?
               </h2>
-              <p className="muted-dark" style={{ margin: 0, fontSize: "16px", lineHeight: 1.6 }}>
+              <p className="muted-dark" style={{ margin: 0, fontSize: "16px", lineHeight: 1.65 }}>
                 Explore the interactive Northstar Streetwear demo workspace right now, or book a founder-led walkthrough for your team or investment review.
               </p>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-              <a href={APP_URL} target="_blank" rel="noreferrer" className="btn btn-blue-primary">
+              <a href={APP_URL} target="_blank" rel="noreferrer" className="btn btn-terracotta">
                 Launch Live Demo <ArrowUpRight size={17} />
               </a>
               <Link to="/early-access" className="btn btn-dark-secondary">

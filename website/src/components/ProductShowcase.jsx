@@ -39,10 +39,10 @@ export const ProductShowcase = () => {
                 style={{
                   minHeight: "40px",
                   padding: "0 14px",
-                  borderRadius: "8px",
-                  border: isSelected ? "1px solid var(--brand-sky)" : "1px solid var(--border-dark)",
-                  backgroundColor: isSelected ? "rgba(37, 99, 235, 0.22)" : "rgba(15, 23, 42, 0.6)",
-                  color: isSelected ? "var(--text-light-main)" : "var(--text-light-muted)",
+                  borderRadius: "6px",
+                  border: isSelected ? "1px solid var(--brand-terracotta)" : "1px solid var(--border-dark)",
+                  backgroundColor: isSelected ? "var(--brand-terracotta)" : "var(--brand-ink-elevated)",
+                  color: isSelected ? "#FBF8F2" : "var(--brand-sand)",
                   fontSize: "13px",
                   fontWeight: 600,
                   cursor: "pointer"
@@ -54,7 +54,7 @@ export const ProductShowcase = () => {
           })}
         </div>
 
-        <div style={{ display: "inline-flex", gap: "6px", border: "1px solid var(--border-dark)", borderRadius: "8px", padding: "4px" }}>
+        <div style={{ display: "inline-flex", gap: "6px", border: "1px solid var(--border-dark)", borderRadius: "6px", padding: "4px" }}>
           <button
             type="button"
             onClick={() => setFrameMode("desktop")}
@@ -62,10 +62,10 @@ export const ProductShowcase = () => {
             style={{
               minHeight: "34px",
               padding: "0 12px",
-              borderRadius: "6px",
+              borderRadius: "4px",
               border: "none",
-              background: frameMode === "desktop" ? "var(--brand-blue)" : "transparent",
-              color: frameMode === "desktop" ? "#FFFFFF" : "var(--text-light-muted)",
+              background: frameMode === "desktop" ? "var(--brand-forest)" : "transparent",
+              color: frameMode === "desktop" ? "#F4EFE5" : "var(--brand-sand)",
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
@@ -83,10 +83,10 @@ export const ProductShowcase = () => {
             style={{
               minHeight: "34px",
               padding: "0 12px",
-              borderRadius: "6px",
+              borderRadius: "4px",
               border: "none",
-              background: frameMode === "mobile" ? "var(--brand-blue)" : "transparent",
-              color: frameMode === "mobile" ? "#FFFFFF" : "var(--text-light-muted)",
+              background: frameMode === "mobile" ? "var(--brand-forest)" : "transparent",
+              color: frameMode === "mobile" ? "#F4EFE5" : "var(--brand-sand)",
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
@@ -101,7 +101,7 @@ export const ProductShowcase = () => {
       </div>
 
       <div
-        className="glass-panel"
+        className="editorial-panel"
         style={{
           padding: "24px",
           display: "flex",
@@ -111,14 +111,14 @@ export const ProductShowcase = () => {
       >
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-            <h3 className="font-display" style={{ margin: 0, fontSize: "20px", fontWeight: 700, color: "var(--text-light-main)" }}>
+            <h3 className="font-display" style={{ margin: 0, fontSize: "20px", fontWeight: 700, color: "var(--brand-ivory)" }}>
               {active.title}
             </h3>
             <span className={`status-pill ${STATUS_CLASS[active.status] || "status-demo"}`}>
               {active.status}
             </span>
           </div>
-          <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--brand-cyan)" }}>
+          <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--brand-copper)" }}>
             {active.workspaceNote}
           </span>
         </div>
@@ -128,10 +128,10 @@ export const ProductShowcase = () => {
             margin: frameMode === "mobile" ? "0 auto" : "0",
             width: "100%",
             maxWidth: frameMode === "mobile" ? "440px" : "100%",
-            borderRadius: "12px",
+            borderRadius: "10px",
             overflow: "hidden",
             border: "1px solid var(--border-dark)",
-            backgroundColor: "#0B1220"
+            backgroundColor: "var(--brand-ink)"
           }}
         >
           <img
@@ -141,7 +141,7 @@ export const ProductShowcase = () => {
           />
         </div>
 
-        <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.6, color: "var(--text-light-muted)" }}>
+        <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.6, color: "var(--brand-sand)" }}>
           {active.caption}
         </p>
       </div>
