@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "test": "node --test tests/demoWorkflow.test.mjs tests/p0Stability.test.mjs tests/p1Consistency.test.mjs",
+    "test": "node --test tests/demoWorkflow.test.mjs tests/p0Stability.test.mjs tests/p1Consistency.test.mjs tests/mobileUx.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

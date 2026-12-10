@@ -12,7 +12,7 @@ export const ActionCenter = () => {
 
   return (
     <div className="card-panel" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
         <div>
           <div style={{ fontSize: "14px", fontWeight: "700", color: "var(--text-main)" }}>Operational Action Center</div>
           <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Evaluated in real-time by AI Rule Engine</div>
@@ -40,24 +40,13 @@ export const ActionCenter = () => {
           }
 
           return (
-            <div
-              key={item.id}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "10px 12px",
-                borderRadius: "var(--radius-sm)",
-                backgroundColor: "var(--bg-elevated)",
-                border: "1px solid var(--border-color)",
-                gap: "12px"
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <div key={item.id} className="action-center-row">
+              <div className="action-center-content">
                 <div
                   style={{
                     width: "32px",
                     height: "32px",
+                    flexShrink: 0,
                     borderRadius: "var(--radius-xs)",
                     backgroundColor: "var(--bg-surface)",
                     display: "flex",
@@ -67,9 +56,9 @@ export const ActionCenter = () => {
                 >
                   <Icon size={16} color={item.severity === "error" ? "var(--error)" : item.severity === "warning" ? "var(--warning)" : "var(--primary)"} />
                 </div>
-                <div>
+                <div className="action-center-text">
                   <div style={{ fontSize: "13px", fontWeight: "700", color: "var(--text-main)" }}>{item.title}</div>
-                  <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>{item.description}</div>
+                  <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>{item.description}</div>
                 </div>
               </div>
 
@@ -79,8 +68,7 @@ export const ActionCenter = () => {
                   e.stopPropagation();
                   navigate(item.actionPath);
                 }}
-                className="btn btn-secondary btn-sm"
-                style={{ gap: "4px", whiteSpace: "nowrap" }}
+                className="btn btn-secondary btn-sm action-center-btn"
               >
                 <span>{item.actionLabel}</span>
                 <ArrowRight size={12} />
