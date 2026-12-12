@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" role="img" aria-labelledby="title info">
+<title id="title">VyapaarSaathi Business OS</title>
+<desc id="info">A green and ivory illustration showing a bill, available stock, an order to pack and a reorder awaiting review.</desc>
+<defs><pattern id="grain" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 80V0h80" fill="none" stroke="#d6ba91" stroke-opacity=".09"/></pattern></defs>
+<rect width="1280" height="620" rx="20" fill="#143728"/><rect width="1280" height="620" rx="20" fill="url(#grain)"/>
+<path d="M64 68h70v70H64z" fill="#f2e7d1"/><path d="m83 91 13 27 22-36" fill="none" stroke="#244a36" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153" y="99" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#fff7e8">VyapaarSaathi</text>
+<text x="155" y="125" font-family="Arial,sans-serif" font-size="14" letter-spacing="3" fill="#e1bb8b">BUSINESS OS</text>
+<g font-family="Georgia,serif" fill="#fff7e8" font-size="65"><text x="63" y="241">From the first</text><text x="63" y="318">bill to the</text><text x="63" y="395" fill="#e4ad7c" font-style="italic">next reorder.</text></g>
+<text x="66" y="478" font-family="Arial,sans-serif" fill="#ecddc4" font-size="24">Billing, stock, orders and purchasing</text>
+<text x="66" y="513" font-family="Arial,sans-serif" fill="#ecddc4" font-size="24">in one workspace.</text>
+<rect x="674" y="70" width="542" height="476" rx="14" fill="#10251b"/><rect x="656" y="57" width="542" height="476" rx="12" fill="#fff5e3" stroke="#bfab8d"/>
+<g font-family="Arial,sans-serif">
+<path d="M656 117h542" stroke="#dac8ad"/>
+<text x="686" y="94" font-size="21" font-weight="700" fill="#1e3d2c">Northstar Store</text><text x="1047" y="93" font-size="15" fill="#516457">Sample workspace</text>
+<rect x="686" y="148" width="233" height="122" rx="7" fill="#e9ecdc"/><rect x="936" y="148" width="232" height="122" rx="7" fill="#efe0c9"/>
+<g font-size="18" fill="#355540"><text x="708" y="180">Counter bill</text><text x="958" y="180">Available stock</text></g>
+<g fill="#21422f" font-family="Georgia,serif" font-size="39"><text x="708" y="232">₹2,999</text><text x="958" y="232">5 hoodies</text></g>
+<path d="M687 306h480M687 371h480M687 437h480" stroke="#dac8ad"/>
+<g fill="#284735" font-size="20"><text x="691" y="348">Order NS-1044</text><text x="691" y="414">Supplier reorder</text><text x="691" y="481">Shop and online stock</text></g>
+<g fill="#48644f" font-size="17" text-anchor="end"><text x="1163" y="348">Ready to pack</text><text x="1163" y="414">Needs owner review</text><text x="1163" y="481">In sync</text></g>
+</g></svg>
