@@ -11,11 +11,28 @@ VyapaarSaathi is designed to help a business **build its brand and storefront, s
 | Start here | Where to go |
 | --- | --- |
 | See the product | [Live website and demo](https://vyapaarsaathi-os-pwa.vercel.app/#product) · [3D walkthrough](#from-first-setup-to-first-sale) |
-| Understand the system | [Architecture pipeline](#business-architecture-pipeline) · [Data design](#data-design) |
-| Review the scope | [Product vision and requirements](#product-vision-prd-and-trd) · [PRD](PRD.md) · [TRD](TRD.md) |
-| Inspect the implementation | [App source](src/) · [Website source](website/) · [Tests](tests/) · [Technical evidence](#technical-evidence) |
+| Understand the system | [How it works](#how-it-works) · [Architecture pipeline](#business-architecture-pipeline) · [Module responsibilities](#architecture-and-module-responsibilities) · [Data design](#data-design) |
+| Review the scope | [Why I built this](#why-i-built-this) · [Product vision and requirements](#product-vision-prd-and-trd) · [PRD](PRD.md) · [TRD](TRD.md) |
+| Inspect the implementation | [Repository structure](#repository-structure) · [Local setup](#local-development-and-setup) · [Tests](tests/) · [Technical evidence](#technical-evidence) |
+| Evaluate the product | [Financial and strategic evaluation](#financial-and-strategic-evaluation) · [Controls](#control-and-safety) · [Data principles](#data-and-safety-principles) |
 
-## From first setup to first sale
+## Why I built this
+
+I wanted to make running a business less fragmented. A shop owner can build a website in one tool, bill a sale in another, and still have to count stock by hand to close the day. The first job worth solving is simple: when one hoodie sells, the bill, stock count and sales summary should agree.
+
+VyapaarSaathi starts with that everyday job. The wider vision connects a business's brand and storefront to the records it needs to operate. Retail is the first proof point; other industries need workflows of their own, not the same screen with different labels.
+
+## How it works
+
+| Step | What the owner sees |
+| --- | --- |
+| Set up | Open the workspace and choose a business. The website and brand previews show how a storefront could look. |
+| Sell | Scan a sample item in the retail demo. The bill shows the sale and the stock preview updates. |
+| Review | See what sold, available stock and the sales summary. The proposed backend would reconcile these from committed records. |
+
+The website/branding experience illustrates the direction; the retail flow uses sample data. This does not publish a real store, process a payment or provide shipping.
+
+### From first setup to first sale
 
 <img src="business-pipeline-3d.gif" alt="Product vision: an owner opens VyapaarSaathi, builds a website, sets up a brand, makes a sample POS sale, and sees updated stock and sales totals" width="100%" />
 
@@ -100,6 +117,19 @@ sequenceDiagram
 
 **Acceptance:** The displayed quote and saved receipt agree for mixed tax rates. Retrying must not create a second sale. Stock decreases for the correct location. The sales summary reconciles to accepted sales and returns.
 
+## Architecture and module responsibilities
+
+| Module | Owns | Evidence or status |
+| --- | --- | --- |
+| Retail PWA | Store setup and day-to-day sales, stock and reports | [Browser demo source](src/); production authentication and persistence are planned. |
+| Website and Brand Studio | Storefront preview, brand settings and publishing flow | Website Builder review prototype; live publishing is planned. |
+| Admin | Staff access, business settings and import review | Target module; not a separate shipped admin app. |
+| Business Core | Quote, sale, receipt, stock movement and reporting rules | [Browser-side rules today](src/services/dataAdapter.js); authoritative server and SQL ledger are planned. |
+| Data ingestion | Source validation, field mapping, preview, approval and lineage | [Designed workflow](#curated-data-pipeline), not a live ingestion service. |
+| Assistant, document and integration services | Drafts, extracted fields and external adapters | Scripted assistant in the demo. Production services are planned; they do not own the ledger. |
+
+A future ERP or provider adapter exchanges versioned records with the core. It does not bypass business rules or write into shared ledger tables.
+
 ## Data design
 
 [Read the detailed data design](DATABASE_DESIGN.md)
@@ -143,7 +173,47 @@ flowchart LR
 
 For example, a clothing store imports SKUs and opening quantities. Invalid rows are shown before apply. The owner approves the exact file and mapping; the system verifies accepted rows and stock totals afterward. Raw files stay restricted. Only synthetic examples belong in this public repository.
 
-## Tech stack and decisions
+## Evidence grounding and matching
+
+| Claim or business record | What it must be traceable to | What happens if it does not match |
+| --- | --- | --- |
+| Raised or recorded sale | The accepted quote, receipt ID, priced line items and sale timestamp | Flag reconciliation; do not call unequal totals a successful checkout. |
+| Available quantity | The same business, location, SKU and recorded movement | Compare by stable identifiers; do not merge on product name alone or hide differences. |
+| Curated catalog row | Approved source, mapping revision, row ID and import batch | Preview ambiguous rows for review; reject invalid ones with a reason. |
+| Assistant draft | The specific source records or reviewed documents used | Label uncertainty and ask for review; the assistant does not invent values or approve writes. |
+| Product status or milestone | A test, source path, demo or completed PR | Use [the four feature statuses](FEATURE_STATUS.md); keep unverified claims and future plans clearly labeled. |
+
+**Today:** deterministic demo records and unit checks support limited claims. Durable record matching, import lineage and production assistant citations are target requirements.
+
+## Financial and strategic evaluation
+
+The pilot tests whether a retailer can reconcile sales and stock with less effort, not whether a broad suite sounds compelling. First, measure the shop's existing workflow; then compare the same tasks on the pilot.
+
+| Decision | Measure | Evidence before committing further |
+| --- | --- | --- |
+| Is the problem worth solving? | Time to close, number of corrections and stock discrepancies | Before/after results with dates, sample size and exceptions. |
+| Can a store switch without disruption? | Time to import a catalog, completion of the first sale and support needed | Controlled parallel run and a tested rollback. |
+| Can the pilot be supported sustainably? | Hosting and tooling, setup effort, support time and integration effort per store | Observed costs before pricing or margin assumptions. |
+| What should be built next? | Repeat use and unmet jobs across pilot stores | Expand brand, industry packs or integrations only where the evidence supports it. |
+
+[Investor overview](INVESTOR.md) · [Pilot plan](PILOT_PLAN.md) · [Proposed use of funds](INVESTOR_USE_OF_FUNDS.md). These are evaluation criteria, not actual revenue, customer traction, margin or savings claims.
+
+## Control and safety
+
+- **Separate preview from execution.** Imports, publishing and other consequential actions require an explicit confirmation of the exact version being applied.
+- **Respect store access.** Planned authorization is server-side. Demo role selectors and browser storage do not enforce production permissions.
+- **Recover safely.** Deduplicate retries, reconcile recorded effects, expose errors clearly and test restore or rollback. Preserve audit history when correcting records.
+- **Keep assistance bounded.** Suggested actions are drafts. They do not publish, transmit supplier requests or process real payments in the demo.
+
+## Data and safety principles
+
+Use synthetic records in public, collect the minimum data needed in a pilot, keep customer and supplier material restricted, and redact records from logs and examples. Record provenance when bringing curated data into the product. Treat imported files as untrusted input; report validation errors instead of silently filling gaps.
+
+Exclude credentials, real payment data, private architecture details and unpublished founder material from Git. [Security model](SECURITY_MODEL.md) · [Threat model](THREAT_MODEL.md) · [Private reporting guidance](SECURITY.md).
+
+## Engineering design and technical decisions
+
+### Tech stack and decisions
 
 [Read the stack decision record](TECH_STACK.md)
 
@@ -156,7 +226,9 @@ For example, a clothing store imports SKUs and opening quantities. Invalid rows 
 | ERP and integrations | Planned | Versioned adapters after the retail pilot, no shared-table writes |
 | NoSQL | Not in the MVP | Revisit only for a measured workload PostgreSQL cannot meet cleanly |
 
-## Repository map
+## Repository structure
+
+### Repository map
 
 [Read path ownership and migration gates](REPOSITORY_BLUEPRINT.md)
 
@@ -193,7 +265,9 @@ infrastructure/{docker,ci-cd,monitoring}/
 
 **Pilot scope is steps 1–3.** Browser demonstrations and planned services are not labeled as implemented. See [verified behavior and known gaps](FEATURE_STATUS.md) for what the current source actually supports.
 
-## Run the retail application
+## Local development and setup
+
+### Run the retail application
 
 ```bash
 npm ci
@@ -222,7 +296,7 @@ Open the local URL printed by Vite and go to `/dashboard`. Start with the synthe
 | Developer build brief | [Architecture, stack decisions and curated import blueprint](https://github.com/iamkavishnagpal-hash/VyapaarSaathi-OS/pull/11) |
 | Next engineering milestone | Fix checkout and location stock with regression tests before using real data. Planned, not a closed milestone. |
 
-## Run the review build locally
+### Run the review build locally
 
 Extract [the reviewed website package](VyapaarSaathi-reviewed-website.zip) into a folder called `reviewed`, then run:
 
@@ -239,5 +313,8 @@ Open `http://localhost:4174/`. This static package includes the Website Builder 
 
 ---
 
+## Author
+
 **Kavish Nagpal**  
-Founder · Product Vision & Architecture
+Founder · Business Solutions Architect  
+Defined the product opportunity, mapped the workflows and designed how storefront, billing, inventory and reporting fit together.
