@@ -6,11 +6,11 @@
 
 VyapaarSaathi is designed to help a business **build its brand and storefront, sell online or at the counter, and run the work behind each sale** without reconciling separate records by hand.
 
-## Follow one order
+## From first setup to first sale
 
-<img src="business-pipeline-3d.gif" alt="Illustrated walkthrough: a sample order moves from the storefront to billing, stock, dispatch, and owner review" width="100%" />
+<img src="business-pipeline-3d.gif" alt="Product vision: an owner opens VyapaarSaathi, builds a website, sets up a brand, makes a sample POS sale, and sees updated stock and sales totals" width="100%" />
 
-A sale is recorded, available stock drops from six to five, the order goes to packing, and the owner reviews a restock draft. The animation illustrates the product idea; it does not show a live checkout or a supplier order. [Read the steps without animation](PRODUCT-WALKTHROUGH.md#follow-one-order).
+The owner opens VyapaarSaathi, builds a sample website, gives it a brand, and scans a hoodie at the counter. Stock goes from six to five, and the sales summary reflects the sale. The film illustrates the journey: website and branding are previews or planned, while the POS and stock interaction uses sample demo data. [Read the steps without animation](PRODUCT-WALKTHROUGH.md#from-first-setup-to-first-sale).
 
 ## What you can try
 
@@ -31,4 +31,10 @@ python -m http.server 4174 --directory reviewed
 
 Open `http://localhost:4174/`. This static package includes the Website Builder review preview. The [React marketing source](website/src/) is a separate earlier version and does not reproduce this exact build.
 
-[Third-party notices](THIRD_PARTY_NOTICES.md)
+## Explore the repository
+
+- [Business OS app source](src/) and [marketing website source](website/)
+- [Automated tests](tests/) and [example analytics queries](examples/sql-analytics/)
+- [Investor overview](INVESTOR.md) and [public product walkthrough](PRODUCT-WALKTHROUGH.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+
