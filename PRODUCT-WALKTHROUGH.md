@@ -2,15 +2,16 @@
 
 **For investors:** [Open the investor overview](INVESTOR.md). **For developers:** use this as the public product brief, not as a production architecture specification.
 
-## Follow one order
+## From first setup to first sale
 
-1. **Storefront.** A customer chooses one hoodie from an example working catalog.
-2. **Billing.** The retail demo records a sample bill and shows the updated total.
-3. **Stock.** That sale reduces the available stock from six to five. Desktop and phone previews show the same count.
-4. **Dispatch.** The order view keeps packing and payment status separate.
-5. **Owner review.** A restock draft is held for review. Approval in the demo does not send anything to a vendor.
+1. **Open VyapaarSaathi.** A shop owner starts in a sample workspace.
+2. **Build a website.** Choose a storefront template and add the first collection in the Website Builder preview.
+3. **Make it your brand.** Set the shop name and colours and see them on the storefront. Broader Brand Studio tools are part of the product vision.
+4. **Make a POS sale.** Scan one sample hoodie at the counter and see the demo bill.
+5. **Update stock.** Available units change from six to five in both device views.
+6. **See the sales summary.** See what sold, the sales total and the remaining stock in the sample dashboard.
 
-The animation combines these steps to explain the intended end-to-end experience. Storefront checkout, live payment, and dispatch integrations are not connected.
+This is an illustrated product journey, not a claim of live publishing, authentication or processing real payments.
 
 ## What to build toward
 
@@ -28,3 +29,4 @@ The retail flow is the first proof point. Website Builder is a review prototype;
 - Sample records are plainly labeled and the demo can be reset.
 
 [Try the retail demo](https://vyapaarsaathi-os-pwa.vercel.app/#product) · [See industry examples](https://vyapaarsaathi-os-pwa.vercel.app/connected/prototypes/)
+
