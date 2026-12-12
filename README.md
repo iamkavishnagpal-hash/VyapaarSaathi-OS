@@ -1,36 +1,34 @@
 # VyapaarSaathi Business OS
 
-<img src="VyapaarSaathi-cover.svg" alt="VyapaarSaathi: billing, stock, orders and purchasing in one workspace" width="100%" />
+<img src="VyapaarSaathi-cover.svg" alt="VyapaarSaathi product vision: build a brand and website, sell and manage stock, and run business operations" width="100%" />
 
-**[Open the live website](https://vyapaarsaathi-os-pwa.vercel.app/)** · [Try the retail demo](https://vyapaarsaathi-os-pwa.vercel.app/#product) · [Try industry examples](https://vyapaarsaathi-os-pwa.vercel.app/connected/prototypes/)
+**[Visit the website](https://vyapaarsaathi-os-pwa.vercel.app/)** · [Try the retail demo](https://vyapaarsaathi-os-pwa.vercel.app/#product) · [Investor overview](INVESTOR.md) · [Developer handoff](PRODUCT-WALKTHROUGH.md)
 
-VyapaarSaathi helps retail teams record a sale, see what stock is left, track the order and review what to reorder. The goal is to cut the work of reconciling a till, spreadsheets and order messages by hand.
+VyapaarSaathi is designed to help a business **build its brand and storefront, sell online or at the counter, and run the work behind each sale** without reconciling separate records by hand.
 
-## What works today
+## Follow one order
 
-| Area | What you can try |
+<img src="business-pipeline-3d.gif" alt="Illustrated walkthrough: a sample order moves from the storefront to billing, stock, dispatch, and owner review" width="100%" />
+
+A sale is recorded, available stock drops from six to five, the order goes to packing, and the owner reviews a restock draft. The animation illustrates the product idea; it does not show a live checkout or a supplier order. [Read the steps without animation](PRODUCT-WALKTHROUGH.md#follow-one-order).
+
+## What you can try
+
+| Area | Status |
 | --- | --- |
-| Billing and stock | Scan a sample hoodie. The bill and available stock update in the desktop and phone views. |
-| Orders and purchasing | Check packing and payment status separately. Review a suggested reorder before approving it in the demo. Nothing is sent to a supplier. |
-| Connected Business | Follow a sample order from a storefront through inventory and finance. |
-| Industry examples | Try a retail sale, a food order from kitchen to pickup, or a manufacturing batch from materials to quality check. |
-| Website Builder | The reviewed build in this repository includes fashion store and engineering portfolio templates. Add a name and colours, add a collection or project, and preview on desktop and phone. It does not publish a store. |
+| Billing, stock, orders and purchasing | Interactive retail demo with sample data. Scan an item and see the bill and stock change across the desktop and phone previews. |
+| Food and manufacturing | [Interactive industry examples](https://vyapaarsaathi-os-pwa.vercel.app/connected/prototypes/), not live operations software. |
+| Brand and website | Website Builder preview in the [reviewed website package](VyapaarSaathi-reviewed-website.zip). Customize sample fashion and engineering sites; it does not publish them. Brand tools and marketing are part of the wider vision. |
+| ERP and business operations | Broader finance, payroll, projects, tenders and live integrations are planned. |
 
-The demos use sample data. No payment, live supplier order or storefront is created. Live channel connections, payroll, tender handling and broader back-office services are planned, not available here.
+## Run the review build locally
 
-## Review the website build
-
-Download [the reviewed website package](VyapaarSaathi-reviewed-website.zip), extract it, then serve the extracted folder locally:
+Extract [the reviewed website package](VyapaarSaathi-reviewed-website.zip) into a folder called `reviewed`, then run:
 
 ```bash
 python -m http.server 4174 --directory reviewed
 ```
 
-Open `http://localhost:4174/`. The package reproduces the published layout and includes the newer Website Builder prototype for review. It contains the static release files and editable HTML, CSS and JavaScript for the add-ons. The earlier React source is still in [website/src](website/src/) and is not identical to the reviewed build.
+Open `http://localhost:4174/`. This static package includes the Website Builder review preview. The [React marketing source](website/src/) is a separate earlier version and does not reproduce this exact build.
 
-## Product and technical notes
-
-- [Product brief](docs/product-brief.md) and [industry packs](docs/industry-packs.md).
-- [Investor overview](INVESTOR.md) and [retail demo script](docs/investor/demo-script.md).
-- [Data ownership](docs/architecture/data-ownership.md), [security model](docs/security/threat-model.md), and [current status](docs/status-matrix.md).
-- [Third-party notices](THIRD_PARTY_NOTICES.md).
+[Third-party notices](THIRD_PARTY_NOTICES.md)
