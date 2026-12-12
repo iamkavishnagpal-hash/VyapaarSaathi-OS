@@ -32,13 +32,21 @@ VyapaarSaathi starts with that everyday job. The wider vision connects a busines
 
 The website/branding experience illustrates the direction; the retail flow uses sample data. This does not publish a real store, process a payment or provide shipping.
 
+### Business Architecture Pipeline
+
+<img src="business-architecture-motion.gif" alt="Animated architecture model: a record capsule moves through request, authenticated API, Business Core, PostgreSQL and the receipt, stock and reporting outputs" width="100%" />
+
+In this **proposed production design**, a sample record moves through the pipe: request → authenticated API → Business Core → PostgreSQL → receipt, stock and reports. The moving cylinder represents a record, not a payment or a shipment. PostgreSQL is not connected to the browser demo.
+
+[Open or replay the animation](business-architecture-motion.gif) · [Read the static pipeline diagram](business-architecture-pipeline.svg)
+
 ### From first setup to first sale
 
 <img src="business-pipeline-3d.gif" alt="Product vision: an owner opens VyapaarSaathi, builds a website, sets up a brand, makes a sample POS sale, and sees updated stock and sales totals" width="100%" />
 
 The owner opens VyapaarSaathi, builds a sample website, gives it a brand, and scans a hoodie at the counter. Stock goes from six to five, and the sales summary reflects the sale. The film illustrates the journey: website and branding are previews or planned, while the POS and stock interaction uses sample demo data. [Read the steps without animation](PRODUCT-WALKTHROUGH.md#from-first-setup-to-first-sale).
 
-## What you can try
+### What you can try
 
 | Area | Status |
 | --- | --- |
@@ -47,26 +55,20 @@ The owner opens VyapaarSaathi, builds a sample website, gives it a brand, and sc
 | Brand and website | Website Builder preview in the [reviewed website package](VyapaarSaathi-reviewed-website.zip). Customize sample fashion and engineering sites; it does not publish them. Brand tools and marketing are part of the wider vision. |
 | ERP and business operations | Broader finance, payroll, projects, tenders and live integrations are planned. |
 
-## Start here
+## Architecture and module responsibilities
 
-[Build brief and acceptance criteria](DEVELOPER_HANDOFF.md) · [Target folder structure](REPOSITORY_BLUEPRINT.md) · [Tech stack and SQL/NoSQL decisions](TECH_STACK.md) · [Curated-data pipeline](DATA_PIPELINE.md)
-
-Jump to [requirements](#product-vision-prd-and-trd), [architecture](#architecture-plan), [data design](#data-design), or [build order](#build-order-and-done-criteria). 
-
-## Product vision, PRD and TRD
-
-**Product vision:** Help an owner build a recognizable brand and website, sell at the counter, and run daily operations from consistent business records. Start with retail; food, manufacturing and engineering each have separate workflows, not reskinned copies of the same demo.
-
-| Requirements | First delivery | Acceptance check |
+| Module | Owns | Evidence or status |
 | --- | --- | --- |
-| PRD: owner and staff set up the store | Store setup, permissions, catalog and opening stock | Approve validated imported rows; stock and access match the selected store. |
-| PRD: staff record a sale and owner closes the day | POS, receipts, stock and sales summary | A sale is counted once and reconciles to the daily export. |
-| TRD: make those records dependable | Typed API, shared pricing, transactional SQL writes | Quote and saved receipt agree; retry does not double-post; access stays scoped. |
-| TRD: prove readiness | Unit, integration, end-to-end, access and recovery checks | Run against synthetic fixtures, publish results and leave known gaps visible. |
+| Retail PWA | Store setup and day-to-day sales, stock and reports | [Browser demo source](src/); production authentication and persistence are planned. |
+| Website and Brand Studio | Storefront preview, brand settings and publishing flow | Website Builder review prototype; live publishing is planned. |
+| Admin | Staff access, business settings and import review | Target module; not a separate shipped admin app. |
+| Business Core | Quote, sale, receipt, stock movement and reporting rules | [Browser-side rules today](src/services/dataAdapter.js); authoritative server and SQL ledger are planned. |
+| Data ingestion | Source validation, field mapping, preview, approval and lineage | [Designed workflow](#curated-data-pipeline), not a live ingestion service. |
+| Assistant, document and integration services | Drafts, extracted fields and external adapters | Scripted assistant in the demo. Production services are planned; they do not own the ledger. |
 
-[Read the full PRD](PRD.md) · [Read the full TRD](TRD.md) · [Product vision](PRODUCT_VISION.md)
+A future ERP or provider adapter exchanges versioned records with the core. It does not bypass business rules or write into shared ledger tables.
 
-## Architecture plan
+### Architecture plan
 
 [Read the detailed architecture plan](SYSTEM_ARCHITECTURE.md)
 
@@ -94,12 +96,6 @@ flowchart LR
   CORE -.-> ADAPTER["Later: ERP and storefront adapters"]
 ```
 
-### Business Architecture Pipeline
-
-<img src="business-architecture-pipeline.svg" alt="Proposed architecture: business inputs enter the app and authenticated API, the Business Core records the operation in PostgreSQL, and the receipt, stock and sales views read the committed records" width="100%" />
-
-**Read the pipeline:** Inputs → app and authorized API → Business Core → PostgreSQL → receipt, stock and sales summary. This is the **proposed production design**, not what the browser demo currently runs.
-
 ### How a counter sale reaches the ledger
 
 ```mermaid
@@ -117,20 +113,7 @@ sequenceDiagram
 
 **Acceptance:** The displayed quote and saved receipt agree for mixed tax rates. Retrying must not create a second sale. Stock decreases for the correct location. The sales summary reconciles to accepted sales and returns.
 
-## Architecture and module responsibilities
-
-| Module | Owns | Evidence or status |
-| --- | --- | --- |
-| Retail PWA | Store setup and day-to-day sales, stock and reports | [Browser demo source](src/); production authentication and persistence are planned. |
-| Website and Brand Studio | Storefront preview, brand settings and publishing flow | Website Builder review prototype; live publishing is planned. |
-| Admin | Staff access, business settings and import review | Target module; not a separate shipped admin app. |
-| Business Core | Quote, sale, receipt, stock movement and reporting rules | [Browser-side rules today](src/services/dataAdapter.js); authoritative server and SQL ledger are planned. |
-| Data ingestion | Source validation, field mapping, preview, approval and lineage | [Designed workflow](#curated-data-pipeline), not a live ingestion service. |
-| Assistant, document and integration services | Drafts, extracted fields and external adapters | Scripted assistant in the demo. Production services are planned; they do not own the ledger. |
-
-A future ERP or provider adapter exchanges versioned records with the core. It does not bypass business rules or write into shared ledger tables.
-
-## Data design
+### Data design
 
 [Read the detailed data design](DATABASE_DESIGN.md)
 
@@ -156,7 +139,7 @@ erDiagram
 | Stock movement | SKU, location, quantity delta, source and reason | Sales, returns and corrections are auditable. |
 | Import batch | Source version, mapping, validation outcome and approval | The same accepted file cannot silently apply twice. |
 
-## Curated data pipeline
+### Curated data pipeline
 
 [Read the full import contract](DATA_PIPELINE.md)
 
@@ -173,7 +156,7 @@ flowchart LR
 
 For example, a clothing store imports SKUs and opening quantities. Invalid rows are shown before apply. The owner approves the exact file and mapping; the system verifies accepted rows and stock totals afterward. Raw files stay restricted. Only synthetic examples belong in this public repository.
 
-## Evidence grounding and matching
+### Evidence grounding and matching
 
 | Claim or business record | What it must be traceable to | What happens if it does not match |
 | --- | --- | --- |
@@ -198,18 +181,37 @@ The pilot tests whether a retailer can reconcile sales and stock with less effor
 
 [Investor overview](INVESTOR.md) · [Pilot plan](PILOT_PLAN.md) · [Proposed use of funds](INVESTOR_USE_OF_FUNDS.md). These are evaluation criteria, not actual revenue, customer traction, margin or savings claims.
 
-## Control and safety
+## Implementation status
 
-- **Separate preview from execution.** Imports, publishing and other consequential actions require an explicit confirmation of the exact version being applied.
-- **Respect store access.** Planned authorization is server-side. Demo role selectors and browser storage do not enforce production permissions.
-- **Recover safely.** Deduplicate retries, reconcile recorded effects, expose errors clearly and test restore or rollback. Preserve audit history when correcting records.
-- **Keep assistance bounded.** Suggested actions are drafts. They do not publish, transmit supplier requests or process real payments in the demo.
+### Technical evidence
 
-## Data and safety principles
+**Source and demo are not production readiness.** The retail prototype uses browser-local data and a scripted assistant. The clean-source baseline records **17/17 retail tests** and **3/4 marketing tests**; both builds passed. The website test failure is a missing screenshot fixture. The checkout quote/receipt mismatch and other pilot blockers remain open.
 
-Use synthetic records in public, collect the minimum data needed in a pilot, keep customer and supplier material restricted, and redact records from logs and examples. Record provenance when bringing curated data into the product. Treat imported files as untrusted input; report validation errors instead of silently filling gaps.
+| Start here | Documents |
+| --- | --- |
+| What we are building | [Product vision](PRODUCT_VISION.md) · [MVP scope](MVP_SCOPE.md) · [Feature status and audit gaps](FEATURE_STATUS.md) |
+| How it would work | [Current vs. target architecture](SYSTEM_ARCHITECTURE.md) · [Data design](DATABASE_DESIGN.md) · [API contracts](API_CONTRACTS.md) |
+| Engineering and safety | [Repository map](REPOSITORY_LAYOUT.md) · [Contributing](CONTRIBUTING.md) · [Test results and strategy](TEST_STRATEGY.md) · [Security](SECURITY_MODEL.md) · [Threat model](THREAT_MODEL.md) · [Licenses](OPEN_SOURCE_LICENSES.md) |
+| Investor and pilot | [Pilot plan](PILOT_PLAN.md) · [Proposed use of funds](INVESTOR_USE_OF_FUNDS.md) |
 
-Exclude credentials, real payment data, private architecture details and unpublished founder material from Git. [Security model](SECURITY_MODEL.md) · [Threat model](THREAT_MODEL.md) · [Private reporting guidance](SECURITY.md).
+### Delivery record
+
+| Milestone | Evidence |
+| --- | --- |
+| Product identity and owner journey | [Green-and-ivory cover](https://github.com/iamkavishnagpal-hash/VyapaarSaathi-OS/pull/6) and [3D walkthrough](https://github.com/iamkavishnagpal-hash/VyapaarSaathi-OS/pull/8) |
+| Technical evidence baseline | [MVP tests, audit gaps, security and pilot docs](https://github.com/iamkavishnagpal-hash/VyapaarSaathi-OS/pull/9) |
+| Developer build brief | [Architecture, stack decisions and curated import blueprint](https://github.com/iamkavishnagpal-hash/VyapaarSaathi-OS/pull/11) |
+| Next engineering milestone | Fix checkout and location stock with regression tests before using real data. Planned, not a closed milestone. |
+
+### Run the review build locally
+
+Extract [the reviewed website package](VyapaarSaathi-reviewed-website.zip) into a folder called `reviewed`, then run:
+
+```bash
+python -m http.server 4174 --directory reviewed
+```
+
+Open `http://localhost:4174/`. This static package includes the Website Builder review preview. The [React marketing source](website/src/) is a separate earlier version and does not reproduce this exact build.
 
 ## Engineering design and technical decisions
 
@@ -225,6 +227,33 @@ Exclude credentials, real payment data, private architecture details and unpubli
 | Files | Public review assets and local samples | Private object storage for approved imports and documents; provenance in SQL |
 | ERP and integrations | Planned | Versioned adapters after the retail pilot, no shared-table writes |
 | NoSQL | Not in the MVP | Revisit only for a measured workload PostgreSQL cannot meet cleanly |
+
+### Product vision, PRD and TRD
+
+**Product vision:** Help an owner build a recognizable brand and website, sell at the counter, and run daily operations from consistent business records. Start with retail; food, manufacturing and engineering each have separate workflows, not reskinned copies of the same demo.
+
+| Requirements | First delivery | Acceptance check |
+| --- | --- | --- |
+| PRD: owner and staff set up the store | Store setup, permissions, catalog and opening stock | Approve validated imported rows; stock and access match the selected store. |
+| PRD: staff record a sale and owner closes the day | POS, receipts, stock and sales summary | A sale is counted once and reconciles to the daily export. |
+| TRD: make those records dependable | Typed API, shared pricing, transactional SQL writes | Quote and saved receipt agree; retry does not double-post; access stays scoped. |
+| TRD: prove readiness | Unit, integration, end-to-end, access and recovery checks | Run against synthetic fixtures, publish results and leave known gaps visible. |
+
+[Read the full PRD](PRD.md) · [Read the full TRD](TRD.md) · [Product vision](PRODUCT_VISION.md)
+
+### Build order and done criteria
+
+[Read the developer handoff](DEVELOPER_HANDOFF.md)
+
+| Order | Deliverable | Proof before moving on |
+| --- | --- | --- |
+| 1 | Business setup, catalog and opening stock | Valid import preview; role-scoped access; import reconciles |
+| 2 | POS quote, sale and receipt | Quote matches saved receipt; no duplicates; stock updates at the correct location |
+| 3 | Close-of-day report | A second authorized device sees the same sale; report reconciles to records |
+| 4 | Website and Brand Studio | Desktop and mobile preview; explicit publish and recovery controls |
+| 5 | Industry and ERP workflows | Retail, food, manufacturing and back-office additions each have independent evidence and status |
+
+**Pilot scope is steps 1–3.** Browser demonstrations and planned services are not labeled as implemented. See [verified behavior and known gaps](FEATURE_STATUS.md) for what the current source actually supports.
 
 ## Repository structure
 
@@ -251,23 +280,20 @@ packages/{ui,shared-types,api-client}/
 infrastructure/{docker,ci-cd,monitoring}/
 ```
 
-## Build order and done criteria
+### Project references
 
-[Read the developer handoff](DEVELOPER_HANDOFF.md)
+[Analytics examples](examples/sql-analytics/) · [Investor overview](INVESTOR.md) · [Product walkthrough](PRODUCT-WALKTHROUGH.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-| Order | Deliverable | Proof before moving on |
-| --- | --- | --- |
-| 1 | Business setup, catalog and opening stock | Valid import preview; role-scoped access; import reconciles |
-| 2 | POS quote, sale and receipt | Quote matches saved receipt; no duplicates; stock updates at the correct location |
-| 3 | Close-of-day report | A second authorized device sees the same sale; report reconciles to records |
-| 4 | Website and Brand Studio | Desktop and mobile preview; explicit publish and recovery controls |
-| 5 | Industry and ERP workflows | Retail, food, manufacturing and back-office additions each have independent evidence and status |
-
-**Pilot scope is steps 1–3.** Browser demonstrations and planned services are not labeled as implemented. See [verified behavior and known gaps](FEATURE_STATUS.md) for what the current source actually supports.
 
 ## Local development and setup
 
-### Run the retail application
+The current repository runs a frontend demo with sample records. No backend or background worker is required to run it. [Developer guide](DEVELOPER_GUIDE.md) explains the two separate frontends.
+
+### Backend setup
+
+**Planned.** No backend package, database migrations or start command are shipped in the current checkout. The target is a Business Core API backed by PostgreSQL. The first backend contribution should document local environment setup, prepare an isolated database, apply migrations and verify seeded test data. [Architecture](SYSTEM_ARCHITECTURE.md) · [API contracts](API_CONTRACTS.md).
+
+### Frontend setup
 
 ```bash
 npm ci
@@ -276,42 +302,33 @@ npm run dev
 
 Open the local URL printed by Vite and go to `/dashboard`. Start with the synthetic demo data. The [developer guide](DEVELOPER_GUIDE.md) covers the separate website, route map and test commands.
 
-## Technical evidence
-
-**Source and demo are not production readiness.** The retail prototype uses browser-local data and a scripted assistant. The clean-source baseline records **17/17 retail tests** and **3/4 marketing tests**; both builds passed. The website test failure is a missing screenshot fixture. The checkout quote/receipt mismatch and other pilot blockers remain open.
-
-| Start here | Documents |
-| --- | --- |
-| What we are building | [Product vision](PRODUCT_VISION.md) · [MVP scope](MVP_SCOPE.md) · [Feature status and audit gaps](FEATURE_STATUS.md) |
-| How it would work | [Current vs. target architecture](SYSTEM_ARCHITECTURE.md) · [Data design](DATABASE_DESIGN.md) · [API contracts](API_CONTRACTS.md) |
-| Engineering and safety | [Repository map](REPOSITORY_LAYOUT.md) · [Contributing](CONTRIBUTING.md) · [Test results and strategy](TEST_STRATEGY.md) · [Security](SECURITY_MODEL.md) · [Threat model](THREAT_MODEL.md) · [Licenses](OPEN_SOURCE_LICENSES.md) |
-| Investor and pilot | [Pilot plan](PILOT_PLAN.md) · [Proposed use of funds](INVESTOR_USE_OF_FUNDS.md) |
-
-## Delivery record
-
-| Milestone | Evidence |
-| --- | --- |
-| Product identity and owner journey | [Green-and-ivory cover](https://github.com/iamkavishnagpal-hash/VyapaarSaathi-OS/pull/6) and [3D walkthrough](https://github.com/iamkavishnagpal-hash/VyapaarSaathi-OS/pull/8) |
-| Technical evidence baseline | [MVP tests, audit gaps, security and pilot docs](https://github.com/iamkavishnagpal-hash/VyapaarSaathi-OS/pull/9) |
-| Developer build brief | [Architecture, stack decisions and curated import blueprint](https://github.com/iamkavishnagpal-hash/VyapaarSaathi-OS/pull/11) |
-| Next engineering milestone | Fix checkout and location stock with regression tests before using real data. Planned, not a closed milestone. |
-
-### Run the review build locally
-
-Extract [the reviewed website package](VyapaarSaathi-reviewed-website.zip) into a folder called `reviewed`, then run:
+For the editable marketing website, run the following from the repository root:
 
 ```bash
-python -m http.server 4174 --directory reviewed
+cd website
+npm install
+npm run dev
 ```
 
-Open `http://localhost:4174/`. This static package includes the Website Builder review preview. The [React marketing source](website/src/) is a separate earlier version and does not reproduce this exact build.
+The editable website and the static review ZIP are separate builds.
 
 
-## Project references
+### Background worker setup
 
-[Analytics examples](examples/sql-analytics/) · [Investor overview](INVESTOR.md) · [Product walkthrough](PRODUCT-WALKTHROUGH.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+**Planned.** No worker process needs to be started for local review. Introduce one once imports or connector jobs need durable retries. The first worker contribution should document queue configuration and run commands alongside jobs, synthetic fixtures and duplicate-delivery tests. The browser demo does not run jobs or send external messages.
 
----
+## Data and safety principles
+
+Use synthetic records in public, collect the minimum data needed in a pilot, keep customer and supplier material restricted, and redact records from logs and examples. Record provenance when bringing curated data into the product. Treat imported files as untrusted input; report validation errors instead of silently filling gaps.
+
+Exclude credentials, real payment data, private architecture details and unpublished founder material from Git. [Security model](SECURITY_MODEL.md) · [Threat model](THREAT_MODEL.md) · [Private reporting guidance](SECURITY.md).
+
+### Control and safety
+
+- **Separate preview from execution.** Imports, publishing and other consequential actions require an explicit confirmation of the exact version being applied.
+- **Respect store access.** Planned authorization is server-side. Demo role selectors and browser storage do not enforce production permissions.
+- **Recover safely.** Deduplicate retries, reconcile recorded effects, expose errors clearly and test restore or rollback. Preserve audit history when correcting records.
+- **Keep assistance bounded.** Suggested actions are drafts. They do not publish, transmit supplier requests or process real payments in the demo.
 
 ## Author
 
