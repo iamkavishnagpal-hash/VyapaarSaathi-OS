@@ -52,3 +52,21 @@ sequenceDiagram
 | No live connector in the proof path | Core records should work before any third-party integration | Prove the workflow without supplier, payment or logistics credentials |
 
 This sequence is a proposed contract, not an implemented network route. The app still uses browser storage. [Status and evidence](FEATURE_STATUS.md) · [Release gates](ROADMAP.md)
+
+## Proposed connection map: where data flows
+
+```mermaid
+flowchart LR
+  W["Planned PWA and Admin"] --> A["Typed HTTP API"]
+  A --> B["Business Core"]
+  B --> PG[("PostgreSQL: sales and stock")]
+  PG --> R["Sales summary and scoped exports"]
+  CSV["Approved curated import"] --> V["Validate, preview, approve"]
+  V --> B
+  FILES["Private source-file storage"] -.-> V
+  B -.-> G["Later: ERP and connector adapters"]
+```
+
+The client does not connect to the database. The API derives business and location access from authenticated membership. The core persists a quote, accepted sale and stock movement. Reports read reconciled records. Imported rows take the same authorized write path. Adapters sit outside the core and use versioned contracts, not shared tables.
+
+[Stack and SQL/NoSQL decisions](TECH_STACK.md) · [Curated-data pipeline](DATA_PIPELINE.md) · [Developer handoff](DEVELOPER_HANDOFF.md)
