@@ -21,6 +21,17 @@ The owner opens VyapaarSaathi, builds a sample website, gives it a brand, and sc
 | Brand and website | Website Builder preview in the [reviewed website package](VyapaarSaathi-reviewed-website.zip). Customize sample fashion and engineering sites; it does not publish them. Brand tools and marketing are part of the wider vision. |
 | ERP and business operations | Broader finance, payroll, projects, tenders and live integrations are planned. |
 
+## Technical evidence
+
+**Source and demo are not production readiness.** The retail prototype uses browser-local data and a scripted assistant. The clean-source baseline records **17/17 retail tests** and **3/4 marketing tests**; both builds passed. The website test failure is a missing screenshot fixture. The checkout quote/receipt mismatch and other pilot blockers remain open.
+
+| Start here | Documents |
+| --- | --- |
+| What we are building | [Product vision](PRODUCT_VISION.md) · [MVP scope](MVP_SCOPE.md) · [Feature status and audit gaps](FEATURE_STATUS.md) |
+| How it would work | [Current vs. target architecture](SYSTEM_ARCHITECTURE.md) · [Data design](DATABASE_DESIGN.md) · [API contracts](API_CONTRACTS.md) |
+| Engineering and safety | [Repository map](REPOSITORY_LAYOUT.md) · [Contributing](CONTRIBUTING.md) · [Test results and strategy](TEST_STRATEGY.md) · [Security](SECURITY_MODEL.md) · [Threat model](THREAT_MODEL.md) · [Licenses](OPEN_SOURCE_LICENSES.md) |
+| Investor and pilot | [Pilot plan](PILOT_PLAN.md) · [Proposed use of funds](INVESTOR_USE_OF_FUNDS.md) |
+
 ## Run the review build locally
 
 Extract [the reviewed website package](VyapaarSaathi-reviewed-website.zip) into a folder called `reviewed`, then run:
@@ -37,4 +48,3 @@ Open `http://localhost:4174/`. This static package includes the Website Builder 
 - [Automated tests](tests/) and [example analytics queries](examples/sql-analytics/)
 - [Investor overview](INVESTOR.md) and [public product walkthrough](PRODUCT-WALKTHROUGH.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
-
