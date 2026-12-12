@@ -21,6 +21,12 @@ The owner opens VyapaarSaathi, builds a sample website, gives it a brand, and sc
 | Brand and website | Website Builder preview in the [reviewed website package](VyapaarSaathi-reviewed-website.zip). Customize sample fashion and engineering sites; it does not publish them. Brand tools and marketing are part of the wider vision. |
 | ERP and business operations | Broader finance, payroll, projects, tenders and live integrations are planned. |
 
+## Developer handoff: start here
+
+[Build brief and acceptance criteria](DEVELOPER_HANDOFF.md) · [Target folder structure](REPOSITORY_BLUEPRINT.md) · [Tech stack and SQL/NoSQL decisions](TECH_STACK.md) · [Curated-data pipeline](DATA_PIPELINE.md)
+
+The first pilot is a durable sale and stock workflow. PostgreSQL is the proposed source of record; optional attributes may use JSONB. The browser demo is not that backend. 
+
 ## Architecture at a glance
 
 **Today: a browser demo.** Sample records, tax calculations and stock views run in the browser. The marketing site is separate. No shared database, live payments, or production assistant is implied.
@@ -85,3 +91,8 @@ Open `http://localhost:4174/`. This static package includes the Website Builder 
 - [Investor overview](INVESTOR.md) and [public product walkthrough](PRODUCT-WALKTHROUGH.md)
 - [Roadmap and pilot gates](ROADMAP.md) · [Repository changelog](CHANGELOG.md)
 - [Security reporting](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+---
+
+**Kavish Nagpal**  
+Founder · Product Vision & Architecture
