@@ -1,22 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" role="img" aria-labelledby="title info">
-<title id="title">VyapaarSaathi Business OS</title>
-<desc id="info">A green and ivory illustration showing a bill, available stock, an order to pack and a reorder awaiting review.</desc>
-<defs><pattern id="grain" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 80V0h80" fill="none" stroke="#d6ba91" stroke-opacity=".09"/></pattern></defs>
-<rect width="1280" height="620" rx="20" fill="#143728"/><rect width="1280" height="620" rx="20" fill="url(#grain)"/>
-<path d="M64 68h70v70H64z" fill="#f2e7d1"/><path d="m83 91 13 27 22-36" fill="none" stroke="#244a36" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="153" y="99" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#fff7e8">VyapaarSaathi</text>
-<text x="155" y="125" font-family="Arial,sans-serif" font-size="14" letter-spacing="3" fill="#e1bb8b">BUSINESS OS</text>
-<g font-family="Georgia,serif" fill="#fff7e8" font-size="65"><text x="63" y="241">From the first</text><text x="63" y="318">bill to the</text><text x="63" y="395" fill="#e4ad7c" font-style="italic">next reorder.</text></g>
-<text x="66" y="478" font-family="Arial,sans-serif" fill="#ecddc4" font-size="24">Billing, stock, orders and purchasing</text>
-<text x="66" y="513" font-family="Arial,sans-serif" fill="#ecddc4" font-size="24">in one workspace.</text>
-<rect x="674" y="70" width="542" height="476" rx="14" fill="#10251b"/><rect x="656" y="57" width="542" height="476" rx="12" fill="#fff5e3" stroke="#bfab8d"/>
-<g font-family="Arial,sans-serif">
-<path d="M656 117h542" stroke="#dac8ad"/>
-<text x="686" y="94" font-size="21" font-weight="700" fill="#1e3d2c">Northstar Store</text><text x="1047" y="93" font-size="15" fill="#516457">Sample workspace</text>
-<rect x="686" y="148" width="233" height="122" rx="7" fill="#e9ecdc"/><rect x="936" y="148" width="232" height="122" rx="7" fill="#efe0c9"/>
-<g font-size="18" fill="#355540"><text x="708" y="180">Counter bill</text><text x="958" y="180">Available stock</text></g>
-<g fill="#21422f" font-family="Georgia,serif" font-size="39"><text x="708" y="232">₹2,999</text><text x="958" y="232">5 hoodies</text></g>
-<path d="M687 306h480M687 371h480M687 437h480" stroke="#dac8ad"/>
-<g fill="#284735" font-size="20"><text x="691" y="348">Order NS-1044</text><text x="691" y="414">Supplier reorder</text><text x="691" y="481">Shop and online stock</text></g>
-<g fill="#48644f" font-size="17" text-anchor="end"><text x="1163" y="348">Ready to pack</text><text x="1163" y="414">Needs owner review</text><text x="1163" y="481">In sync</text></g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" role="img" aria-labelledby="title info">
+<title id="title">VyapaarSaathi Business OS — Build, sell and run your business</title>
+<desc id="info">Illustrated product vision. The first panel shows a storefront with Website Builder, Brand Studio and campaigns. The second shows a receipt and covers billing, orders, stock and restocking. The third shows a business dashboard and covers ERP, purchasing, finance, HR, payroll, projects and tenders. The retail demo is interactive; other capabilities include prototypes and roadmap items.</desc>
+<defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#234b34" stroke-opacity=".09"/></pattern></defs>
+<rect width="1280" height="680" rx="26" fill="#f5efdf"/>
+<path d="M26 0H1254Q1280 0 1280 26V223H0V26Q0 0 26 0Z" fill="#153b2c"/>
+<path d="M835 0H1254Q1280 0 1280 26V223H835Z" fill="#214a38"/>
+<path d="M840 223 1059 0M902 223 1121 0M964 223 1183 0M1026 223 1245 0M1088 223 1280 27M1150 223 1280 90M1212 223 1280 153" stroke="#f6e9cc" stroke-opacity=".09" stroke-width="1"/>
+<g font-family="Arial,sans-serif"><text x="55" y="59" font-size="25" font-weight="700" fill="#fff8e7">VyapaarSaathi</text><text x="243" y="59" fill="#e8bf85" font-size="15" font-weight="700" letter-spacing="2">BUSINESS OS</text>
+<text x="55" y="197" fill="#e1e9df" font-size="23">From your first storefront to the work behind every sale.</text>
+<rect x="1013" y="36" width="214" height="42" rx="21" fill="#f5efdf"/>
+<text x="1120" y="63" text-anchor="middle" fill="#153b2c" font-size="16" font-weight="700" letter-spacing="1.15">PRODUCT VISION</text></g>
+<text x="53" y="142" font-family="Georgia,serif" font-size="61" fill="#fff8e7">Build your brand. Run your business.</text>
+<g fill="#fffdf4" stroke="#cbbfa7"><rect x="53" y="253" width="378" height="343" rx="17"/><rect x="451" y="253" width="378" height="343" rx="17"/><rect x="849" y="253" width="378" height="343" rx="17"/></g>
+<g fill="#e7eddf"><rect x="69" y="268" width="346" height="154" rx="12"/><rect x="467" y="268" width="346" height="154" rx="12"/><rect x="865" y="268" width="346" height="154" rx="12"/></g>
+<g fill="url(#grid)"><rect x="69" y="268" width="346" height="154" rx="12"/><rect x="467" y="268" width="346" height="154" rx="12"/><rect x="865" y="268" width="346" height="154" rx="12"/></g>
+<g stroke="#214b35" stroke-width="2"><rect x="105" y="294" width="205" height="102" rx="8" fill="#fffdf4"/><path d="M105 313h205"/><path d="M119 304h16m7 0h9" stroke-linecap="round"/><rect x="118" y="325" width="77" height="59" rx="5" fill="#efdfc5" stroke="none"/><path d="m134 346 16-9 6 6 6-6 17 9-7 12-7-4v20h-17v-20l-7 4z" fill="#b67b4f" stroke="none"/><path d="M208 337h71m-71 11h52" stroke-linecap="round"/><rect x="208" y="359" width="55" height="14" rx="7" fill="#214b35"/><path d="M300 339h63l11 59h-84z" fill="#d7a875"/><path d="M317 339v-6q0-15 15-15t15 15v6" fill="none"/><path d="m320 369 7 8 15-17" fill="none" stroke-width="3"/></g>
+<g stroke="#214b35" stroke-width="2"><path d="M517 296h102v101l-13-8-13 8-13-8-12 8-13-8-13 8-12-8-13 8z" fill="#fffdf4"/><path d="M531 326h71m-71 14h57m-57 14h67m-67 19h40" stroke-linecap="round"/><rect x="651" y="320" width="110" height="69" rx="7" fill="#e1b580"/><path d="M651 342h110m-63-22v22m16-22v22m-50 34h32"/><path d="m715 363 7 7 14-15" fill="none" stroke-width="4" stroke-linecap="round"/></g>
+<g stroke="#214b35" stroke-width="2"><rect x="912" y="295" width="202" height="97" rx="8" fill="#fffdf4"/><path d="M912 315h202m-163 0v76M925 305h20m-20 28h14m-14 12h14m-14 12h14" stroke-linecap="round"/><path d="M967 375h130m-126-8 22-13 20 4 23-20 21 8 27-19" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="1094" y="347" width="64" height="51" rx="7" fill="#e1b580"/><path d="M1108 363h34m-34 10h34m-34 10h20" stroke-linecap="round"/></g>
+<g font-family="Arial,sans-serif" fill="#183c2d">
+<g font-size="14" font-weight="700" letter-spacing="1.7" fill="#804728"><text x="78" y="449">01 / BUILD</text><text x="476" y="449">02 / SELL</text><text x="874" y="449">03 / RUN</text></g>
+<g font-family="Georgia,serif" font-size="29" font-weight="700"><text x="77" y="485">Brand &amp; website</text><text x="475" y="485">Sales &amp; stock</text><text x="873" y="485">ERP &amp; operations</text></g>
+<g font-size="20"><text x="78" y="521">Website Builder · Online store</text><text x="78" y="553">Brand Studio · Marketing campaigns</text>
+<text x="476" y="521">Billing &amp; POS · Orders</text><text x="476" y="553">Inventory · Restocking</text>
+<text x="874" y="521">Purchasing · Finance &amp; reports</text><text x="874" y="553">HR &amp; payroll · Projects &amp; tenders</text></g>
+<path d="M53 624H1227" stroke="#c5b69b"/><text x="55" y="655" font-size="19" font-weight="700">Try the retail demo.</text><text x="242" y="655" font-size="19">The wider vision includes prototypes and planned capabilities.</text></g>
+</svg>
