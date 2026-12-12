@@ -6,6 +6,15 @@
 
 VyapaarSaathi is designed to help a business **build its brand and storefront, sell online or at the counter, and run the work behind each sale** without reconciling separate records by hand.
 
+## Explore the repository
+
+| Start here | Where to go |
+| --- | --- |
+| See the product | [Live website and demo](https://vyapaarsaathi-os-pwa.vercel.app/#product) · [3D walkthrough](#from-first-setup-to-first-sale) |
+| Understand the system | [Architecture pipeline](#business-architecture-pipeline) · [Data design](#data-design) |
+| Review the scope | [Product vision and requirements](#product-vision-prd-and-trd) · [PRD](PRD.md) · [TRD](TRD.md) |
+| Inspect the implementation | [App source](src/) · [Website source](website/) · [Tests](tests/) · [Technical evidence](#technical-evidence) |
+
 ## From first setup to first sale
 
 <img src="business-pipeline-3d.gif" alt="Product vision: an owner opens VyapaarSaathi, builds a website, sets up a brand, makes a sample POS sale, and sees updated stock and sales totals" width="100%" />
@@ -67,6 +76,12 @@ flowchart LR
   IMPORT["Approved catalog import"] --> CORE
   CORE -.-> ADAPTER["Later: ERP and storefront adapters"]
 ```
+
+### Business Architecture Pipeline
+
+<img src="business-architecture-pipeline.svg" alt="Proposed architecture: business inputs enter the app and authenticated API, the Business Core records the operation in PostgreSQL, and the receipt, stock and sales views read the committed records" width="100%" />
+
+**Read the pipeline:** Inputs → app and authorized API → Business Core → PostgreSQL → receipt, stock and sales summary. This is the **proposed production design**, not what the browser demo currently runs.
 
 ### How a counter sale reaches the ledger
 
@@ -217,13 +232,10 @@ python -m http.server 4174 --directory reviewed
 
 Open `http://localhost:4174/`. This static package includes the Website Builder review preview. The [React marketing source](website/src/) is a separate earlier version and does not reproduce this exact build.
 
-## Explore the repository
 
-- [Business OS app source](src/) and [marketing website source](website/)
-- [Automated tests](tests/) and [example analytics queries](examples/sql-analytics/)
-- [Investor overview](INVESTOR.md) and [public product walkthrough](PRODUCT-WALKTHROUGH.md)
-- [Roadmap and pilot gates](ROADMAP.md) · [Repository changelog](CHANGELOG.md)
-- [Security reporting](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+## Project references
+
+[Analytics examples](examples/sql-analytics/) · [Investor overview](INVESTOR.md) · [Product walkthrough](PRODUCT-WALKTHROUGH.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ---
 
